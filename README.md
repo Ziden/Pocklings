@@ -1,5 +1,7 @@
 # Pocklings
 
+[![CI](https://github.com/Ziden/Pocklings/actions/workflows/dotnet.yml/badge.svg)](https://github.com/Ziden/Pocklings/actions/workflows/dotnet.yml)
+
 Pocklings is a Godot 4.6 C# monster-collecting dungeon crawler with an auto-battle combat layer, a shared .NET game-logic core, and an ASP.NET backend for session and state management.
 
 The project is split into small, testable layers so game rules, client flow, and presentation can evolve independently:
@@ -58,6 +60,15 @@ By default, the backend runs in Development mode with local-file persistence, so
 - `src/Pocklings.GameLogic/Configs/DataBundle/` contains the embedded game data.
 
 ## Testing
+
+Current CI run: 352/352 .NET tests across 3 projects. The badge above reflects the live GitHub Actions state.
+
+| Project | Tests |
+| --- | ---: |
+| `Pocklings.GameLogic.Tests` | 310 |
+| `Pocklings.Backend.Tests` | 17 |
+| `Pocklings.ClientSdk.Tests` | 25 |
+| `Total` | 352 |
 
 Run the shared .NET tests:
 

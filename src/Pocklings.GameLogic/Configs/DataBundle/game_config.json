@@ -8,7 +8,7 @@
     "3": [ "voidscrawl" ]
   },
   "floorBands": [
-    { "firstFloor": 1,  "lastFloor": 3,  "damagePct": 60, "hpPct": 70 },
+    { "firstFloor": 1,  "lastFloor": 3,  "damagePct": 60, "hpPct": 50 },
     { "firstFloor": 4,  "lastFloor": 6,  "damagePct": 75, "hpPct": 80 },
     { "firstFloor": 7,  "lastFloor": 10, "damagePct": 90, "hpPct": 90 }
   ]

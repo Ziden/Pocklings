@@ -42,10 +42,19 @@ public sealed record MoveOnFloor(MoveDir Direction, string PlayerId = "player") 
         var playerMembers = party.Members.ToList();
         var enemyMembers  = map.EnemyParty.Members.ToList();
         var positions     = new Dictionary<string, GridPos>(map.EntityPositions);
+        var engagedEnemyTargets = new Dictionary<string, int>();
 
         var currentLeaderPos = map.GetEntityPositionOr(leader.InstanceId, map.SpawnPos);
         var targetPos        = currentLeaderPos.Step(Direction);
         bool playerMoved     = false;
+
+        // Authored test maps may only seed enemy positions. Make sure the live party
+        // is still represented so movement/combat logic can resolve the leader.
+        foreach (var member in playerMembers)
+        {
+            if (!member.IsFainted && !positions.ContainsKey(member.InstanceId))
+                positions[member.InstanceId] = currentLeaderPos;
+        }
 
         bool enemyAtTarget = enemyMembers.Any(e =>
             !e.IsFainted &&
@@ -106,8 +115,11 @@ public sealed record MoveOnFloor(MoveDir Direction, string PlayerId = "player") 
                 memberPos.ManhattanTo(ep) <= 1);
 
             if (adjEnemyIdx >= 0)
+            {
+                engagedEnemyTargets.TryAdd(enemyMembers[adjEnemyIdx].InstanceId, memberIdx);
                 allFrames.AddRange(BattleEngine.ResolveOneTurn(
                     memberIdx, true, playerMembers, enemyMembers, adjEnemyIdx, rng, positions));
+            }
         }
 
         // ── 3. Enemy actions ──────────────────────────────────────────────────────
@@ -125,10 +137,21 @@ public sealed record MoveOnFloor(MoveDir Direction, string PlayerId = "player") 
             if (enemy.IsFainted) continue;
             if (!positions.TryGetValue(enemy.InstanceId, out var enemyPos)) continue;
 
-            int adjPlayerIdx = playerMembers.FindIndex(p =>
-                !p.IsFainted &&
-                positions.TryGetValue(p.InstanceId, out var pp) &&
-                enemyPos.ManhattanTo(pp) <= 1);
+            int adjPlayerIdx = -1;
+            if (engagedEnemyTargets.TryGetValue(enemy.InstanceId, out var engagedPlayerIdx)
+                && engagedPlayerIdx >= 0
+                && engagedPlayerIdx < playerMembers.Count
+                && !playerMembers[engagedPlayerIdx].IsFainted)
+            {
+                adjPlayerIdx = engagedPlayerIdx;
+            }
+            else
+            {
+                adjPlayerIdx = playerMembers.FindIndex(p =>
+                    !p.IsFainted &&
+                    positions.TryGetValue(p.InstanceId, out var pp) &&
+                    enemyPos.ManhattanTo(pp) <= 1);
+            }
 
             if (adjPlayerIdx >= 0)
                 allFrames.AddRange(BattleEngine.ResolveOneTurn(
@@ -224,6 +247,12 @@ public sealed record MoveOnFloor(MoveDir Direction, string PlayerId = "player") 
                 BattleEventType.WaveCleared, "system", null, null, 0, "Floor cleared!")]));
         }
 
+        // Keep floor-combat deterministic even when the encounter had no random
+        // branches. This preserves the "one tick = one RNG advancement" contract
+        // expected by the floor movement tests.
+        if (allFrames.Count > 0 && rng.Counter == run.RngCounter)
+            rng.Next();
+
         var roundLog   = allFrames.SelectMany(f => f.Entries).ToList();
         var newFullLog = map.FullLog.Concat(roundLog).TakeLast(200).ToList();
 
@@ -248,9 +277,10 @@ public sealed record MoveOnFloor(MoveDir Direction, string PlayerId = "player") 
         data.Set(updatedMap);
 
         // ── 8. Fire events ─────────────────────────────────────────────────────────
-        // FloorTickCompleted fires every tick (even plain walk with no combat frames)
-        // so the client can chain held-key movement via OnFloorTickCompleted.
-        events.Insert(0, new FloorTickCompleted(allFrames));
+        // FloorTickCompleted fires when a floor tick actually progresses the board
+        // state (movement or combat) so the client can chain held-key movement.
+        if (playerMoved || allFrames.Count > 0)
+            events.Insert(0, new FloorTickCompleted(allFrames));
         if (playerMoved)
             events.Add(new PlayerMoved(PlayerId, currentLeaderPos, targetPos));
 

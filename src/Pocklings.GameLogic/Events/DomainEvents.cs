@@ -27,8 +27,8 @@ public record PocklingFainted(string Nickname, string InstanceId) : IDomainEvent
 // ── Battle / floor tick ──────────────────────────────────────────────────────
 
 /// <summary>
-/// Fired by <see cref="Commands.MoveOnFloor"/> after every floor tick that
-/// produced at least one animation frame (combat, status damage, etc.).
+/// Fired by <see cref="Commands.MoveOnFloor"/> after a floor tick that actually
+/// advanced the board state, either through movement or through combat.
 /// <para><see cref="Frames"/> groups entries by action: each <see cref="RoundFrame"/>
 /// contains entries that should be animated concurrently via <c>Task.WhenAll</c>;
 /// frames themselves play sequentially.</para>
