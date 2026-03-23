@@ -98,7 +98,3 @@ That script expects a Godot 4.6.1 Mono executable at the path configured inside 
 - Bug reports and pull requests are welcome.
 - Please include tests when you change gameplay, backend behavior, or shared logic.
 - If a change affects runtime flow, double-check the Godot scene path and the backend command path together.
-
-## License
-
-Add your chosen open-source license before publishing if you have not already done so.
