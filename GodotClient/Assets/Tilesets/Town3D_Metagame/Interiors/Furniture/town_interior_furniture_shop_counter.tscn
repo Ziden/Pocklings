@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatTop"]
+albedo_color = Color(0.48, 0.32, 0.2, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatCoin"]
+albedo_color = Color(0.9, 0.72, 0.3, 1)
+metallic = 0.82
+roughness = 0.24
+
+[sub_resource type="BoxMesh" id="Counter_Mesh_1"]
+size = Vector3(1.7, 0.88, 0.56)
+
+[sub_resource type="BoxMesh" id="Top_Mesh_1"]
+size = Vector3(1.78, 0.1, 0.62)
+
+[sub_resource type="CylinderMesh" id="CoinPile_Mesh_1"]
+height = 0.05
+radius = 0.08
+
+[sub_resource type="BoxMesh" id="Drawer_Mesh_1"]
+size = Vector3(0.46, 0.22, 0.06)
+
+[node name="TownInteriorFurnitureShopCounter" type="Node3D"]
+
+[node name="Counter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("Counter_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("Top_Mesh_1")
+material_override = SubResource("MatTop")
+[node name="CoinPile" type="MeshInstance3D" parent="Top"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.08, 0.12)
+mesh = SubResource("CoinPile_Mesh_1")
+material_override = SubResource("MatCoin")
+[node name="Drawer" type="MeshInstance3D" parent="Counter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.16, 0.22)
+mesh = SubResource("Drawer_Mesh_1")
+material_override = SubResource("MatTop")

@@ -1,0 +1,69 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatSub"]
+albedo_color = Color(0.24, 0.18, 0.12, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="MatPlankA"]
+albedo_color = Color(0.44, 0.3, 0.18, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatPlankB"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatTrim"]
+albedo_color = Color(0.52, 0.38, 0.24, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="Plank1_Mesh_1"]
+size = Vector3(0.34, 0.04, 1.86)
+
+[sub_resource type="BoxMesh" id="Plank2_Mesh_1"]
+size = Vector3(0.34, 0.04, 1.86)
+
+[sub_resource type="BoxMesh" id="Plank3_Mesh_1"]
+size = Vector3(0.34, 0.04, 1.86)
+
+[sub_resource type="BoxMesh" id="Plank4_Mesh_1"]
+size = Vector3(0.34, 0.04, 1.86)
+
+[sub_resource type="BoxMesh" id="TrimNorth_Mesh_1"]
+size = Vector3(1.84, 0.02, 0.08)
+
+[sub_resource type="BoxMesh" id="TrimSouth_Mesh_1"]
+size = Vector3(1.84, 0.02, 0.08)
+
+[node name="TownInteriorTileFloorWoodPlanks" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatSub")
+[node name="Plank1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.01, 0)
+mesh = SubResource("Plank1_Mesh_1")
+material_override = SubResource("MatPlankA")
+[node name="Plank2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.01, 0)
+mesh = SubResource("Plank2_Mesh_1")
+material_override = SubResource("MatPlankB")
+[node name="Plank3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.01, 0)
+mesh = SubResource("Plank3_Mesh_1")
+material_override = SubResource("MatPlankA")
+[node name="Plank4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.01, 0)
+mesh = SubResource("Plank4_Mesh_1")
+material_override = SubResource("MatPlankB")
+[node name="TrimNorth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.92)
+mesh = SubResource("TrimNorth_Mesh_1")
+material_override = SubResource("MatTrim")
+[node name="TrimSouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.92)
+mesh = SubResource("TrimSouth_Mesh_1")
+material_override = SubResource("MatTrim")

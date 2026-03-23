@@ -1,0 +1,98 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.34, 0.24, 0.14, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatWoodDark"]
+albedo_color = Color(0.24, 0.16, 0.1, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatVine"]
+albedo_color = Color(0.24, 0.36, 0.16, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="MatLeaf"]
+albedo_color = Color(0.2, 0.46, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatGlowBud"]
+albedo_color = Color(0.56, 0.9, 0.38, 1)
+emission_enabled = true
+emission = Color(0.16, 0.3, 0.1, 1)
+
+[sub_resource type="CylinderMesh" id="PostL_Mesh_1"]
+height = 1.4
+radius = 0.14
+
+[sub_resource type="CylinderMesh" id="PostR_Mesh_1"]
+height = 1.4
+radius = 0.14
+
+[sub_resource type="CylinderMesh" id="Arch_Mesh_1"]
+height = 1.64
+radius = 0.12
+
+[sub_resource type="CylinderMesh" id="VineCurtainL_Mesh_1"]
+height = 0.88
+radius = 0.05
+
+[sub_resource type="CylinderMesh" id="VineCurtainR_Mesh_1"]
+height = 0.84
+radius = 0.05
+
+[sub_resource type="BoxMesh" id="LeafCluster_Mesh_1"]
+size = Vector3(0.34, 0.12, 0.14)
+
+[sub_resource type="SphereMesh" id="GlowBud_Mesh_1"]
+
+[sub_resource type="CylinderMesh" id="HangingVine_Mesh_1"]
+height = 0.66
+radius = 0.03
+
+[node name="ForestNavGateVinesOpen" type="Node3D"]
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9962, 0.0872, 0, -0.0872, 0.9962, 0, 0, 0, 1, -0.78, 0.7, 0)
+mesh = SubResource("PostL_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9962, -0.0872, 0, 0.0872, 0.9962, 0, 0, 0, 1, 0.78, 0.7, 0)
+mesh = SubResource("PostR_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Arch" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, -0.866, 0, 0.866, 0.5, 0, 0, 0, 1, 0, 1.42, 0)
+mesh = SubResource("Arch_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="VineCurtainL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0.1736, 0, -0.1736, 0.9848, 0, 0, 0, 1, -0.26, 0.86, 0.2)
+mesh = SubResource("VineCurtainL_Mesh_1")
+material_override = SubResource("MatVine")
+[node name="VineCurtainR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, -0.1736, 0, 0.1736, 0.9848, 0, 0, 0, 1, 0.24, 0.84, 0.2)
+mesh = SubResource("VineCurtainR_Mesh_1")
+material_override = SubResource("MatVine")
+[node name="LeafCluster" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 0.06, 1.2, 0.18)
+mesh = SubResource("LeafCluster_Mesh_1")
+material_override = SubResource("MatLeaf")
+[node name="GlowBud" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.08, 0, 0, 0, 0.08, 0, 0, 0, 0.08, -0.08, 1.26, 0.28)
+mesh = SubResource("GlowBud_Mesh_1")
+material_override = SubResource("MatGlowBud")
+[node name="HangingVineCenter" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0.1736, 0, -0.1736, 0.9848, 0, 0, 0, 1, 0.04, 1.24, 0.2)
+mesh = SubResource("HangingVine_Mesh_1")
+material_override = SubResource("MatVine")
+[node name="LeafClumpL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.18, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -0.5, 1.46, 0.04)
+mesh = SubResource("GlowBud_Mesh_1")
+material_override = SubResource("MatLeaf")
+[node name="LeafClumpR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.18, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0.5, 1.46, 0.04)
+mesh = SubResource("GlowBud_Mesh_1")
+material_override = SubResource("MatLeaf")
+[node name="GlowBudB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, 0.14, 1.32, 0.26)
+mesh = SubResource("GlowBud_Mesh_1")
+material_override = SubResource("MatGlowBud")

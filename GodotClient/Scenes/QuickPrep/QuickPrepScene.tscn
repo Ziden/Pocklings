@@ -1,0 +1,124 @@
+[gd_scene load_steps=4 format=3 uid="uid://quickprep"]
+
+[ext_resource type="Script" path="res://Scripts/Roster/QuickPrepScene.cs" id="1"]
+[ext_resource type="Theme" path="res://Assets/AppTheme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/ScreenHeader.tscn" id="3"]
+
+[node name="QuickPrepScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Root" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = -12.0
+theme_override_constants/separation = 8
+
+[node name="Header" parent="Root" instance=ExtResource("3")]
+name = "Header"
+
+[node name="ContentScroll" type="ScrollContainer" parent="Root"]
+name = "ContentScroll"
+size_flags_vertical = 3
+size_flags_horizontal = 3
+
+[node name="ContentVBox" type="VBoxContainer" parent="Root/ContentScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="FloorLabel" type="Label" parent="Root/ContentScroll/ContentVBox"]
+name = "FloorLabel"
+layout_mode = 2
+text = "Floor 1 - Quick Prep"
+theme_override_font_sizes/font_size = 20
+
+[node name="ContentRow" type="BoxContainer" parent="Root/ContentScroll/ContentVBox"]
+name = "ContentRow"
+layout_mode = 2
+vertical = false
+size_flags_vertical = 3
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="EnemyPanel" type="PanelContainer" parent="Root/ContentScroll/ContentVBox/ContentRow"]
+size_flags_horizontal = 3
+
+[node name="EnemyVBox" type="VBoxContainer" parent="Root/ContentScroll/ContentVBox/ContentRow/EnemyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EnemyTitle" type="Label" parent="Root/ContentScroll/ContentVBox/ContentRow/EnemyPanel/EnemyVBox"]
+text = "Enemies"
+theme_override_font_sizes/font_size = 14
+
+[node name="EnemyGrid" type="GridContainer" parent="Root/ContentScroll/ContentVBox/ContentRow/EnemyPanel/EnemyVBox"]
+name = "EnemyGrid"
+columns = 3
+
+[node name="PartyPanel" type="PanelContainer" parent="Root/ContentScroll/ContentVBox/ContentRow"]
+size_flags_horizontal = 3
+
+[node name="PartyVBox" type="VBoxContainer" parent="Root/ContentScroll/ContentVBox/ContentRow/PartyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PartyTitle" type="Label" parent="Root/ContentScroll/ContentVBox/ContentRow/PartyPanel/PartyVBox"]
+text = "Your Party"
+theme_override_font_sizes/font_size = 14
+
+[node name="PartyGrid" type="GridContainer" parent="Root/ContentScroll/ContentVBox/ContentRow/PartyPanel/PartyVBox"]
+name = "PartyGrid"
+columns = 3
+
+[node name="TacticsPanel" type="PanelContainer" parent="Root/ContentScroll/ContentVBox/ContentRow"]
+size_flags_horizontal = 2
+
+[node name="TacticsVBox" type="VBoxContainer" parent="Root/ContentScroll/ContentVBox/ContentRow/TacticsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TacticsTitle" type="Label" parent="Root/ContentScroll/ContentVBox/ContentRow/TacticsPanel/TacticsVBox"]
+text = "Tactics"
+theme_override_font_sizes/font_size = 14
+
+[node name="TacticsHint" type="Label" parent="Root/ContentScroll/ContentVBox/ContentRow/TacticsPanel/TacticsVBox"]
+name = "TacticsHint"
+text = "Preset editing unlocks at Floor 2."
+theme_override_font_sizes/font_size = 12
+modulate = Color(0.65, 0.75, 0.95, 1)
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Root"]
+name = "Footer"
+layout_mode = 2
+alignment = 1
+custom_minimum_size = Vector2(0, 52)
+theme_override_constants/separation = 8
+
+[node name="AbandonButton" type="Button" parent="Root/Footer"]
+name = "AbandonButton"
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+text = "Abandon Run"
+
+[node name="Spacer" type="Control" parent="Root/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StartBattleButton" type="Button" parent="Root/Footer"]
+name = "StartBattleButton"
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+text = "Start Battle"

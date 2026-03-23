@@ -1,0 +1,79 @@
+[gd_scene load_steps=13 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.2, 0.18, 0.16, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.36, 0.32, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.52, 0.46, 0.4, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatSealGlow"]
+albedo_color = Color(0.4, 0.86, 0.92, 1)
+emission_enabled = true
+emission = Color(0.12, 0.3, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BackFrame_Mesh_1"]
+size = Vector3(2.08, 1.72, 0.24)
+
+[sub_resource type="CylinderMesh" id="RingOuter_Mesh_1"]
+height = 0.16
+radius = 0.84
+
+[sub_resource type="CylinderMesh" id="RingInner_Mesh_1"]
+height = 0.08
+radius = 0.64
+
+[sub_resource type="BoxMesh" id="SealPlate_Mesh_1"]
+size = Vector3(0.98, 0.98, 0.08)
+
+[sub_resource type="BoxMesh" id="GlyphA_Mesh_1"]
+size = Vector3(0.44, 0.08, 0.02)
+
+[sub_resource type="BoxMesh" id="GlyphB_Mesh_1"]
+size = Vector3(0.08, 0.44, 0.02)
+
+[sub_resource type="BoxMesh" id="GlyphC_Mesh_1"]
+size = Vector3(0.08, 0.44, 0.02)
+
+[sub_resource type="BoxMesh" id="GlyphD_Mesh_1"]
+size = Vector3(0.44, 0.08, 0.02)
+
+[node name="RoomExitSeal" type="Node3D"]
+
+[node name="BackFrame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, -0.4)
+mesh = SubResource("BackFrame_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="RingOuter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+mesh = SubResource("RingOuter_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="RingInner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0.08)
+mesh = SubResource("RingInner_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="SealPlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0.12)
+mesh = SubResource("SealPlate_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="GlyphA" type="MeshInstance3D" parent="SealPlate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0.05)
+mesh = SubResource("GlyphA_Mesh_1")
+material_override = SubResource("MatSealGlow")
+[node name="GlyphB" type="MeshInstance3D" parent="SealPlate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0, 0.05)
+mesh = SubResource("GlyphB_Mesh_1")
+material_override = SubResource("MatSealGlow")
+[node name="GlyphC" type="MeshInstance3D" parent="SealPlate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0, 0.05)
+mesh = SubResource("GlyphC_Mesh_1")
+material_override = SubResource("MatSealGlow")
+[node name="GlyphD" type="MeshInstance3D" parent="SealPlate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0.05)
+mesh = SubResource("GlyphD_Mesh_1")
+material_override = SubResource("MatSealGlow")

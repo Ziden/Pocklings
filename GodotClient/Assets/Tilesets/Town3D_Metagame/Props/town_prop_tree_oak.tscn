@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatBark"]
+albedo_color = Color(0.34, 0.24, 0.14, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatLeafDark"]
+albedo_color = Color(0.2, 0.44, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatLeafLight"]
+albedo_color = Color(0.28, 0.56, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="Trunk_Mesh_1"]
+height = 2.16
+radius = 0.22
+
+[sub_resource type="SphereMesh" id="CrownMain_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="CrownL_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="CrownR_Mesh_1"]
+
+[node name="TownPropTreeOak" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
+mesh = SubResource("Trunk_Mesh_1")
+material_override = SubResource("MatBark")
+[node name="CrownMain" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9, 0, 0, 0, 0.64, 0, 0, 0, 0.9, 0, 2.14, 0)
+mesh = SubResource("CrownMain_Mesh_1")
+material_override = SubResource("MatLeafDark")
+[node name="CrownL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.56, 0, 0, 0, 0.44, 0, 0, 0, 0.56, -0.56, 2.02, 0.12)
+mesh = SubResource("CrownL_Mesh_1")
+material_override = SubResource("MatLeafLight")
+[node name="CrownR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.56, 0, 0, 0, 0.44, 0, 0, 0, 0.56, 0.56, 2.02, -0.08)
+mesh = SubResource("CrownR_Mesh_1")
+material_override = SubResource("MatLeafLight")

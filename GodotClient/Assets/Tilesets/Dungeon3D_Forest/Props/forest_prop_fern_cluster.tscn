@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatLeafDark"]
+albedo_color = Color(0.16, 0.4, 0.14, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatLeafLight"]
+albedo_color = Color(0.24, 0.54, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatStem"]
+albedo_color = Color(0.28, 0.24, 0.12, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="Stem_Mesh_1"]
+height = 0.2
+radius = 0.03
+
+[sub_resource type="BoxMesh" id="FrondN_Mesh_1"]
+size = Vector3(0.26, 0.03, 0.08)
+
+[sub_resource type="BoxMesh" id="FrondS_Mesh_1"]
+size = Vector3(0.24, 0.03, 0.08)
+
+[sub_resource type="BoxMesh" id="FrondE_Mesh_1"]
+size = Vector3(0.24, 0.03, 0.08)
+
+[sub_resource type="BoxMesh" id="FrondW_Mesh_1"]
+size = Vector3(0.24, 0.03, 0.08)
+
+[node name="ForestPropFernCluster" type="Node3D"]
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("Stem_Mesh_1")
+material_override = SubResource("MatStem")
+[node name="FrondN" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 0, 0.16, 0.2)
+mesh = SubResource("FrondN_Mesh_1")
+material_override = SubResource("MatLeafLight")
+[node name="FrondS" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 0, 0.16, -0.2)
+mesh = SubResource("FrondS_Mesh_1")
+material_override = SubResource("MatLeafDark")
+[node name="FrondE" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 0.2, 0.15, 0)
+mesh = SubResource("FrondE_Mesh_1")
+material_override = SubResource("MatLeafLight")
+[node name="FrondW" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, 0.1736, -0.2, 0.15, 0)
+mesh = SubResource("FrondW_Mesh_1")
+material_override = SubResource("MatLeafDark")
+[node name="FrondNE" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 0.14, 0.17, 0.14)
+mesh = SubResource("FrondN_Mesh_1")
+material_override = SubResource("MatLeafLight")
+[node name="FrondSW" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -0.14, 0.14, -0.14)
+mesh = SubResource("FrondS_Mesh_1")
+material_override = SubResource("MatLeafDark")
+[node name="BabyFernStem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.06, -0.18)
+mesh = SubResource("Stem_Mesh_1")
+material_override = SubResource("MatStem")
+[node name="BabyFernFrond" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 0.2, 0.1, -0.1)
+mesh = SubResource("FrondE_Mesh_1")
+material_override = SubResource("MatLeafLight")

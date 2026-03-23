@@ -1,0 +1,81 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.56, 0.56, 0.58, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="MatWall"]
+albedo_color = Color(0.9, 0.9, 0.92, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatRoof"]
+albedo_color = Color(0.5, 0.24, 0.24, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="MatCross"]
+albedo_color = Color(0.94, 0.24, 0.24, 1)
+emission_enabled = true
+emission = Color(0.28, 0.08, 0.08, 1)
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2.2, 0.28, 1.34)
+
+[sub_resource type="BoxMesh" id="Body_Mesh_1"]
+size = Vector3(2, 1.4, 1.12)
+
+[sub_resource type="BoxMesh" id="Roof_Mesh_1"]
+size = Vector3(2.28, 0.28, 1.38)
+
+[sub_resource type="BoxMesh" id="Door_Mesh_1"]
+size = Vector3(0.48, 0.84, 0.08)
+
+[sub_resource type="BoxMesh" id="WindowL_Mesh_1"]
+size = Vector3(0.3, 0.24, 0.08)
+
+[sub_resource type="BoxMesh" id="WindowR_Mesh_1"]
+size = Vector3(0.3, 0.24, 0.08)
+
+[sub_resource type="BoxMesh" id="CrossVertical_Mesh_1"]
+size = Vector3(0.08, 0.24, 0.04)
+
+[sub_resource type="BoxMesh" id="CrossHorizontal_Mesh_1"]
+size = Vector3(0.2, 0.08, 0.04)
+
+[node name="TownBuildingClinic" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, -0.08)
+mesh = SubResource("Body_Mesh_1")
+material_override = SubResource("MatWall")
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9397, 0.342, 0, -0.342, 0.9397, 0, 1.74, -0.08)
+mesh = SubResource("Roof_Mesh_1")
+material_override = SubResource("MatRoof")
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0.52)
+mesh = SubResource("Door_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="WindowL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.98, 0.52)
+mesh = SubResource("WindowL_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="WindowR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.98, 0.52)
+mesh = SubResource("WindowR_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="CrossVertical" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, 0.6)
+mesh = SubResource("CrossVertical_Mesh_1")
+material_override = SubResource("MatCross")
+[node name="CrossHorizontal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, 0.6)
+mesh = SubResource("CrossHorizontal_Mesh_1")
+material_override = SubResource("MatCross")

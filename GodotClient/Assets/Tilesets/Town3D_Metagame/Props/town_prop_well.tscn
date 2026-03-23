@@ -1,0 +1,60 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.54, 0.54, 0.58, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.34, 0.23, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatRoof"]
+albedo_color = Color(0.62, 0.28, 0.22, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="MatWater"]
+albedo_color = Color(0.14, 0.46, 0.62, 0.76)
+transparency = 1
+roughness = 0.08
+
+[sub_resource type="CylinderMesh" id="Basin_Mesh_1"]
+height = 0.4
+radius = 0.46
+
+[sub_resource type="CylinderMesh" id="Water_Mesh_1"]
+height = 0.08
+radius = 0.34
+
+[sub_resource type="CylinderMesh" id="PostL_Mesh_1"]
+height = 1.0
+radius = 0.05
+
+[sub_resource type="CylinderMesh" id="PostR_Mesh_1"]
+height = 1.0
+radius = 0.05
+
+[sub_resource type="BoxMesh" id="Roof_Mesh_1"]
+size = Vector3(0.9, 0.12, 0.58)
+
+[node name="TownPropWell" type="Node3D"]
+
+[node name="Basin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Basin_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+mesh = SubResource("Water_Mesh_1")
+material_override = SubResource("MatWater")
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.86, 0)
+mesh = SubResource("PostL_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.86, 0)
+mesh = SubResource("PostR_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9659, 0.2588, 0, -0.2588, 0.9659, 0, 1.42, 0)
+mesh = SubResource("Roof_Mesh_1")
+material_override = SubResource("MatRoof")

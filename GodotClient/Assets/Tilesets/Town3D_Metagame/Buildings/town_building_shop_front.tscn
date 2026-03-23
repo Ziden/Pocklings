@@ -1,0 +1,80 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.54, 0.52, 0.48, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="MatPlaster"]
+albedo_color = Color(0.88, 0.82, 0.7, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.34, 0.23, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatCanopy"]
+albedo_color = Color(0.22, 0.5, 0.82, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="MatGoods"]
+albedo_color = Color(0.86, 0.68, 0.3, 1)
+roughness = 0.78
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2.2, 0.28, 1.3)
+
+[sub_resource type="BoxMesh" id="Body_Mesh_1"]
+size = Vector3(2, 1.4, 1.08)
+
+[sub_resource type="BoxMesh" id="Roof_Mesh_1"]
+size = Vector3(2.24, 0.3, 1.3)
+
+[sub_resource type="BoxMesh" id="Canopy_Mesh_1"]
+size = Vector3(1.86, 0.14, 0.6)
+
+[sub_resource type="BoxMesh" id="Counter_Mesh_1"]
+size = Vector3(1.6, 0.34, 0.14)
+
+[sub_resource type="BoxMesh" id="GoodsA_Mesh_1"]
+size = Vector3(0.26, 0.12, 0.16)
+
+[sub_resource type="BoxMesh" id="GoodsB_Mesh_1"]
+size = Vector3(0.24, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="Sign_Mesh_1"]
+size = Vector3(0.34, 0.2, 0.06)
+
+[node name="TownBuildingShopFront" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, -0.06)
+mesh = SubResource("Body_Mesh_1")
+material_override = SubResource("MatPlaster")
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9397, 0.342, 0, -0.342, 0.9397, 0, 1.7, -0.08)
+mesh = SubResource("Roof_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Canopy" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9659, 0.2588, 0, -0.2588, 0.9659, 0, 1.06, 0.38)
+mesh = SubResource("Canopy_Mesh_1")
+material_override = SubResource("MatCanopy")
+[node name="Counter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0.5)
+mesh = SubResource("Counter_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="GoodsA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -0.36, 0.76, 0.44)
+mesh = SubResource("GoodsA_Mesh_1")
+material_override = SubResource("MatGoods")
+[node name="GoodsB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 0.34, 0.76, 0.46)
+mesh = SubResource("GoodsB_Mesh_1")
+material_override = SubResource("MatGoods")
+[node name="Sign" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 1.08, 0.46)
+mesh = SubResource("Sign_Mesh_1")
+material_override = SubResource("MatWood")

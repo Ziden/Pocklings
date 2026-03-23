@@ -1,0 +1,95 @@
+[
+  {
+    "name": "Voltick",
+    "type": "Volt",
+    "role": "Storm Relay Courier",
+    "origin": "Voltick nest around Strata VI, Storm Belfry, in ledges between charged towers. Their plumage stores static from bell-wind storms.",
+    "purpose": "They carry electric charge between ancient tower nodes, keeping old warning systems alive. When Voltick routes fail, large zones lose storm timing and become unpredictable.",
+    "nature": "Restless, curious, and competitive, Voltick challenge anyone they respect to races, dives, and reaction tests. They are often the first to detect aerial threats and collapsing bridges.",
+    "bond_hook": "An oath route involves repairing a broken relay spire while gliding through lightning lanes with a Voltick scout as your guide."
+  },  {
+    "name": "Voidscrawl",
+    "type": "Umbral",
+    "role": "Null Boundary Predator",
+    "origin": "Voidscrawl manifests in Strata IX, Null Scriptorium, from rift ink storms and erased cartographer records. It is said each Voidscrawl contains fragments of lost maps.",
+    "purpose": "Voidscrawl patrols boundary faults where reality and null bleed overlap. They consume unstable traces before those traces spread into nearby strata.",
+    "nature": "Cold, brilliant, and unreadable, Voidscrawl tests identity itself. It reacts strongly to broken promises and can track oathbreakers across several floors.",
+    "bond_hook": "Only rare crews can form this pact, usually by entering a memory-failed chamber, naming themselves truthfully, and returning with every member accounted for."
+  },
+   {
+    "name": "Tidepaw",
+    "type": "Mist",
+    "role": "Flooded Reliquary Keeper",
+    "origin": "Tidepaw emerge from pressure pools in Strata III, Flooded Reliquary, where mist-water flows through ancient vault pipes. Mist Choir healers believe Tidepaw remember the pulse pattern of every channel they are born near.",
+    "purpose": "They regulate water pressure between chambers and prevent flood surges that could drown entire expedition routes. They also recover lost relics from deep water shafts.",
+    "nature": "Tidepaw are observant, protective, and hard to panic. In social scenes they are known to watch body language before they trust spoken words.",
+    "bond_hook": "A common oath path is helping a Tidepaw restore a collapsed tide gate while rival scavengers try to steal the gate pearl core."
+  },  {
+    "name": "Thicket",
+    "type": "Flora",
+    "role": "Root Archive Warden",
+    "origin": "Thicket lines root themselves through Strata II, Whisper Moss Warrens, especially around fairy rings and glade altars. Root Covenant druids call these networks the Green Script.",
+    "purpose": "Thicket controls runaway growth and stores corridor memory in root knots. When maps fail, these knots can reveal old safe paths to those they trust.",
+    "nature": "Thicket are playful tricksters until sacred ground is threatened. They favor subtle control over direct force and often test visiting monster packs with harmless vine snares before accepting parley.",
+    "bond_hook": "One oath route is recovering a stolen seed-idol from Ashmarket smugglers and returning it to a bramble shrine before moonrise."
+  }, {
+    "name": "Pebblor",
+    "type": "Crystal",
+    "role": "Structural Anchor Beast",
+    "origin": "Pebblor awaken inside Strata V, Crystal Choir, when choir shards resonate with tectonic stress. Keepers of Glass identify family lines by tone, not color.",
+    "purpose": "Pebblor stabilize load-bearing halls and absorb shock from shifting chambers. If a Pebblor line abandons a corridor, that corridor usually collapses within weeks.",
+    "nature": "Deliberate and stoic, Pebblor rarely speak through motion unless it matters. They value promises, routines, and crews that do not leave allies behind.",
+    "bond_hook": "A common bond quest is helping a Pebblor clan hold a crystal bridge during a stormquake while non-combatant den clusters evacuate through Bell of Return routes."
+  },  {
+    "name": "Mouldrift",
+    "type": "Fungus",
+    "role": "Decay Recycler",
+    "origin": "Mouldrift colonies form in wet fungal vaults throughout Strata II and III, often near abandoned camps and old battle sites. They grow from spore crowns fed by memory-rich residue.",
+    "purpose": "Mouldrift breaks down rot, stale magic, and emotional residue after conflict. Without them, corrupted zones spread faster and attract null anomalies.",
+    "nature": "Quiet and alien, Mouldrift communicates through scent and pulse rather than obvious gestures. Many crews fear them until they learn that most Mouldrift aggression is defensive cleanup behavior.",
+    "bond_hook": "A classic oath trial is helping a Mouldrift ring cleanse an oathbreak rot outbreak before it reaches Lantern Rest's water routes."
+  },
+   {
+    "name": "Moss Viper (Prototype)",
+    "status": "Prototype lineage, observed but not formally classified by lorekeeper councils",
+    "origin": "Moss Viper sightings come from root-glass tunnels between Strata II and III, where flooded stone meets living vine corridors. No known clutch site has been mapped twice in the same location.",
+    "purpose": "The likely role is corridor equilibrium: controlling invasive species and forcing movement discipline in overgrown zones. Some Root Covenant records claim Moss Vipers appear only when routes become too easy.",
+    "nature": "Moss Vipers are patient ambushers with unusual environmental awareness. They react to vibration patterns more than sight and can remain still for hours.",
+    "bond_hook": "A future oath arc could involve negotiating peace between a Moss Viper den and a Lantern Guild clearing pack whose expansion threatens sacred root routes."
+  },  {
+    "name": "Grubmite",
+    "type": "Fauna",
+    "role": "Tunnel Web Scout",
+    "origin": "Grubmite broods hatch in silk vents between Strata I and II, usually near ruined watchposts and narrow root tunnels. Their eggs absorb trace mineral heat, which sets brood temperament.",
+    "purpose": "Grubmite weave warning webs that detect cave shifts, weak floors, and incoming predators. Many safe routes used by novice monster teams exist only because Grubmite colonies maintain them.",
+    "nature": "Fast, suspicious, and territorial, Grubmite trust actions over gifts. They prefer ambush play and rarely attack head-on unless guarding young.",
+    "bond_hook": "A strong oath scenario is clearing a toxic spill from a brood chamber and escorting hatchlings to a new nest before a collapse tide arrives."
+  },  {
+    "name": "Frostmaw",
+    "type": "Frostbite",
+    "role": "Winter Current Hunter",
+    "origin": "Frostmaw packs roam Strata VII, Hoarfang Galleries, where mirrored ice channels funnel constant cold winds. Each pack marks territory with breath-frost sigils.",
+    "purpose": "Frostmaw cull unstable predator lines and prevent overpopulation in frozen lanes. They also keep white silence pockets from expanding into navigation routes.",
+    "nature": "Proud and direct, Frostmaw respect strength with restraint. They challenge leaders who posture without commitment and honor those who protect the weak.",
+    "bond_hook": "A known pact trial is escorting a Frostmaw alpha through a collapsing ice gallery to reclaim an ancestral horn before rival hunters do."
+  },
+    {
+    "name": "Embrix",
+    "type": "Plasma",
+    "role": "Cinder Kiln Custodian",
+    "origin": "Embrix hatch in Strata IV, Cinder Kiln Pass, inside ember pylons where furnace winds and mineral sparks collide. They are called 'coal hearts' by Ashbound Wardens.",
+    "purpose": "Embrix burn away rot, unstable mold, and dead fuel that would otherwise choke the kiln passages. Without them, heat vents clog and entire gate corridors fail.",
+    "nature": "Embrix are proud and impatient. They respect bold decisions, but only follow leaders who can stay calm while everything is on fire.",
+    "bond_hook": "A classic Concord Oath scene is defending an Embrix brood from Null Scribe saboteurs trying to poison a furnace shrine with rift ink."
+  },
+
+  {
+    "name": "Cindergate",
+    "type": "Ash",
+    "role": "Seal Warden Colossus",
+    "origin": "Cindergate are forged in Strata VIII, Ashen Gateworks, around ancient seal-forges built before current pack history. Each carries a core rune tied to one specific gate line.",
+    "purpose": "They guard Spiral Seals that lock dangerous engine chambers and war relic foundries. If Cindergate wardens fall, old forge sectors wake and flood nearby zones with unstable ashstorms.",
+    "nature": "Cindergate are stern, ritual-minded guardians. They trust oaths, records, and lawful conduct, and distrust any crew that profits from sabotage.",
+    "bond_hook": "To bond one, a rival pack usually helps repair a broken gate vow and defend the seal chamber through one full ashstorm cycle."
+  }
+]

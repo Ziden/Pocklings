@@ -1,0 +1,122 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Ground/town_ground_cobble_plaza.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Ground/town_ground_cobble_path.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Ground/town_ground_grass_patch.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Ground/town_ground_garden_plot.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Ground/town_ground_stone_bridge.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Ground/town_ground_low_fence.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Buildings/town_building_inn_front.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Buildings/town_building_shop_front.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Buildings/town_building_guild_hall.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Buildings/town_building_house_small.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Buildings/town_building_house_tall.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Buildings/town_building_clinic.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Props/town_prop_lamp_post.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Props/town_prop_well.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Props/town_prop_bench.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Props/town_prop_signpost.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Props/town_prop_market_stall.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Props/town_prop_crate_stack.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Props/town_prop_tree_oak.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Props/town_prop_flower_planter.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Landmarks/town_landmark_fountain_square.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Landmarks/town_landmark_notice_board.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Landmarks/town_landmark_training_dummy.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Landmarks/town_landmark_hero_statue.tscn" id="24"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Landmarks/town_landmark_main_gate.tscn" id="25"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+background_color = Color(0.62, 0.78, 0.92, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.82, 0.84, 1)
+ambient_light_energy = 1.12
+
+[node name="TownMetagameTilesetShowcase" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9396926, -0.11697778, 0.3213938, 0, 0.9396926, 0.34202015, -0.34202015, -0.3213938, 0.8830222, 0, 8.6, 27.2)
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.73135364, -0.36212972, 0.57714516, 0, 0.84659714, 0.53223795, -0.6819984, -0.38943028, 0.61822134, 0, 10.4, 0)
+light_energy = 2.1
+shadow_enabled = true
+
+[node name="G1_Plaza" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -6)
+
+[node name="G2_Path" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
+
+[node name="G3_Grass" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -6)
+
+[node name="G4_Garden" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="G5_Bridge" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -6)
+
+[node name="G6_Fence" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -6)
+
+[node name="B7_Inn" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -6)
+
+[node name="B8_Shop" parent="." instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -2)
+
+[node name="B9_Guild" parent="." instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+
+[node name="B10_HouseS" parent="." instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2)
+
+[node name="B11_HouseT" parent="." instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="B12_Clinic" parent="." instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2)
+
+[node name="P13_Lamp" parent="." instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+
+[node name="P14_Well" parent="." instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -2)
+
+[node name="P15_Bench" parent="." instance=ExtResource("15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 2)
+
+[node name="P16_Sign" parent="." instance=ExtResource("16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2)
+
+[node name="P17_Stall" parent="." instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 2)
+
+[node name="P18_Crates" parent="." instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="P19_Tree" parent="." instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 2)
+
+[node name="P20_Planter" parent="." instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
+
+[node name="L21_Fountain" parent="." instance=ExtResource("21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 2)
+
+[node name="L22_Board" parent="." instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 6)
+
+[node name="L23_Dummy" parent="." instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 6)
+
+[node name="L24_Statue" parent="." instance=ExtResource("24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 6)
+
+[node name="L25_Gate" parent="." instance=ExtResource("25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)

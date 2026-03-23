@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatMetal"]
+albedo_color = Color(0.44, 0.42, 0.38, 1)
+metallic = 0.45
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="Seat_Mesh_1"]
+size = Vector3(1.2, 0.1, 0.34)
+
+[sub_resource type="BoxMesh" id="Back_Mesh_1"]
+size = Vector3(1.2, 0.32, 0.08)
+
+[sub_resource type="BoxMesh" id="LegL_Mesh_1"]
+size = Vector3(0.1, 0.24, 0.22)
+
+[sub_resource type="BoxMesh" id="LegR_Mesh_1"]
+size = Vector3(0.1, 0.24, 0.22)
+
+[node name="TownPropBench" type="Node3D"]
+
+[node name="Seat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+mesh = SubResource("Seat_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -0.12)
+mesh = SubResource("Back_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="LegL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.12, 0)
+mesh = SubResource("LegL_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="LegR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.12, 0)
+mesh = SubResource("LegR_Mesh_1")
+material_override = SubResource("MatMetal")

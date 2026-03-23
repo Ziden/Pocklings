@@ -1,0 +1,62 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatPlaster"]
+albedo_color = Color(0.9, 0.84, 0.72, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatBeam"]
+albedo_color = Color(0.34, 0.22, 0.13, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatBase"]
+albedo_color = Color(0.52, 0.5, 0.46, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatTrim"]
+albedo_color = Color(0.62, 0.58, 0.5, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Wall_Mesh_1"]
+size = Vector3(2, 1.8, 0.24)
+
+[sub_resource type="BoxMesh" id="BaseTrim_Mesh_1"]
+size = Vector3(2.04, 0.22, 0.08)
+
+[sub_resource type="BoxMesh" id="TopTrim_Mesh_1"]
+size = Vector3(2.04, 0.16, 0.08)
+
+[sub_resource type="BoxMesh" id="BeamL_Mesh_1"]
+size = Vector3(0.12, 1.54, 0.06)
+
+[sub_resource type="BoxMesh" id="BeamR_Mesh_1"]
+size = Vector3(0.12, 1.54, 0.06)
+
+[sub_resource type="BoxMesh" id="BeamMid_Mesh_1"]
+size = Vector3(1.48, 0.12, 0.06)
+
+[node name="TownInteriorTileWallPlasterBeam" type="Node3D"]
+
+[node name="Wall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("Wall_Mesh_1")
+material_override = SubResource("MatPlaster")
+[node name="BaseTrim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.08)
+mesh = SubResource("BaseTrim_Mesh_1")
+material_override = SubResource("MatBase")
+[node name="TopTrim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0.08)
+mesh = SubResource("TopTrim_Mesh_1")
+material_override = SubResource("MatTrim")
+[node name="BeamL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.9, 0.1)
+mesh = SubResource("BeamL_Mesh_1")
+material_override = SubResource("MatBeam")
+[node name="BeamR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66, 0.9, 0.1)
+mesh = SubResource("BeamR_Mesh_1")
+material_override = SubResource("MatBeam")
+[node name="BeamMid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0.1)
+mesh = SubResource("BeamMid_Mesh_1")
+material_override = SubResource("MatBeam")

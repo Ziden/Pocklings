@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://btib7stm3uhry"]
+
+[ext_resource type="Shader" uid="uid://bkv76xemync0e" path="res://Assets/toon.gdshader" id="1_l1mfa"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_l1mfa")
+shader_parameter/albedo_color = Color(0.60215193, 0.5419236, 0.4467005, 1)
+shader_parameter/band_count = 6.0
+shader_parameter/band_softness = 0.08
+shader_parameter/shadow_darkness = 0.7530000357675
+shader_parameter/highlight_boost = 1.1

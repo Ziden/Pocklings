@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatRock"]
+albedo_color = Color(0.32, 0.3, 0.34, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="MatCrystalA"]
+albedo_color = Color(0.34, 0.78, 0.94, 1)
+emission_enabled = true
+emission = Color(0.1, 0.3, 0.42, 1)
+roughness = 0.16
+
+[sub_resource type="StandardMaterial3D" id="MatCrystalB"]
+albedo_color = Color(0.74, 0.48, 0.96, 1)
+emission_enabled = true
+emission = Color(0.24, 0.1, 0.38, 1)
+roughness = 0.18
+
+[sub_resource type="BoxMesh" id="BaseRock_Mesh_1"]
+size = Vector3(0.72, 0.16, 0.6)
+
+[sub_resource type="CylinderMesh" id="CrystalTall_Mesh_1"]
+height = 0.62
+radius = 0.09
+
+[sub_resource type="CylinderMesh" id="CrystalMid_Mesh_1"]
+height = 0.44
+radius = 0.08
+
+[sub_resource type="CylinderMesh" id="CrystalSmall_Mesh_1"]
+height = 0.34
+radius = 0.07
+
+[node name="BreakableCrystalCluster" type="Node3D"]
+
+[node name="BaseRock" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("BaseRock_Mesh_1")
+material_override = SubResource("MatRock")
+[node name="CrystalTall" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -0.08, 0.38, 0.02)
+mesh = SubResource("CrystalTall_Mesh_1")
+material_override = SubResource("MatCrystalA")
+[node name="CrystalMid" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 0.16, 0.29, -0.08)
+mesh = SubResource("CrystalMid_Mesh_1")
+material_override = SubResource("MatCrystalB")
+[node name="CrystalSmall" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -0.24, 0.24, -0.12)
+mesh = SubResource("CrystalSmall_Mesh_1")
+material_override = SubResource("MatCrystalA")

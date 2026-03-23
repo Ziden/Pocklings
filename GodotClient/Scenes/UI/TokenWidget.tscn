@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://stw8fl57j0oa"]
+
+[ext_resource type="Script" path="res://Scripts/UI/TokenWidget.cs" id="1"]
+[ext_resource type="LabelSettings" uid="uid://dqo6woskf841d" path="res://Assets/small_label.tres" id="2_txo51"]
+
+[sub_resource type="StyleBoxFlat" id="BgStyle"]
+bg_color = Color(0.04, 0.04, 0.06, 0.75)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.55, 0.6, 0.4)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="HpBarBg"]
+bg_color = Color(0.12, 0.08, 0.08, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="HpBarFill"]
+bg_color = Color(0.22, 0.88, 0.28, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="EnergyBarBg"]
+bg_color = Color(0.08, 0.08, 0.14, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="EnergyBarFill"]
+bg_color = Color(0.35, 0.72, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="FontFile" id="FontFile_bcvne"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/2/0/ascent = 0.0
+cache/0/2/0/descent = 0.0
+cache/0/2/0/underline_position = 0.0
+cache/0/2/0/underline_thickness = 0.0
+cache/0/2/0/scale = 1.0
+cache/0/5/0/ascent = 0.0
+cache/0/5/0/descent = 0.0
+cache/0/5/0/underline_position = 0.0
+cache/0/5/0/underline_thickness = 0.0
+cache/0/5/0/scale = 1.0
+cache/0/3/0/ascent = 0.0
+cache/0/3/0/descent = 0.0
+cache/0/3/0/underline_position = 0.0
+cache/0/3/0/underline_thickness = 0.0
+cache/0/3/0/scale = 1.0
+cache/0/4/0/ascent = 0.0
+cache/0/4/0/descent = 0.0
+cache/0/4/0/underline_position = 0.0
+cache/0/4/0/underline_thickness = 0.0
+cache/0/4/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_txo51"]
+font = SubResource("FontFile_bcvne")
+font_size = 4
+outline_size = 1
+outline_color = Color(9.62615e-07, 0, 0.46583444, 0.95686275)
+
+[node name="TokenWidget" type="Control" unique_id=1418989167]
+custom_minimum_size = Vector2(54, 28)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 54.0
+offset_bottom = 28.0
+script = ExtResource("1")
+
+[node name="Background" type="Panel" parent="." unique_id=932606830]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("BgStyle")
+
+[node name="NameLbl" type="Label" parent="." unique_id=1801258257]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 51.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HpBar" type="ProgressBar" parent="." unique_id=2084448761]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 13.0
+offset_right = 51.0
+offset_bottom = 19.0
+theme_override_styles/background = SubResource("HpBarBg")
+theme_override_styles/fill = SubResource("HpBarFill")
+value = 100.0
+show_percentage = false
+
+[node name="HpValueLbl" type="Label" parent="." unique_id=1206933077]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 12.0
+offset_right = 52.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 6
+text = "100/100"
+label_settings = ExtResource("2_txo51")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnergyBar" type="ProgressBar" parent="." unique_id=672278161]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 20.0
+offset_right = 51.0
+offset_bottom = 23.0
+theme_override_styles/background = SubResource("EnergyBarBg")
+theme_override_styles/fill = SubResource("EnergyBarFill")
+value = 100.0
+show_percentage = false
+
+[node name="EnergyValueLbl" type="Label" parent="." unique_id=1817753639]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 17.0
+offset_right = 38.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 6
+text = "10/10"
+label_settings = SubResource("LabelSettings_txo51")
+horizontal_alignment = 1
+vertical_alignment = 1

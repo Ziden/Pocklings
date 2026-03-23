@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/tile_floor_ornate.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/tile_wall_fortified.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/tile_corner_sanctum.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/tile_pillar_heroic.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/tile_stairs_grand.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/tile_water_sanctuary.tscn" id="6"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+background_color = Color(0.058, 0.063, 0.074, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.64, 0.72, 1)
+ambient_light_energy = 1.25
+
+[node name="DungeonTilesetStylizedShowcase" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9396926, -0.11697778, 0.3213938, 0, 0.9396926, 0.34202015, -0.34202015, -0.3213938, 0.8830222, 0, 4.5, 13.8)
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.73135364, -0.36212972, 0.57714516, 0, 0.84659714, 0.53223795, -0.6819984, -0.38943028, 0.61822134, 0, 7, 0)
+light_energy = 2.4
+shadow_enabled = true
+
+[node name="FloorOrnate" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -1.8)
+
+[node name="WallFortified" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -1.8)
+
+[node name="CornerSanctum" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -1.8)
+
+[node name="PillarHeroic" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -1.8)
+
+[node name="StairsGrand" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0, 2.1)
+
+[node name="WaterSanctuary" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2.1)

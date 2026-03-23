@@ -1,0 +1,70 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.5, 0.5, 0.54, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatBanner"]
+albedo_color = Color(0.22, 0.56, 0.84, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="MatMetal"]
+albedo_color = Color(0.58, 0.56, 0.5, 1)
+metallic = 0.35
+roughness = 0.48
+
+[sub_resource type="BoxMesh" id="TowerL_Mesh_1"]
+size = Vector3(0.6, 2.0, 0.9)
+
+[sub_resource type="BoxMesh" id="TowerR_Mesh_1"]
+size = Vector3(0.6, 2.0, 0.9)
+
+[sub_resource type="BoxMesh" id="Lintel_Mesh_1"]
+size = Vector3(2.56, 0.28, 0.94)
+
+[sub_resource type="BoxMesh" id="GateDoor_Mesh_1"]
+size = Vector3(1.26, 1.42, 0.1)
+
+[sub_resource type="BoxMesh" id="Band_Mesh_1"]
+size = Vector3(1.3, 0.12, 0.02)
+
+[sub_resource type="BoxMesh" id="BannerL_Mesh_1"]
+size = Vector3(0.28, 0.62, 0.04)
+
+[sub_resource type="BoxMesh" id="BannerR_Mesh_1"]
+size = Vector3(0.28, 0.62, 0.04)
+
+[node name="TownLandmarkMainGate" type="Node3D"]
+
+[node name="TowerL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.22, 1.0, 0)
+mesh = SubResource("TowerL_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="TowerR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.22, 1.0, 0)
+mesh = SubResource("TowerR_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="Lintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, 0)
+mesh = SubResource("Lintel_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="GateDoor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0.44)
+mesh = SubResource("GateDoor_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Band" type="MeshInstance3D" parent="GateDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0.06)
+mesh = SubResource("Band_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="BannerL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.48, 0.54)
+mesh = SubResource("BannerL_Mesh_1")
+material_override = SubResource("MatBanner")
+[node name="BannerR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.48, 0.54)
+mesh = SubResource("BannerR_Mesh_1")
+material_override = SubResource("MatBanner")

@@ -1,0 +1,83 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.2, 0.18, 0.16, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.34, 0.31, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.5, 0.46, 0.4, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatSanctumGlow"]
+albedo_color = Color(0.34, 0.86, 0.78, 1)
+emission_enabled = true
+emission = Color(0.12, 0.34, 0.28, 1)
+
+[sub_resource type="BoxMesh" id="BackWall_Mesh_1"]
+size = Vector3(1.8, 1.68, 0.2)
+
+[sub_resource type="BoxMesh" id="SideWallL_Mesh_1"]
+size = Vector3(0.24, 1.68, 0.88)
+
+[sub_resource type="BoxMesh" id="SideWallR_Mesh_1"]
+size = Vector3(0.24, 1.68, 0.88)
+
+[sub_resource type="BoxMesh" id="TopCap_Mesh_1"]
+size = Vector3(1.92, 0.2, 0.92)
+
+[sub_resource type="BoxMesh" id="PedestalBase_Mesh_1"]
+size = Vector3(0.76, 0.28, 0.62)
+
+[sub_resource type="BoxMesh" id="PedestalTop_Mesh_1"]
+size = Vector3(0.52, 0.12, 0.42)
+
+[sub_resource type="SphereMesh" id="ShrineOrb_Mesh_1"]
+
+[sub_resource type="BoxMesh" id="RuneA_Mesh_1"]
+size = Vector3(0.16, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="RuneB_Mesh_1"]
+size = Vector3(0.16, 0.08, 0.04)
+
+[node name="RoomAlcoveShrine" type="Node3D"]
+
+[node name="BackWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, -0.56)
+mesh = SubResource("BackWall_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="SideWallL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.84, -0.14)
+mesh = SubResource("SideWallL_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="SideWallR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.84, -0.14)
+mesh = SubResource("SideWallR_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="TopCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, -0.14)
+mesh = SubResource("TopCap_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="PedestalBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.14)
+mesh = SubResource("PedestalBase_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="PedestalTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, -0.14)
+mesh = SubResource("PedestalTop_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="ShrineOrb" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.14, 0, 0, 0, 0.18, 0, 0, 0, 0.14, 0, 0.54, -0.14)
+mesh = SubResource("ShrineOrb_Mesh_1")
+material_override = SubResource("MatSanctumGlow")
+[node name="RuneA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.78, -0.45)
+mesh = SubResource("RuneA_Mesh_1")
+material_override = SubResource("MatSanctumGlow")
+[node name="RuneB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.98, -0.45)
+mesh = SubResource("RuneB_Mesh_1")
+material_override = SubResource("MatSanctumGlow")

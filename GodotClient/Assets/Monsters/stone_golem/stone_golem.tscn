@@ -1,0 +1,238 @@
+[gd_scene format=3 uid="uid://m5rockgolem"]
+
+[ext_resource type="Material" uid="uid://btib7stm3uhry" path="res://Assets/Monsters/stone_golem/stone_golem.tres" id="1_vfokm"]
+[ext_resource type="Shader" uid="uid://bask6pto3x7fr" path="res://Assets/outline.gdshader" id="2_jy5ct"]
+[ext_resource type="Material" uid="uid://bf2nbsqop3qkj" path="res://Assets/outline.tres" id="3_pkx5c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rock"]
+albedo_color = Color(0.43137255, 0.43137255, 0.4509804, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rock_light"]
+albedo_color = Color(0.60784316, 0.60784316, 0.6313726, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rock_dark"]
+albedo_color = Color(0.24313726, 0.24313726, 0.2627451, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lava"]
+albedo_color = Color(0.96862745, 0.45490196, 0.07450981, 1)
+emission_enabled = true
+emission = Color(1, 0.5058824, 0.12156863, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+albedo_color = Color(0.9411765, 0.9254902, 0.85882354, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w3ngl"]
+render_priority = 0
+shader = ExtResource("2_jy5ct")
+shader_parameter/outline_width = 0.03
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pkx5c"]
+
+[node name="M5" type="Node3D" unique_id=923885720]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=151560186]
+
+[node name="Torso" type="CSGBox3D" parent="Node3D" unique_id=1927886194]
+transform = Transform3D(1.24, 0, 0, 0, 0.94, 0, 0, 0, 0.86, -0.00592041, -1.1785493, -0.042951107)
+material_override = ExtResource("1_vfokm")
+material = SubResource("StandardMaterial3D_rock")
+
+[node name="ChestPlate" type="CSGBox3D" parent="Node3D/Torso" unique_id=1583222452]
+transform = Transform3D(0.78, 0, 0, 0, 0.54, 0, 0, 0, 0.22, 0, 0.04296875, 0.4609375)
+material = SubResource("StandardMaterial3D_rock_light")
+
+[node name="LeftShoulder" type="CSGSphere3D" parent="Node3D/Torso" unique_id=1330150048]
+transform = Transform3D(0.46, 0, 0, 0, 0.4, 0, 0, 0, 0.46, -0.8046875, 0.12109375, 0.125)
+material = SubResource("StandardMaterial3D_rock")
+
+[node name="LeftArm" type="CSGBox3D" parent="Node3D/Torso/LeftShoulder" unique_id=937377206]
+transform = Transform3D(0.26, 0, 0, 0, 0.24, 0, 0, 0, 0.56, -0.046875, -0.1484375, -0.359375)
+material = SubResource("StandardMaterial3D_rock")
+
+[node name="LeftFist" type="CSGSphere3D" parent="Node3D/Torso/LeftShoulder/LeftArm" unique_id=1342301651]
+transform = Transform3D(0.24, 0, 0, 0, 0.2, 0, 0, 0, 0.22, 0, -0.015625, -0.53125)
+material = SubResource("StandardMaterial3D_rock_dark")
+
+[node name="RightShoulder" type="CSGSphere3D" parent="Node3D/Torso" unique_id=601768046]
+transform = Transform3D(0.46, 0, 0, 0, 0.4, 0, 0, 0, 0.46, 0.8046875, 0.12109375, 0.125)
+material = SubResource("StandardMaterial3D_rock")
+
+[node name="RightArm" type="CSGBox3D" parent="Node3D/Torso/RightShoulder" unique_id=767014503]
+transform = Transform3D(0.26, 0, 0, 0, 0.24, 0, 0, 0, 0.56, 0.046875, -0.1484375, -0.359375)
+material = SubResource("StandardMaterial3D_rock")
+
+[node name="RightFist" type="CSGSphere3D" parent="Node3D/Torso/RightShoulder/RightArm" unique_id=669501056]
+transform = Transform3D(0.24, 0, 0, 0, 0.2, 0, 0, 0, 0.22, 0, -0.015625, -0.53125)
+material = SubResource("StandardMaterial3D_rock_dark")
+
+[node name="LeftLeg" type="CSGBox3D" parent="Node3D/Torso" unique_id=637702660]
+transform = Transform3D(0.34, 0, 0, 0, 0.3, 0, 0, 0, 0.56, -0.3046875, -0.84375, -0.140625)
+material = SubResource("StandardMaterial3D_rock")
+
+[node name="LeftFoot" type="CSGBox3D" parent="Node3D/Torso/LeftLeg" unique_id=1644886323]
+transform = Transform3D(0.36, 0, 0, 0, 0.12, 0, 0, 0, 0.3, 0, -0.21875, 0.28125)
+material = SubResource("StandardMaterial3D_rock_dark")
+
+[node name="RightLeg" type="CSGBox3D" parent="Node3D/Torso" unique_id=1473293468]
+transform = Transform3D(0.34, 0, 0, 0, 0.3, 0, 0, 0, 0.56, 0.3046875, -0.84375, -0.140625)
+material = SubResource("StandardMaterial3D_rock")
+
+[node name="RightFoot" type="CSGBox3D" parent="Node3D/Torso/RightLeg" unique_id=1631186590]
+transform = Transform3D(0.36, 0, 0, 0, 0.12, 0, 0, 0, 0.3, 0, -0.21875, 0.28125)
+material = SubResource("StandardMaterial3D_rock_dark")
+
+[node name="BackSpireA" type="CSGCylinder3D" parent="Node3D/Torso" unique_id=685880487]
+transform = Transform3D(0.16, -0.08, 0, 0.08, 0.16, 0, 0, 0, 0.34, -0.359375, 0.359375, -0.421875)
+material = SubResource("StandardMaterial3D_rock_light")
+
+[node name="BackSpireB" type="CSGCylinder3D" parent="Node3D/Torso" unique_id=907657452]
+transform = Transform3D(0.16, 0.08, 0, -0.08, 0.16, 0, 0, 0, 0.34, 0.359375, 0.359375, -0.421875)
+material = SubResource("StandardMaterial3D_rock_light")
+
+[node name="CrackA" type="CSGBox3D" parent="Node3D/Torso" unique_id=2131798552]
+transform = Transform3D(0.08, 0, 0, 0, 0.52, 0, 0, 0, 0.08, -0.078125, 0.03515625, 0.3828125)
+material = SubResource("StandardMaterial3D_lava")
+
+[node name="CrackB" type="CSGBox3D" parent="Node3D/Torso" unique_id=1527703087]
+transform = Transform3D(0.06, -0.04, 0, 0.04, 0.24, 0, 0, 0, 0.08, 0.2265625, 0.05859375, 0.328125)
+material = SubResource("StandardMaterial3D_lava")
+
+[node name="Neck" type="CSGCylinder3D" parent="Node3D" unique_id=968107333]
+transform = Transform3D(0.32, 0, 0, 0, 0.22, 0, 0, 0, 0.32, 0, -0.640625, 0.2109375)
+material = SubResource("StandardMaterial3D_rock_dark")
+
+[node name="Head" type="CSGBox3D" parent="Node3D" unique_id=917628437]
+transform = Transform3D(0.88, 0, 0, 0, 0.68, 0, 0, 0, 0.74, 0, -0.46875, 0.515625)
+material = ExtResource("1_vfokm")
+
+[node name="Brow" type="CSGBox3D" parent="Node3D/Head" unique_id=1470947184]
+transform = Transform3D(0.82, 0, 0, 0, 0.16, 0, 0, 0, 0.16, 0, 0.2109375, 0.3984375)
+material = SubResource("StandardMaterial3D_rock_dark")
+
+[node name="LeftEye" type="CSGSphere3D" parent="Node3D/Head" unique_id=1954679872]
+transform = Transform3D(0.18, 0, 0, 0, 0.15, 0, 0, 0, 0.14, -0.234375, 0.03125, 0.4453125)
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="LeftPupil" type="CSGSphere3D" parent="Node3D/Head/LeftEye" unique_id=1092444002]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.22, 0, 0, 0.359375)
+material = SubResource("StandardMaterial3D_rock_dark")
+
+[node name="RightEye" type="CSGSphere3D" parent="Node3D/Head" unique_id=1818055157]
+transform = Transform3D(0.18, 0, 0, 0, 0.15, 0, 0, 0, 0.14, 0.234375, 0.03125, 0.4453125)
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="RightPupil" type="CSGSphere3D" parent="Node3D/Head/RightEye" unique_id=378079325]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.22, 0, 0, 0.359375)
+material = SubResource("StandardMaterial3D_rock_dark")
+
+[node name="MouthCrack" type="CSGBox3D" parent="Node3D/Head" unique_id=1834243824]
+transform = Transform3D(0.5, 0, 0, 0, 0.06, 0, 0, 0, 0.12, 0, -0.19140625, 0.4140625)
+material = SubResource("StandardMaterial3D_lava")
+
+[node name="CrackC" type="CSGBox3D" parent="Node3D/Head" unique_id=1162072775]
+transform = Transform3D(0.08, 0, 0, 0, 0.2, 0, 0, 0, 0.06, -0.32421875, -0.0390625, 0.3828125)
+material = SubResource("StandardMaterial3D_lava")
+
+[node name="Outline" type="Node3D" parent="Node3D" unique_id=247872796]
+
+[node name="Torso" type="CSGBox3D" parent="Node3D/Outline" unique_id=1262469752]
+transform = Transform3D(1.24, 0, 0, 0, 0.94, 0, 0, 0, 0.86, -0.00592041, -1.1785493, -0.052065372)
+material_override = ExtResource("1_vfokm")
+material = SubResource("ShaderMaterial_w3ngl")
+
+[node name="ChestPlate" type="CSGBox3D" parent="Node3D/Outline/Torso" unique_id=44944470]
+transform = Transform3D(0.78, 0, 0, 0, 0.54, 0, 0, 0, 0.22, 0, 0.04296875, 0.4609375)
+material = ExtResource("3_pkx5c")
+
+[node name="LeftShoulder" type="CSGSphere3D" parent="Node3D/Outline/Torso" unique_id=2027713364]
+transform = Transform3D(0.46, 0, 0, 0, 0.4, 0, 0, 0, 0.46, -0.8046875, 0.12109375, 0.125)
+material = ExtResource("3_pkx5c")
+
+[node name="LeftArm" type="CSGBox3D" parent="Node3D/Outline/Torso/LeftShoulder" unique_id=1673810117]
+transform = Transform3D(0.26, 0, 0, 0, 0.24, 0, 0, 0, 0.56, -0.046875, -0.1484375, -0.359375)
+material = ExtResource("3_pkx5c")
+
+[node name="LeftFist" type="CSGSphere3D" parent="Node3D/Outline/Torso/LeftShoulder/LeftArm" unique_id=377657457]
+transform = Transform3D(0.24, 0, 0, 0, 0.2, 0, 0, 0, 0.22, 0, -0.015625, -0.53125)
+
+[node name="RightShoulder" type="CSGSphere3D" parent="Node3D/Outline/Torso" unique_id=1895459546]
+transform = Transform3D(0.46000004, 0, 0, 0, 0.40000007, 0, 0, 0, 0.46000007, 0.80468756, 0.9607805, 0.12500001)
+visible = false
+material = SubResource("StandardMaterial3D_pkx5c")
+
+[node name="RightArm" type="CSGBox3D" parent="Node3D/Outline/Torso/RightShoulder" unique_id=955078243]
+transform = Transform3D(0.26, 0, 0, 0, 0.24, 0, 0, 0, 0.56, 0.046875, -0.1484375, -0.359375)
+material = ExtResource("3_pkx5c")
+
+[node name="RightFist" type="CSGSphere3D" parent="Node3D/Outline/Torso/RightShoulder/RightArm" unique_id=1212708363]
+transform = Transform3D(0.24, 0, 0, 0, 0.2, 0, 0, 0, 0.22, 0, -0.015625, -0.53125)
+material = ExtResource("3_pkx5c")
+
+[node name="LeftLeg" type="CSGBox3D" parent="Node3D/Outline/Torso" unique_id=1346650976]
+transform = Transform3D(0.34, 0, 0, 0, 0.3, 0, 0, 0, 0.56, -0.3046875, -0.84375, -0.140625)
+material = ExtResource("3_pkx5c")
+
+[node name="LeftFoot" type="CSGBox3D" parent="Node3D/Outline/Torso/LeftLeg" unique_id=1422230678]
+transform = Transform3D(0.36, 0, 0, 0, 0.12, 0, 0, 0, 0.3, 0, -0.21875, 0.28125)
+material = ExtResource("3_pkx5c")
+
+[node name="RightLeg" type="CSGBox3D" parent="Node3D/Outline/Torso" unique_id=1209758136]
+transform = Transform3D(0.34, 0, 0, 0, 0.3, 0, 0, 0, 0.56, 0.3046875, -0.84375, -0.140625)
+material = ExtResource("3_pkx5c")
+
+[node name="RightFoot" type="CSGBox3D" parent="Node3D/Outline/Torso/RightLeg" unique_id=997436619]
+transform = Transform3D(0.36, 0, 0, 0, 0.12, 0, 0, 0, 0.3, 0, -0.21875, 0.28125)
+material = ExtResource("3_pkx5c")
+
+[node name="BackSpireA" type="CSGCylinder3D" parent="Node3D/Outline/Torso" unique_id=745680347]
+transform = Transform3D(0.16, -0.08, 0, 0.08, 0.16, 0, 0, 0, 0.34, -0.359375, 0.359375, -0.421875)
+material = ExtResource("3_pkx5c")
+
+[node name="BackSpireB" type="CSGCylinder3D" parent="Node3D/Outline/Torso" unique_id=587534328]
+transform = Transform3D(0.16, 0.08, 0, -0.08, 0.16, 0, 0, 0, 0.34, 0.359375, 0.359375, -0.421875)
+material = ExtResource("3_pkx5c")
+
+[node name="CrackA" type="CSGBox3D" parent="Node3D/Outline/Torso" unique_id=510435415]
+transform = Transform3D(0.08, 0, 0, 0, 0.52, 0, 0, 0, 0.08, -0.078125, 0.03515625, 0.3828125)
+material = ExtResource("3_pkx5c")
+
+[node name="CrackB" type="CSGBox3D" parent="Node3D/Outline/Torso" unique_id=572398266]
+transform = Transform3D(0.06, -0.04, 0, 0.04, 0.24, 0, 0, 0, 0.08, 0.2265625, 0.05859375, 0.328125)
+material = ExtResource("3_pkx5c")
+
+[node name="Neck" type="CSGCylinder3D" parent="Node3D/Outline" unique_id=1182807642]
+transform = Transform3D(0.32, 0, 0, 0, 0.22, 0, 0, 0, 0.32, 0, -0.640625, 0.20182323)
+material = ExtResource("3_pkx5c")
+
+[node name="Head" type="CSGBox3D" parent="Node3D/Outline" unique_id=1377989304]
+transform = Transform3D(0.88, 0, 0, 0, 0.68, 0, 0, 0, 0.74, 0, -0.46875, 0.50651073)
+material = ExtResource("3_pkx5c")
+
+[node name="Brow" type="CSGBox3D" parent="Node3D/Outline/Head" unique_id=1212442193]
+transform = Transform3D(0.82, 0, 0, 0, 0.16, 0, 0, 0, 0.16, 0, 0.2109375, 0.3984375)
+material = ExtResource("3_pkx5c")
+
+[node name="LeftEye" type="CSGSphere3D" parent="Node3D/Outline/Head" unique_id=1824664992]
+transform = Transform3D(0.18, 0, 0, 0, 0.15, 0, 0, 0, 0.14, -0.234375, 0.03125, 0.4453125)
+material = ExtResource("3_pkx5c")
+
+[node name="LeftPupil" type="CSGSphere3D" parent="Node3D/Outline/Head/LeftEye" unique_id=143141118]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.22, 0, 0, 0.359375)
+material = ExtResource("3_pkx5c")
+
+[node name="RightEye" type="CSGSphere3D" parent="Node3D/Outline/Head" unique_id=837801113]
+transform = Transform3D(0.18, 0, 0, 0, 0.15, 0, 0, 0, 0.14, 0.234375, 0.03125, 0.4453125)
+material = ExtResource("3_pkx5c")
+
+[node name="RightPupil" type="CSGSphere3D" parent="Node3D/Outline/Head/RightEye" unique_id=1930984288]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.22, 0, 0, 0.359375)
+material = ExtResource("3_pkx5c")
+
+[node name="MouthCrack" type="CSGBox3D" parent="Node3D/Outline/Head" unique_id=1905875247]
+transform = Transform3D(0.5, 0, 0, 0, 0.06, 0, 0, 0, 0.12, 0, -0.19140625, 0.4140625)
+material = ExtResource("3_pkx5c")
+
+[node name="CrackC" type="CSGBox3D" parent="Node3D/Outline/Head" unique_id=415616977]
+transform = Transform3D(0.08, 0, 0, 0, 0.2, 0, 0, 0, 0.06, -0.32421875, -0.0390625, 0.3828125)
+material = ExtResource("3_pkx5c")

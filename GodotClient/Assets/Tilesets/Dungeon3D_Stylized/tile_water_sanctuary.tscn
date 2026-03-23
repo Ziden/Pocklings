@@ -1,0 +1,100 @@
+[gd_scene load_steps=16 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.206, 0.186, 0.168, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.332, 0.302, 0.276, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.488, 0.444, 0.398, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatWater"]
+albedo_color = Color(0.11, 0.4, 0.55, 0.76)
+transparency = 1
+roughness = 0.1
+metallic = 0.05
+emission_enabled = true
+emission = Color(0.08, 0.22, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatFoam"]
+albedo_color = Color(0.62, 0.86, 0.94, 0.78)
+transparency = 1
+emission_enabled = true
+emission = Color(0.16, 0.32, 0.38, 1)
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.28, 2)
+
+[sub_resource type="BoxMesh" id="InnerBasin_Mesh_1"]
+size = Vector3(1.68, 0.2, 1.68)
+
+[sub_resource type="BoxMesh" id="RimNorth_Mesh_1"]
+size = Vector3(2, 0.2, 0.24)
+
+[sub_resource type="BoxMesh" id="RimSouth_Mesh_1"]
+size = Vector3(2, 0.2, 0.24)
+
+[sub_resource type="BoxMesh" id="RimEast_Mesh_1"]
+size = Vector3(0.24, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="RimWest_Mesh_1"]
+size = Vector3(0.24, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="WaterPlane_Mesh_1"]
+size = Vector3(1.54, 0.04, 1.54)
+
+[sub_resource type="BoxMesh" id="FoamA_Mesh_1"]
+size = Vector3(0.22, 0.012, 0.09)
+
+[sub_resource type="BoxMesh" id="FoamB_Mesh_1"]
+size = Vector3(0.18, 0.012, 0.08)
+
+[sub_resource type="BoxMesh" id="FoamC_Mesh_1"]
+size = Vector3(0.2, 0.012, 0.07)
+
+[node name="TileWaterSanctuary" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="InnerBasin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+mesh = SubResource("InnerBasin_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="RimNorth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.86)
+mesh = SubResource("RimNorth_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="RimSouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.86)
+mesh = SubResource("RimSouth_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="RimEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 0.02, 0)
+mesh = SubResource("RimEast_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="RimWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0.02, 0)
+mesh = SubResource("RimWest_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="WaterPlane" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("WaterPlane_Mesh_1")
+material_override = SubResource("MatWater")
+[node name="FoamA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.05, 0.26)
+mesh = SubResource("FoamA_Mesh_1")
+material_override = SubResource("MatFoam")
+[node name="FoamB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.05, -0.18)
+mesh = SubResource("FoamB_Mesh_1")
+material_override = SubResource("MatFoam")
+[node name="FoamC" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.05, -0.42)
+mesh = SubResource("FoamC_Mesh_1")
+material_override = SubResource("MatFoam")

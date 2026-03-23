@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bderq4oei1v6u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_core"]
+albedo_color = Color(0.9647059, 0.3529412, 0.101960786, 1)
+emission_enabled = true
+emission = Color(1, 0.36078432, 0.07058824, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lava"]
+albedo_color = Color(1, 0.6117647, 0.1882353, 1)
+emission_enabled = true
+emission = Color(1, 0.6117647, 0.1882353, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_horn"]
+albedo_color = Color(0.3254902, 0.19607843, 0.14509805, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coal"]
+albedo_color = Color(0.101960786, 0.07450981, 0.0627451, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+albedo_color = Color(1, 0.94509804, 0.827451, 1)
+
+[node name="M3" type="Node3D" unique_id=1758343836]
+
+[node name="Body" type="CSGSphere3D" parent="." unique_id=2042427342]
+transform = Transform3D(1.05, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, -1.125, -0.03125)
+material = SubResource("StandardMaterial3D_core")
+
+[node name="Belly" type="CSGSphere3D" parent="Body" unique_id=1260121422]
+transform = Transform3D(0.62, 0, 0, 0, 0.42, 0, 0, 0, 0.52, 0, -0.2890625, 0.3203125)
+material = SubResource("StandardMaterial3D_lava")
+
+[node name="LeftArm" type="CSGCylinder3D" parent="Body" unique_id=853785957]
+transform = Transform3D(0.17432974, 0.075558506, 0, -0.07555851, 0.17432976, 0, 0, 0, 0.41999787, -0.554895, -0.2213397, 0.054687478)
+height = 3.015625
+material = SubResource("StandardMaterial3D_core")
+
+[node name="LeftHandClaw" type="CSGBox3D" parent="Body/LeftArm" unique_id=413359334]
+transform = Transform3D(0.08, 0, 0, 0, 0.08, 0, 0, 0, 0.15, 0, -0.015625, 0.359375)
+material = SubResource("StandardMaterial3D_horn")
+
+[node name="RightArm" type="CSGCylinder3D" parent="Body" unique_id=1594229967]
+transform = Transform3D(0.17156965, -0.081632234, 0, 0.08163246, 0.1715692, 0, 0, 0, 0.41999915, 0.57808495, -0.27317905, 0.054687478)
+height = 3.477539
+material = SubResource("StandardMaterial3D_core")
+
+[node name="RightHandClaw" type="CSGBox3D" parent="Body/RightArm" unique_id=888180913]
+transform = Transform3D(0.08, 0, 0, 0, 0.08, 0, 0, 0, 0.15, 0, -0.015625, 0.359375)
+material = SubResource("StandardMaterial3D_horn")
+
+[node name="LeftLeg" type="CSGCylinder3D" parent="Body" unique_id=1646485400]
+transform = Transform3D(0.22, 0, 0, 0, 0.19999997, 0, 0, 0, 0.44999996, -0.328125, -0.56422126, -0.054687493)
+material = SubResource("StandardMaterial3D_core")
+
+[node name="LeftFoot" type="CSGSphere3D" parent="Body/LeftLeg" unique_id=359494645]
+transform = Transform3D(0.28, 0, 0, 0, 0.12, 0, 0, 0, 0.35, 0, -0.2109375, 0.3046875)
+material = SubResource("StandardMaterial3D_coal")
+
+[node name="RightLeg" type="CSGCylinder3D" parent="Body" unique_id=547393138]
+transform = Transform3D(0.22, 0, 0, 0, 0.19999997, 0, 0, 0, 0.44999996, 0.328125, -0.5597745, -0.054687493)
+material = SubResource("StandardMaterial3D_core")
+
+[node name="RightFoot" type="CSGSphere3D" parent="Body/RightLeg" unique_id=264157567]
+transform = Transform3D(0.28, 0, 0, 0, 0.12, 0, 0, 0, 0.35, 0, -0.2109375, 0.3046875)
+material = SubResource("StandardMaterial3D_coal")
+
+[node name="TailBase" type="CSGSphere3D" parent="Body" unique_id=724369816]
+transform = Transform3D(0.52, 0, 0, 0, 0.42, 0, 0, 0, 0.58, 0, -0.08203125, -0.671875)
+material = SubResource("StandardMaterial3D_core")
+
+[node name="TailMid" type="CSGSphere3D" parent="Body/TailBase" unique_id=1400345023]
+transform = Transform3D(0.62, 0, 0, 0, 0.36, 0, 0, 0, 0.7, 0, 0, -0.796875)
+material = SubResource("StandardMaterial3D_core")
+
+[node name="TailFlame" type="CSGSphere3D" parent="Body/TailBase/TailMid" unique_id=1873463241]
+transform = Transform3D(0.34, 0, 0, 0, 0.5, 0, 0, 0, 0.34, 0, 0.1171875, -0.4921875)
+material = SubResource("StandardMaterial3D_lava")
+
+[node name="TailFlameTip" type="CSGSphere3D" parent="Body/TailBase/TailMid/TailFlame" unique_id=115474171]
+transform = Transform3D(0.5, 0, 0, 0, 0.72, 0, 0, 0, 0.5, 0, 0.44921875, -0.05859375)
+material = SubResource("StandardMaterial3D_lava")
+
+[node name="Head" type="CSGSphere3D" parent="." unique_id=1342680542]
+transform = Transform3D(0.86, 0, 0, 0, 0.72, 0, 0, 0, 0.88, 0, -0.546875, 0.34375)
+material = SubResource("StandardMaterial3D_core")
+
+[node name="Snout" type="CSGBox3D" parent="Head" unique_id=1597935801]
+transform = Transform3D(0.48, 0, 0, 0, 0.2, 0, 0, 0, 0.34, 0, -0.1328125, 0.6015625)
+material = SubResource("StandardMaterial3D_lava")
+
+[node name="Mouth" type="CSGBox3D" parent="Head" unique_id=2174904]
+transform = Transform3D(0.52, 0, 0, 0, 0.07, 0, 0, 0, 0.3, 0, -0.25390625, 0.5859375)
+material = SubResource("StandardMaterial3D_coal")
+
+[node name="LeftEye" type="CSGSphere3D" parent="Head" unique_id=1503550793]
+transform = Transform3D(0.18999998, 0, 0, 0, 0.17, 0, 0, 0, 0.14000002, -0.265625, 0.09375, 0.41997752)
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="LeftPupil" type="CSGSphere3D" parent="Head/LeftEye" unique_id=1958822390]
+transform = Transform3D(0.42, 0, 0, 0, 0.42, 0, 0, 0, 0.22, 0, -0.01953125, 0.3984375)
+material = SubResource("StandardMaterial3D_coal")
+
+[node name="RightEye" type="CSGSphere3D" parent="Head" unique_id=411522626]
+transform = Transform3D(0.18999998, 0, 0, 0, 0.17, 0, 0, 0, 0.14000002, 0.265625, 0.09375, 0.41997752)
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="RightPupil" type="CSGSphere3D" parent="Head/RightEye" unique_id=1023191573]
+transform = Transform3D(0.42, 0, 0, 0, 0.42, 0, 0, 0, 0.22, 0, -0.01953125, 0.3984375)
+material = SubResource("StandardMaterial3D_coal")
+
+[node name="LeftHorn" type="CSGCylinder3D" parent="Head" unique_id=224886037]
+transform = Transform3D(0.2, -0.12, 0, 0.12, 0.2, 0, 0, 0, 0.38, -0.26953125, 0.52734375, 0.25)
+material = SubResource("StandardMaterial3D_horn")
+
+[node name="RightHorn" type="CSGCylinder3D" parent="Head" unique_id=1126404063]
+transform = Transform3D(0.2, 0.12, 0, -0.12, 0.2, 0, 0, 0, 0.38, 0.26953125, 0.52734375, 0.25)
+material = SubResource("StandardMaterial3D_horn")
+
+[node name="FlameTop" type="CSGSphere3D" parent="Head" unique_id=1057782732]
+transform = Transform3D(0.36, 0, 0, 0, 0.48, 0, 0, 0, 0.36, 0, 0.67578125, 0.203125)
+material = SubResource("StandardMaterial3D_lava")
+
+[node name="FlameTip" type="CSGSphere3D" parent="Head/FlameTop" unique_id=1422151389]
+transform = Transform3D(0.52, 0, 0, 0, 0.65, 0, 0, 0, 0.52, 0, 0.62890625, 0)
+material = SubResource("StandardMaterial3D_lava")
+
+[node name="NeckCore" type="CSGSphere3D" parent="." unique_id=2133134205]
+transform = Transform3D(0.64, 0, 0, 0, 0.52, 0, 0, 0, 0.68, 0, -0.8046875, 0.1328125)
+material = SubResource("StandardMaterial3D_core")

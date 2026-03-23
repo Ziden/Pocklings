@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWoodA"]
+albedo_color = Color(0.42, 0.28, 0.18, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatWoodB"]
+albedo_color = Color(0.34, 0.22, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatRail"]
+albedo_color = Color(0.28, 0.18, 0.11, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="Step1_Mesh_1"]
+size = Vector3(1.8, 0.1, 0.58)
+
+[sub_resource type="BoxMesh" id="Step2_Mesh_1"]
+size = Vector3(1.62, 0.1, 0.62)
+
+[sub_resource type="BoxMesh" id="Step3_Mesh_1"]
+size = Vector3(1.44, 0.1, 0.66)
+
+[sub_resource type="BoxMesh" id="Step4_Mesh_1"]
+size = Vector3(1.28, 0.1, 0.7)
+
+[sub_resource type="BoxMesh" id="RailL_Mesh_1"]
+size = Vector3(0.14, 0.44, 1.34)
+
+[sub_resource type="BoxMesh" id="RailR_Mesh_1"]
+size = Vector3(0.14, 0.44, 1.34)
+
+[node name="TownInteriorTileStairWood" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatWoodB")
+[node name="Step1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 0.72)
+mesh = SubResource("Step1_Mesh_1")
+material_override = SubResource("MatWoodA")
+[node name="Step2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0.42)
+mesh = SubResource("Step2_Mesh_1")
+material_override = SubResource("MatWoodA")
+[node name="Step3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.1)
+mesh = SubResource("Step3_Mesh_1")
+material_override = SubResource("MatWoodA")
+[node name="Step4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -0.24)
+mesh = SubResource("Step4_Mesh_1")
+material_override = SubResource("MatWoodA")
+[node name="RailL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.02, 0.16)
+mesh = SubResource("RailL_Mesh_1")
+material_override = SubResource("MatRail")
+[node name="RailR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.02, 0.16)
+mesh = SubResource("RailR_Mesh_1")
+material_override = SubResource("MatRail")

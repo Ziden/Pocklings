@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.34, 0.22, 0.13, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatSheet"]
+albedo_color = Color(0.88, 0.9, 0.96, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatBlanket"]
+albedo_color = Color(0.24, 0.52, 0.84, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="MatPillow"]
+albedo_color = Color(0.96, 0.96, 0.98, 1)
+roughness = 0.82
+
+[sub_resource type="BoxMesh" id="Frame_Mesh_1"]
+size = Vector3(1.02, 0.36, 1.86)
+
+[sub_resource type="BoxMesh" id="Mattress_Mesh_1"]
+size = Vector3(0.9, 0.14, 1.7)
+
+[sub_resource type="BoxMesh" id="Blanket_Mesh_1"]
+size = Vector3(0.88, 0.1, 0.9)
+
+[sub_resource type="BoxMesh" id="Pillow_Mesh_1"]
+size = Vector3(0.52, 0.08, 0.24)
+
+[node name="TownInteriorFurnitureBedSingle" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("Frame_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Mattress" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, -0.02)
+mesh = SubResource("Mattress_Mesh_1")
+material_override = SubResource("MatSheet")
+[node name="Blanket" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.16)
+mesh = SubResource("Blanket_Mesh_1")
+material_override = SubResource("MatBlanket")
+[node name="Pillow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, -0.64)
+mesh = SubResource("Pillow_Mesh_1")
+material_override = SubResource("MatPillow")

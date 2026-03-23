@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.42, 0.42, 0.46, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.62, 0.62, 0.66, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="MatAura"]
+albedo_color = Color(0.56, 0.84, 0.98, 1)
+emission_enabled = true
+emission = Color(0.18, 0.3, 0.4, 1)
+
+[sub_resource type="BoxMesh" id="Pedestal_Mesh_1"]
+size = Vector3(0.98, 0.36, 0.98)
+
+[sub_resource type="BoxMesh" id="Legs_Mesh_1"]
+size = Vector3(0.34, 0.56, 0.22)
+
+[sub_resource type="BoxMesh" id="Torso_Mesh_1"]
+size = Vector3(0.42, 0.42, 0.24)
+
+[sub_resource type="SphereMesh" id="Head_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="Aura_Mesh_1"]
+
+[node name="TownLandmarkHeroStatue" type="Node3D"]
+
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("Pedestal_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="Legs" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
+mesh = SubResource("Legs_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Torso" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("Torso_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.14, 0, 0, 0, 0.16, 0, 0, 0, 0.14, 0, 1.38, 0)
+mesh = SubResource("Head_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Aura" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.08, 0, 0, 0, 0.1, 0, 0, 0, 0.08, 0, 1.72, 0)
+mesh = SubResource("Aura_Mesh_1")
+material_override = SubResource("MatAura")

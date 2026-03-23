@@ -1,0 +1,84 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.22, 0.2, 0.18, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.36, 0.33, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.52, 0.48, 0.42, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatRune"]
+albedo_color = Color(0.82, 0.66, 0.34, 1)
+emission_enabled = true
+emission = Color(0.28, 0.16, 0.05, 1)
+
+[sub_resource type="BoxMesh" id="LeftFoot_Mesh_1"]
+size = Vector3(0.42, 0.24, 0.72)
+
+[sub_resource type="BoxMesh" id="RightFoot_Mesh_1"]
+size = Vector3(0.42, 0.24, 0.72)
+
+[sub_resource type="BoxMesh" id="LeftColumn_Mesh_1"]
+size = Vector3(0.32, 1.36, 0.54)
+
+[sub_resource type="BoxMesh" id="RightColumn_Mesh_1"]
+size = Vector3(0.32, 1.36, 0.54)
+
+[sub_resource type="BoxMesh" id="Lintel_Mesh_1"]
+size = Vector3(2.18, 0.24, 0.64)
+
+[sub_resource type="BoxMesh" id="InnerTop_Mesh_1"]
+size = Vector3(1.4, 0.18, 0.36)
+
+[sub_resource type="BoxMesh" id="Keystone_Mesh_1"]
+size = Vector3(0.26, 0.3, 0.1)
+
+[sub_resource type="BoxMesh" id="RunePlateL_Mesh_1"]
+size = Vector3(0.12, 0.22, 0.04)
+
+[sub_resource type="BoxMesh" id="RunePlateR_Mesh_1"]
+size = Vector3(0.12, 0.22, 0.04)
+
+[node name="RoomArchwayGrand" type="Node3D"]
+
+[node name="LeftFoot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0.12, 0)
+mesh = SubResource("LeftFoot_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="RightFoot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 0.12, 0)
+mesh = SubResource("RightFoot_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="LeftColumn" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0.92, 0)
+mesh = SubResource("LeftColumn_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="RightColumn" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 0.92, 0)
+mesh = SubResource("RightColumn_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Lintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.64, 0)
+mesh = SubResource("Lintel_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="InnerTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.08)
+mesh = SubResource("InnerTop_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Keystone" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.22)
+mesh = SubResource("Keystone_Mesh_1")
+material_override = SubResource("MatRune")
+[node name="RunePlateL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 1.28, 0.26)
+mesh = SubResource("RunePlateL_Mesh_1")
+material_override = SubResource("MatRune")
+[node name="RunePlateR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 1.28, 0.26)
+mesh = SubResource("RunePlateR_Mesh_1")
+material_override = SubResource("MatRune")

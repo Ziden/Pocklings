@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.2, 0.18, 0.16, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.36, 0.32, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.52, 0.46, 0.4, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Deck_Mesh_1"]
+size = Vector3(2.2, 0.08, 1.0)
+
+[sub_resource type="BoxMesh" id="EdgeL_Mesh_1"]
+size = Vector3(0.12, 0.2, 1.08)
+
+[sub_resource type="BoxMesh" id="EdgeR_Mesh_1"]
+size = Vector3(0.12, 0.2, 1.08)
+
+[sub_resource type="BoxMesh" id="SupportA_Mesh_1"]
+size = Vector3(0.28, 0.2, 0.36)
+
+[sub_resource type="BoxMesh" id="SupportB_Mesh_1"]
+size = Vector3(0.28, 0.2, 0.36)
+
+[sub_resource type="BoxMesh" id="StepL_Mesh_1"]
+size = Vector3(0.2, 0.08, 1.0)
+
+[sub_resource type="BoxMesh" id="StepR_Mesh_1"]
+size = Vector3(0.2, 0.08, 1.0)
+
+[node name="RoomBridgeShort" type="Node3D"]
+
+[node name="Deck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("Deck_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="EdgeL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.04, 0.08, 0)
+mesh = SubResource("EdgeL_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="EdgeR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.04, 0.08, 0)
+mesh = SubResource("EdgeR_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="SupportA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -0.66, -0.12, 0)
+mesh = SubResource("SupportA_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="SupportB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 0.66, -0.12, 0)
+mesh = SubResource("SupportB_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="StepL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, -0.06, 0)
+mesh = SubResource("StepL_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="StepR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, -0.06, 0)
+mesh = SubResource("StepR_Mesh_1")
+material_override = SubResource("MatStoneDark")

@@ -1,0 +1,66 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatMetal"]
+albedo_color = Color(0.42, 0.38, 0.32, 1)
+metallic = 0.45
+roughness = 0.44
+
+[sub_resource type="StandardMaterial3D" id="MatCoal"]
+albedo_color = Color(0.12, 0.1, 0.09, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatFlame"]
+albedo_color = Color(0.98, 0.56, 0.2, 1)
+emission_enabled = true
+emission = Color(0.74, 0.24, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatFlameCore"]
+albedo_color = Color(1, 0.86, 0.48, 1)
+emission_enabled = true
+emission = Color(0.9, 0.5, 0.18, 1)
+
+[sub_resource type="CylinderMesh" id="Base_Mesh_1"]
+height = 0.16
+radius = 0.22
+
+[sub_resource type="CylinderMesh" id="Stem_Mesh_1"]
+height = 0.72
+radius = 0.07
+
+[sub_resource type="CylinderMesh" id="Bowl_Mesh_1"]
+height = 0.16
+radius = 0.28
+
+[sub_resource type="BoxMesh" id="Coal_Mesh_1"]
+size = Vector3(0.34, 0.08, 0.34)
+
+[sub_resource type="SphereMesh" id="FlameOuter_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="FlameInner_Mesh_1"]
+
+[node name="PropTorchBrazier" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Stem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("Stem_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Bowl" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+mesh = SubResource("Bowl_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Coal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+mesh = SubResource("Coal_Mesh_1")
+material_override = SubResource("MatCoal")
+[node name="FlameOuter" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.18, 0, 0, 0, 0.28, 0, 0, 0, 0.18, 0, 1.12, 0)
+mesh = SubResource("FlameOuter_Mesh_1")
+material_override = SubResource("MatFlame")
+[node name="FlameInner" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.16, 0, 0, 0, 0.1, 0, 1.1, 0)
+mesh = SubResource("FlameInner_Mesh_1")
+material_override = SubResource("MatFlameCore")

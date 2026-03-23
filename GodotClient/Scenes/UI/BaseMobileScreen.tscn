@@ -1,0 +1,76 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://Assets/AppTheme.tres" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/ScreenHeader.tscn" id="2"]
+
+[node name="BaseMobileScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1")
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Root" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Header" parent="SafeArea/Root" instance=ExtResource("2")]
+name = "Header"
+
+[node name="ContentScroll" type="ScrollContainer" parent="SafeArea/Root"]
+name = "ContentScroll"
+size_flags_vertical = 3
+size_flags_horizontal = 3
+
+[node name="ContentPadding" type="MarginContainer" parent="SafeArea/Root/ContentScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 6
+
+[node name="ContentRoot" type="VBoxContainer" parent="SafeArea/Root/ContentScroll/ContentPadding"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BottomBar" type="PanelContainer" parent="SafeArea/Root"]
+name = "BottomBar"
+custom_minimum_size = Vector2(0, 64)
+
+[node name="BottomPadding" type="MarginContainer" parent="SafeArea/Root/BottomBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="BottomRow" type="HBoxContainer" parent="SafeArea/Root/BottomBar/BottomPadding"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="SafeArea/Root/BottomBar/BottomPadding/BottomRow"]
+name = "StatusLabel"
+size_flags_horizontal = 3
+text = ""
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PrimaryButton" type="Button" parent="SafeArea/Root/BottomBar/BottomPadding/BottomRow"]
+name = "PrimaryButton"
+text = "Continue"
+custom_minimum_size = Vector2(160, 44)

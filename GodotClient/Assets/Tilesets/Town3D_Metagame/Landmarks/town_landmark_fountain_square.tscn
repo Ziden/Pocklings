@@ -1,0 +1,62 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.46, 0.46, 0.5, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.62, 0.62, 0.66, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="MatWater"]
+albedo_color = Color(0.18, 0.52, 0.72, 0.76)
+transparency = 1
+roughness = 0.08
+emission_enabled = true
+emission = Color(0.08, 0.2, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatGlow"]
+albedo_color = Color(0.62, 0.92, 0.98, 1)
+emission_enabled = true
+emission = Color(0.18, 0.34, 0.42, 1)
+
+[sub_resource type="CylinderMesh" id="BaseRing_Mesh_1"]
+height = 0.16
+radius = 1.2
+
+[sub_resource type="CylinderMesh" id="InnerBasin_Mesh_1"]
+height = 0.24
+radius = 0.88
+
+[sub_resource type="CylinderMesh" id="Water_Mesh_1"]
+height = 0.08
+radius = 0.74
+
+[sub_resource type="CylinderMesh" id="Pillar_Mesh_1"]
+height = 0.58
+radius = 0.12
+
+[sub_resource type="SphereMesh" id="TopOrb_Mesh_1"]
+
+[node name="TownLandmarkFountainSquare" type="Node3D"]
+
+[node name="BaseRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+mesh = SubResource("BaseRing_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="InnerBasin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("InnerBasin_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("Water_Mesh_1")
+material_override = SubResource("MatWater")
+[node name="Pillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("Pillar_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="TopOrb" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.14, 0, 0, 0, 0.16, 0, 0, 0, 0.14, 0, 0.82, 0)
+mesh = SubResource("TopOrb_Mesh_1")
+material_override = SubResource("MatGlow")

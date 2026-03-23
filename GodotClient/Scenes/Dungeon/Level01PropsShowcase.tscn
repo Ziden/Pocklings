@@ -1,0 +1,82 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/prop_chest_common_closed.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/prop_chest_rare_closed.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/prop_chest_open_loot.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/prop_loot_pedestal.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/prop_torch_brazier.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/prop_banner_tattered.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/prop_statue_guardian.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/prop_healing_fountain.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/prop_rune_obelisk.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/prop_trap_spike_plate.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/breakable_barrel_wood.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/breakable_crate_wood.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/breakable_urn_ceramic.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/breakable_crystal_cluster.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Stylized/Level01_Props/breakable_rubble_pile.tscn" id="15"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+background_color = Color(0.054, 0.06, 0.072, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.68, 0.75, 1)
+ambient_light_energy = 1.25
+
+[node name="Level01PropsShowcase" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9396926, -0.11697778, 0.3213938, 0, 0.9396926, 0.34202015, -0.34202015, -0.3213938, 0.8830222, 0, 5.8, 17.8)
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.73135364, -0.36212972, 0.57714516, 0, 0.84659714, 0.53223795, -0.6819984, -0.38943028, 0.61822134, 0, 8.5, 0)
+light_energy = 2.4
+shadow_enabled = true
+
+[node name="ChestCommon" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -3)
+
+[node name="ChestRare" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3)
+
+[node name="ChestOpen" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="LootPedestal" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -3)
+
+[node name="TorchBrazier" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -3)
+
+[node name="BannerTattered" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="StatueGuardian" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+
+[node name="HealingFountain" parent="." instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="RuneObelisk" parent="." instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="TrapSpikePlate" parent="." instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Barrel" parent="." instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 3)
+
+[node name="Crate" parent="." instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3)
+
+[node name="Urn" parent="." instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+
+[node name="CrystalCluster" parent="." instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
+
+[node name="RubblePile" parent="." instance=ExtResource("15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 3)

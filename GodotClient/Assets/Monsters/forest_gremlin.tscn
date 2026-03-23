@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dq70s4alpmjxq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3jn5g"]
+albedo_color = Color(0.53242254, 0.7049983, 7.70092e-07, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3t8bi"]
+vertex_color_is_srgb = true
+albedo_color = Color(0.26073956, 0.15050441, 0.007930047, 1)
+
+[node name="M1" type="Node3D" unique_id=1731566136]
+
+[node name="Head" type="CSGBox3D" parent="." unique_id=296187500]
+transform = Transform3D(0.9999741, -0.0070969444, -0.0012004754, 0.0070977034, 0.9999746, 0.0006294241, 0.0011959776, -0.0006379291, 0.9999991, 0.08557129, -0.06689453, 0)
+size = Vector3(1.236084, 1.1337891, 1)
+material = SubResource("StandardMaterial3D_3jn5g")
+
+[node name="RightEye" type="CSGSphere3D" parent="Head" unique_id=389291276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36187458, 0.06689441, 0.7220923)
+
+[node name="RightPupil" type="CSGSphere3D" parent="Head/RightEye" unique_id=784262859]
+transform = Transform3D(0.16822709, 0, 0, 0, 0.18808234, 0, 0, 0, 0.13264097, 0.030357659, -0.025285184, 0.48781812)
+material = SubResource("StandardMaterial3D_3t8bi")
+
+[node name="LeftEye" type="CSGSphere3D" parent="Head" unique_id=666217047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45034194, 0.06689453, 0.67762625)
+
+[node name="LeftPupil" type="CSGSphere3D" parent="Head/LeftEye" unique_id=1621424073]
+transform = Transform3D(0.16822709, 0, 0, 0, 0.18808234, 0, 0, 0, 0.13264097, -0.040522635, -0.025285304, 0.49544227)
+material = SubResource("StandardMaterial3D_3t8bi")
+
+[node name="Mouth" type="Node" parent="Head" unique_id=1233558702]
+
+[node name="Tooth" type="CSGBox3D" parent="Head/Mouth" unique_id=227142765]
+transform = Transform3D(0.1498872, 0, 0, 0, 0.111155756, 0, 0, 0, 0.13595678, 0.08557129, -0.6763446, 0.4311273)
+size = Vector3(1.236084, 1.1337891, 1)
+
+[node name="Tooth2" type="CSGBox3D" parent="Head/Mouth" unique_id=1198600352]
+transform = Transform3D(0.1498872, 0, 0, 0, 0.111155756, 0, 0, 0, 0.13595678, 0.32383704, -0.6763446, 0.4311273)
+size = Vector3(1.236084, 1.1337891, 1)
+
+[node name="Tooth3" type="CSGBox3D" parent="Head/Mouth" unique_id=2062503059]
+transform = Transform3D(0.1498872, 0, 0, 0, 0.111155756, 0, 0, 0, 0.13595678, -0.18052348, -0.6763446, 0.4311273)
+size = Vector3(1.236084, 1.1337891, 1)
+
+[node name="Tooth4" type="CSGBox3D" parent="Head/Mouth" unique_id=672662653]
+transform = Transform3D(0.1498872, 0, 0, 0, 0.111155756, 0, 0, 0, 0.13595678, -0.44085774, -0.6763446, 0.4311273)
+size = Vector3(1.236084, 1.1337891, 1)
+
+[node name="Tooth5" type="CSGBox3D" parent="Head/Mouth" unique_id=464705486]
+transform = Transform3D(0.1498872, 0, 0, 0, 0.111155756, 0, 0, 0, 0.13595678, 0.6040066, -0.6763446, 0.4311273)
+size = Vector3(1.236084, 1.1337891, 1)
+
+[node name="RightEar" type="CSGBox3D" parent="Head" unique_id=1604131429]
+transform = Transform3D(0.38278672, 0.025244065, 0, -0.41614622, 0.023220425, 0, 0, 0, 0.59197104, -0.7763284, 0.6909901, 0)
+material = SubResource("StandardMaterial3D_3jn5g")
+
+[node name="LeftEar" type="CSGBox3D" parent="Head" unique_id=1137671914]
+transform = Transform3D(0.4223568, -0.022804057, 0, 0.37592292, 0.025620809, 0, 0, 0, 0.59197104, 0.5951326, 0.65889823, 0)
+material = SubResource("StandardMaterial3D_3jn5g")
+
+[node name="Body" type="CSGCylinder3D" parent="." unique_id=1694328417]
+transform = Transform3D(0.884152, 0, 0, 0, 1, 0, 0, 0, 0.82750726, 0.22231126, -1.6174653, -0.0807333)
+material = SubResource("StandardMaterial3D_3jn5g")
+
+[node name="LeftFeet" type="CSGSphere3D" parent="Body" unique_id=1546320879]
+transform = Transform3D(0.5258052, 0, 0, 0, 0.18808225, 0, 0, 0, 1.1037014, 0.28105542, -0.99165213, 0.4878181)
+material = SubResource("StandardMaterial3D_3t8bi")
+
+[node name="RightFeet" type="CSGSphere3D" parent="Body" unique_id=468020555]
+transform = Transform3D(0.5258052, 0, 0, 0, 0.18808223, 0, 0, 0, 1.1037014, -0.3594382, -0.99165213, 0.4878181)
+material = SubResource("StandardMaterial3D_3t8bi")

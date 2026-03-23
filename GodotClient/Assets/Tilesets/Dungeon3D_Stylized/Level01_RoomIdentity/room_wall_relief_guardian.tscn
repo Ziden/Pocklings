@@ -1,0 +1,73 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.24, 0.22, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.42, 0.38, 0.34, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.58, 0.52, 0.46, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Panel_Mesh_1"]
+size = Vector3(1.64, 1.72, 0.24)
+
+[sub_resource type="BoxMesh" id="Frame_Mesh_1"]
+size = Vector3(1.42, 1.5, 0.06)
+
+[sub_resource type="SphereMesh" id="FaceBase_Mesh_1"]
+
+[sub_resource type="BoxMesh" id="Brow_Mesh_1"]
+size = Vector3(0.42, 0.08, 0.05)
+
+[sub_resource type="BoxMesh" id="Nose_Mesh_1"]
+size = Vector3(0.08, 0.2, 0.07)
+
+[sub_resource type="BoxMesh" id="Jaw_Mesh_1"]
+size = Vector3(0.3, 0.12, 0.05)
+
+[sub_resource type="CylinderMesh" id="HornL_Mesh_1"]
+height = 0.28
+radius = 0.05
+
+[sub_resource type="CylinderMesh" id="HornR_Mesh_1"]
+height = 0.28
+radius = 0.05
+
+[node name="RoomWallReliefGuardian" type="Node3D"]
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+mesh = SubResource("Panel_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="Frame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0.14)
+mesh = SubResource("Frame_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="FaceBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.34, 0, 0, 0, 0.36, 0, 0, 0, 0.2, 0, 0.92, 0.2)
+mesh = SubResource("FaceBase_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Brow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.3)
+mesh = SubResource("Brow_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Nose" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.34)
+mesh = SubResource("Nose_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Jaw" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.3)
+mesh = SubResource("Jaw_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="HornL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0, 1, -0.24, 1.2, 0.26)
+mesh = SubResource("HornL_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="HornR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, 0.24, 1.2, 0.26)
+mesh = SubResource("HornR_Mesh_1")
+material_override = SubResource("MatStoneMid")

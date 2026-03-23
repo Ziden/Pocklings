@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatBase"]
+albedo_color = Color(0.3, 0.3, 0.34, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="MatTileA"]
+albedo_color = Color(0.56, 0.56, 0.62, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatTileB"]
+albedo_color = Color(0.48, 0.48, 0.54, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="TileA_Mesh_1"]
+size = Vector3(0.84, 0.04, 0.84)
+
+[sub_resource type="BoxMesh" id="TileB_Mesh_1"]
+size = Vector3(0.84, 0.04, 0.84)
+
+[sub_resource type="BoxMesh" id="TileC_Mesh_1"]
+size = Vector3(0.84, 0.04, 0.84)
+
+[sub_resource type="BoxMesh" id="TileD_Mesh_1"]
+size = Vector3(0.84, 0.04, 0.84)
+
+[node name="TownInteriorTileFloorStone" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatBase")
+[node name="TileA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.01, -0.46)
+mesh = SubResource("TileA_Mesh_1")
+material_override = SubResource("MatTileA")
+[node name="TileB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.01, -0.46)
+mesh = SubResource("TileB_Mesh_1")
+material_override = SubResource("MatTileB")
+[node name="TileC" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.01, 0.46)
+mesh = SubResource("TileC_Mesh_1")
+material_override = SubResource("MatTileB")
+[node name="TileD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.01, 0.46)
+mesh = SubResource("TileD_Mesh_1")
+material_override = SubResource("MatTileA")

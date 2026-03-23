@@ -1,0 +1,70 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.206, 0.186, 0.168, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.488, 0.444, 0.398, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.34, 0.22, 0.12, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="MatMetal"]
+albedo_color = Color(0.44, 0.38, 0.3, 1)
+metallic = 0.3
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="FrameLeft_Mesh_1"]
+size = Vector3(0.3, 1.32, 0.56)
+
+[sub_resource type="BoxMesh" id="FrameRight_Mesh_1"]
+size = Vector3(0.3, 1.32, 0.56)
+
+[sub_resource type="BoxMesh" id="Lintel_Mesh_1"]
+size = Vector3(1.5, 0.2, 0.66)
+
+[sub_resource type="BoxMesh" id="Threshold_Mesh_1"]
+size = Vector3(1.5, 0.16, 0.7)
+
+[sub_resource type="BoxMesh" id="DoorLeafOpen_Mesh_1"]
+size = Vector3(0.86, 1.2, 0.1)
+
+[sub_resource type="BoxMesh" id="BandTop_Mesh_1"]
+size = Vector3(0.9, 0.1, 0.12)
+
+[sub_resource type="BoxMesh" id="BandBottom_Mesh_1"]
+size = Vector3(0.9, 0.1, 0.12)
+
+[node name="NavDoorOpen" type="Node3D"]
+
+[node name="FrameLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.66, 0)
+mesh = SubResource("FrameLeft_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="FrameRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.66, 0)
+mesh = SubResource("FrameRight_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="Lintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, 0)
+mesh = SubResource("Lintel_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Threshold" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("Threshold_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="DoorLeafOpen" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2588, 0, 0.9659, 0, 1, 0, -0.9659, 0, 0.2588, -0.38, 0.74, -0.42)
+mesh = SubResource("DoorLeafOpen_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="BandTop" type="MeshInstance3D" parent="DoorLeafOpen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("BandTop_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="BandBottom" type="MeshInstance3D" parent="DoorLeafOpen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0)
+mesh = SubResource("BandBottom_Mesh_1")
+material_override = SubResource("MatMetal")

@@ -1,0 +1,76 @@
+[gd_scene load_steps=13 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatDirt"]
+albedo_color = Color(0.2, 0.14, 0.1, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatRoot"]
+albedo_color = Color(0.36, 0.25, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatMoss"]
+albedo_color = Color(0.22, 0.36, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.38, 0.34, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="Step1_Mesh_1"]
+size = Vector3(1.8, 0.12, 0.58)
+
+[sub_resource type="BoxMesh" id="Step2_Mesh_1"]
+size = Vector3(1.62, 0.12, 0.62)
+
+[sub_resource type="BoxMesh" id="Step3_Mesh_1"]
+size = Vector3(1.44, 0.12, 0.66)
+
+[sub_resource type="BoxMesh" id="Step4_Mesh_1"]
+size = Vector3(1.28, 0.12, 0.7)
+
+[sub_resource type="BoxMesh" id="MossTop_Mesh_1"]
+size = Vector3(1.12, 0.06, 0.48)
+
+[sub_resource type="BoxMesh" id="StoneMarkerL_Mesh_1"]
+size = Vector3(0.16, 0.48, 1.36)
+
+[sub_resource type="BoxMesh" id="StoneMarkerR_Mesh_1"]
+size = Vector3(0.16, 0.48, 1.36)
+
+[node name="ForestNavStairsRootDown" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatDirt")
+[node name="Step1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, -0.72)
+mesh = SubResource("Step1_Mesh_1")
+material_override = SubResource("MatRoot")
+[node name="Step2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -0.42)
+mesh = SubResource("Step2_Mesh_1")
+material_override = SubResource("MatRoot")
+[node name="Step3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.1)
+mesh = SubResource("Step3_Mesh_1")
+material_override = SubResource("MatRoot")
+[node name="Step4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.24)
+mesh = SubResource("Step4_Mesh_1")
+material_override = SubResource("MatRoot")
+[node name="MossTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.66)
+mesh = SubResource("MossTop_Mesh_1")
+material_override = SubResource("MatMoss")
+[node name="StoneMarkerL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.06, -0.18)
+mesh = SubResource("StoneMarkerL_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="StoneMarkerR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.06, -0.18)
+mesh = SubResource("StoneMarkerR_Mesh_1")
+material_override = SubResource("MatStone")

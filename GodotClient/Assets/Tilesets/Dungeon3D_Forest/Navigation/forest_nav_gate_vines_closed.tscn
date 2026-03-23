@@ -1,0 +1,118 @@
+[gd_scene load_steps=18 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.34, 0.24, 0.14, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatWoodDark"]
+albedo_color = Color(0.24, 0.16, 0.1, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatVine"]
+albedo_color = Color(0.24, 0.36, 0.16, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="MatLeaf"]
+albedo_color = Color(0.2, 0.46, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatThorn"]
+albedo_color = Color(0.3, 0.22, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatLeafDark"]
+albedo_color = Color(0.16, 0.34, 0.14, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="PostL_Mesh_1"]
+height = 1.4
+radius = 0.14
+
+[sub_resource type="CylinderMesh" id="PostR_Mesh_1"]
+height = 1.4
+radius = 0.14
+
+[sub_resource type="CylinderMesh" id="Arch_Mesh_1"]
+height = 1.64
+radius = 0.12
+
+[sub_resource type="BoxMesh" id="VineDoorA_Mesh_1"]
+size = Vector3(0.3, 1.06, 0.08)
+
+[sub_resource type="BoxMesh" id="VineDoorB_Mesh_1"]
+size = Vector3(0.28, 1.0, 0.08)
+
+[sub_resource type="BoxMesh" id="VineDoorC_Mesh_1"]
+size = Vector3(0.24, 0.96, 0.08)
+
+[sub_resource type="BoxMesh" id="LeafPatch_Mesh_1"]
+size = Vector3(0.52, 0.14, 0.1)
+
+[sub_resource type="CylinderMesh" id="ThornA_Mesh_1"]
+height = 0.12
+radius = 0.02
+
+[sub_resource type="CylinderMesh" id="ThornB_Mesh_1"]
+height = 0.12
+radius = 0.02
+
+[sub_resource type="CylinderMesh" id="HangingVine_Mesh_1"]
+height = 0.72
+radius = 0.03
+
+[sub_resource type="SphereMesh" id="LeafClump_Mesh_1"]
+
+[node name="ForestNavGateVinesClosed" type="Node3D"]
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9962, 0.0872, 0, -0.0872, 0.9962, 0, 0, 0, 1, -0.78, 0.7, 0)
+mesh = SubResource("PostL_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9962, -0.0872, 0, 0.0872, 0.9962, 0, 0, 0, 1, 0.78, 0.7, 0)
+mesh = SubResource("PostR_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Arch" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, -0.866, 0, 0.866, 0.5, 0, 0, 0, 1, 0, 1.42, 0)
+mesh = SubResource("Arch_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="VineDoorA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, -0.12, 0.74, 0.18)
+mesh = SubResource("VineDoorA_Mesh_1")
+material_override = SubResource("MatVine")
+[node name="VineDoorB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 0.16, 0.78, 0.18)
+mesh = SubResource("VineDoorB_Mesh_1")
+material_override = SubResource("MatVine")
+[node name="VineDoorC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 0, 0.82, 0.2)
+mesh = SubResource("VineDoorC_Mesh_1")
+material_override = SubResource("MatVine")
+[node name="LeafPatch" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 0, 1.08, 0.24)
+mesh = SubResource("LeafPatch_Mesh_1")
+material_override = SubResource("MatLeaf")
+[node name="ThornA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.766, 0.6428, 0, -0.6428, 0.766, 0, 0, 0, 1, -0.22, 0.92, 0.27)
+mesh = SubResource("ThornA_Mesh_1")
+material_override = SubResource("MatThorn")
+[node name="ThornB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.766, -0.6428, 0, 0.6428, 0.766, 0, 0, 0, 1, 0.22, 0.96, 0.27)
+mesh = SubResource("ThornB_Mesh_1")
+material_override = SubResource("MatThorn")
+[node name="LeafClumpL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.26, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.56, 1.54, 0.04)
+mesh = SubResource("LeafClump_Mesh_1")
+material_override = SubResource("MatLeafDark")
+[node name="LeafClumpR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.26, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.56, 1.54, 0.04)
+mesh = SubResource("LeafClump_Mesh_1")
+material_override = SubResource("MatLeafDark")
+[node name="LeafClumpCenter" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.34, 0, 0, 0, 0.22, 0, 0, 0, 0.2, 0, 1.62, 0.08)
+mesh = SubResource("LeafClump_Mesh_1")
+material_override = SubResource("MatLeaf")
+[node name="HangingVineCenter" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9781, 0.2079, 0, -0.2079, 0.9781, 0, 0, 0, 1, 0.04, 1.32, 0.2)
+mesh = SubResource("HangingVine_Mesh_1")
+material_override = SubResource("MatVine")

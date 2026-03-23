@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatPole"]
+albedo_color = Color(0.46, 0.42, 0.36, 1)
+metallic = 0.35
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="MatCloth"]
+albedo_color = Color(0.58, 0.12, 0.1, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatTrim"]
+albedo_color = Color(0.86, 0.68, 0.28, 1)
+metallic = 0.45
+roughness = 0.34
+
+[sub_resource type="CylinderMesh" id="Pole_Mesh_1"]
+height = 1.2
+radius = 0.04
+
+[sub_resource type="BoxMesh" id="ClothMain_Mesh_1"]
+size = Vector3(0.78, 1.0, 0.03)
+
+[sub_resource type="BoxMesh" id="TrimTop_Mesh_1"]
+size = Vector3(0.8, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="TearLeft_Mesh_1"]
+size = Vector3(0.16, 0.2, 0.04)
+
+[sub_resource type="BoxMesh" id="TearRight_Mesh_1"]
+size = Vector3(0.18, 0.22, 0.04)
+
+[node name="PropBannerTattered" type="Node3D"]
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+mesh = SubResource("Pole_Mesh_1")
+material_override = SubResource("MatPole")
+[node name="ClothMain" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.08)
+mesh = SubResource("ClothMain_Mesh_1")
+material_override = SubResource("MatCloth")
+[node name="TrimTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.34, 0.095)
+mesh = SubResource("TrimTop_Mesh_1")
+material_override = SubResource("MatTrim")
+[node name="TearLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.42, 0.1)
+mesh = SubResource("TearLeft_Mesh_1")
+material_override = SubResource("MatPole")
+[node name="TearRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.36, 0.1)
+mesh = SubResource("TearRight_Mesh_1")
+material_override = SubResource("MatPole")

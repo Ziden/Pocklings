@@ -1,0 +1,92 @@
+[gd_scene load_steps=15 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatSoil"]
+albedo_color = Color(0.2, 0.15, 0.1, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatMoss"]
+albedo_color = Color(0.22, 0.44, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatMushroomCap"]
+albedo_color = Color(0.94, 0.84, 0.54, 1)
+emission_enabled = true
+emission = Color(0.24, 0.24, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatMushroomStem"]
+albedo_color = Color(0.88, 0.82, 0.66, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="Ground_Mesh_1"]
+size = Vector3(2, 0.22, 2)
+
+[sub_resource type="CylinderMesh" id="MossCircle_Mesh_1"]
+height = 0.04
+radius = 0.84
+
+[sub_resource type="CylinderMesh" id="MushroomStemN_Mesh_1"]
+height = 0.24
+radius = 0.04
+
+[sub_resource type="SphereMesh" id="MushroomCapN_Mesh_1"]
+
+[sub_resource type="CylinderMesh" id="MushroomStemE_Mesh_1"]
+height = 0.24
+radius = 0.04
+
+[sub_resource type="SphereMesh" id="MushroomCapE_Mesh_1"]
+
+[sub_resource type="CylinderMesh" id="MushroomStemS_Mesh_1"]
+height = 0.24
+radius = 0.04
+
+[sub_resource type="SphereMesh" id="MushroomCapS_Mesh_1"]
+
+[sub_resource type="CylinderMesh" id="MushroomStemW_Mesh_1"]
+height = 0.24
+radius = 0.04
+
+[sub_resource type="SphereMesh" id="MushroomCapW_Mesh_1"]
+
+[node name="ForestRoomFairyRing" type="Node3D"]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
+mesh = SubResource("Ground_Mesh_1")
+material_override = SubResource("MatSoil")
+[node name="MossCircle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("MossCircle_Mesh_1")
+material_override = SubResource("MatMoss")
+[node name="MushroomStemN" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.62)
+mesh = SubResource("MushroomStemN_Mesh_1")
+material_override = SubResource("MatMushroomStem")
+[node name="MushroomCapN" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09, 0, 0, 0, 0.07, 0, 0, 0, 0.09, 0, 0.24, 0.62)
+mesh = SubResource("MushroomCapN_Mesh_1")
+material_override = SubResource("MatMushroomCap")
+[node name="MushroomStemE" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.12, 0)
+mesh = SubResource("MushroomStemE_Mesh_1")
+material_override = SubResource("MatMushroomStem")
+[node name="MushroomCapE" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09, 0, 0, 0, 0.07, 0, 0, 0, 0.09, 0.62, 0.24, 0)
+mesh = SubResource("MushroomCapE_Mesh_1")
+material_override = SubResource("MatMushroomCap")
+[node name="MushroomStemS" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -0.62)
+mesh = SubResource("MushroomStemS_Mesh_1")
+material_override = SubResource("MatMushroomStem")
+[node name="MushroomCapS" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09, 0, 0, 0, 0.07, 0, 0, 0, 0.09, 0, 0.24, -0.62)
+mesh = SubResource("MushroomCapS_Mesh_1")
+material_override = SubResource("MatMushroomCap")
+[node name="MushroomStemW" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.12, 0)
+mesh = SubResource("MushroomStemW_Mesh_1")
+material_override = SubResource("MatMushroomStem")
+[node name="MushroomCapW" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09, 0, 0, 0, 0.07, 0, 0, 0, 0.09, -0.62, 0.24, 0)
+mesh = SubResource("MushroomCapW_Mesh_1")
+material_override = SubResource("MatMushroomCap")

@@ -1,0 +1,143 @@
+[gd_scene load_steps=20 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatSoil"]
+albedo_color = Color(0.28, 0.22, 0.14, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatGrass"]
+albedo_color = Color(0.4, 0.76, 0.3, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatGrassBright"]
+albedo_color = Color(0.52, 0.86, 0.38, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatMud"]
+albedo_color = Color(0.34, 0.28, 0.18, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatWater"]
+albedo_color = Color(0.22, 0.64, 0.56, 0.78)
+transparency = 1
+roughness = 0.08
+emission_enabled = true
+emission = Color(0.08, 0.22, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatFoam"]
+albedo_color = Color(0.82, 0.96, 0.88, 0.66)
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="MatReed"]
+albedo_color = Color(0.38, 0.64, 0.26, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatFlowerPink"]
+albedo_color = Color(0.96, 0.48, 0.72, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatFlowerYellow"]
+albedo_color = Color(0.98, 0.88, 0.35, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatMushroomStem"]
+albedo_color = Color(0.92, 0.87, 0.72, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatMushroomCap"]
+albedo_color = Color(0.9, 0.34, 0.3, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="GrassHalf_Mesh_1"]
+size = Vector3(1.06, 0.04, 1.84)
+
+[sub_resource type="BoxMesh" id="GrassAccent_Mesh_1"]
+size = Vector3(0.6, 0.03, 1.46)
+
+[sub_resource type="BoxMesh" id="MudShelf_Mesh_1"]
+size = Vector3(0.9, 0.12, 1.74)
+
+[sub_resource type="BoxMesh" id="WaterStrip_Mesh_1"]
+size = Vector3(0.72, 0.03, 1.56)
+
+[sub_resource type="BoxMesh" id="Foam_Mesh_1"]
+size = Vector3(0.14, 0.01, 0.07)
+
+[sub_resource type="SphereMesh" id="Round_Mesh_1"]
+
+[sub_resource type="CylinderMesh" id="Reed_Mesh_1"]
+height = 0.24
+radius = 0.015
+
+[node name="ForestNavFloorPondEdge" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatSoil")
+[node name="GrassHalf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.01, 0)
+mesh = SubResource("GrassHalf_Mesh_1")
+material_override = SubResource("MatGrass")
+[node name="GrassAccent" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, -0.56, 0.016, 0.08)
+mesh = SubResource("GrassAccent_Mesh_1")
+material_override = SubResource("MatGrassBright")
+[node name="MudShelf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, -0.03, 0)
+mesh = SubResource("MudShelf_Mesh_1")
+material_override = SubResource("MatMud")
+[node name="WaterStrip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.02, 0)
+mesh = SubResource("WaterStrip_Mesh_1")
+material_override = SubResource("MatWater")
+[node name="FoamA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, 0.22, 0.025, 0.42)
+mesh = SubResource("Foam_Mesh_1")
+material_override = SubResource("MatFoam")
+[node name="FoamB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 0.18, 0.025, -0.38)
+mesh = SubResource("Foam_Mesh_1")
+material_override = SubResource("MatFoam")
+[node name="FoamC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 0.32, 0.025, 0.02)
+mesh = SubResource("Foam_Mesh_1")
+material_override = SubResource("MatFoam")
+[node name="BankLumpA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 0.08, 0, 0, 0, 0.16, 0.28, 0.025, 0.54)
+mesh = SubResource("Round_Mesh_1")
+material_override = SubResource("MatMud")
+[node name="BankLumpB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.18, 0, 0, 0, 0.08, 0, 0, 0, 0.14, 0.32, 0.025, -0.52)
+mesh = SubResource("Round_Mesh_1")
+material_override = SubResource("MatMud")
+[node name="ReedA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 0.42, 0.12, 0.18)
+mesh = SubResource("Reed_Mesh_1")
+material_override = SubResource("MatReed")
+[node name="ReedB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 0.46, 0.11, -0.04)
+mesh = SubResource("Reed_Mesh_1")
+material_override = SubResource("MatReed")
+[node name="ReedC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, 0.34, 0.115, -0.24)
+mesh = SubResource("Reed_Mesh_1")
+material_override = SubResource("MatReed")
+[node name="FlowerPink" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.07, 0, 0, 0, 0.05, 0, 0, 0, 0.07, -0.74, 0.05, 0.42)
+mesh = SubResource("Round_Mesh_1")
+material_override = SubResource("MatFlowerPink")
+[node name="FlowerYellow" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.06, 0, 0, 0, 0.045, 0, 0, 0, 0.06, -0.58, 0.05, 0.54)
+mesh = SubResource("Round_Mesh_1")
+material_override = SubResource("MatFlowerYellow")
+[node name="MushroomStem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.05, -0.42)
+mesh = SubResource("Reed_Mesh_1")
+material_override = SubResource("MatMushroomStem")
+[node name="MushroomCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09, 0, 0, 0, 0.055, 0, 0, 0, 0.09, -0.82, 0.16, -0.42)
+mesh = SubResource("Round_Mesh_1")
+material_override = SubResource("MatMushroomCap")

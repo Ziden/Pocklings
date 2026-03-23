@@ -1,0 +1,64 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="MatWoodDark"]
+albedo_color = Color(0.24, 0.16, 0.09, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatMetal"]
+albedo_color = Color(0.48, 0.44, 0.36, 1)
+metallic = 0.4
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="MatLock"]
+albedo_color = Color(0.74, 0.62, 0.34, 1)
+metallic = 0.65
+roughness = 0.28
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(1.0, 0.44, 0.66)
+
+[sub_resource type="BoxMesh" id="Lid_Mesh_1"]
+size = Vector3(1.0, 0.2, 0.7)
+
+[sub_resource type="BoxMesh" id="TrimBottom_Mesh_1"]
+size = Vector3(1.04, 0.08, 0.7)
+
+[sub_resource type="BoxMesh" id="BandFront_Mesh_1"]
+size = Vector3(1.02, 0.44, 0.05)
+
+[sub_resource type="BoxMesh" id="BandTop_Mesh_1"]
+size = Vector3(1.02, 0.06, 0.7)
+
+[sub_resource type="BoxMesh" id="LockPlate_Mesh_1"]
+size = Vector3(0.16, 0.18, 0.04)
+
+[node name="PropChestCommonClosed" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Lid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, -0.02)
+mesh = SubResource("Lid_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="TrimBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("TrimBottom_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="BandFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.34)
+mesh = SubResource("BandFront_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="BandTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+mesh = SubResource("BandTop_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="LockPlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0.36)
+mesh = SubResource("LockPlate_Mesh_1")
+material_override = SubResource("MatLock")

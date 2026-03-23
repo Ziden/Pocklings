@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://m6mushsprite"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cap"]
+albedo_color = Color(0.75686276, 0.1882353, 0.21176471, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stem"]
+albedo_color = Color(0.93333334, 0.8784314, 0.7411765, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spot"]
+albedo_color = Color(0.98039216, 0.98039216, 0.9490196, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.19607843, 0.16078432, 0.1254902, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moss"]
+albedo_color = Color(0.25490198, 0.5803922, 0.3137255, 1)
+
+[node name="M6" type="Node3D"]
+
+[node name="Stem" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.66, 0, 0, 0, 0.9, 0, 0, 0, 0.66, 0, -1.1171875, -0.0859375)
+material = SubResource("StandardMaterial3D_stem")
+
+[node name="StemBase" type="CSGSphere3D" parent="Stem"]
+transform = Transform3D(0.86, 0, 0, 0, 0.24, 0, 0, 0, 0.8, 0, -0.53125, 0.0390625)
+material = SubResource("StandardMaterial3D_stem")
+
+[node name="CapMain" type="CSGSphere3D" parent="."]
+transform = Transform3D(1.38, 0, 0, 0, 0.52, 0, 0, 0, 1.26, 0, -0.390625, 0.5078125)
+material = SubResource("StandardMaterial3D_cap")
+
+[node name="CapUnderside" type="CSGSphere3D" parent="CapMain"]
+transform = Transform3D(0.76, 0, 0, 0, 0.2, 0, 0, 0, 0.66, 0, -0.48046875, -0.0859375)
+material = SubResource("StandardMaterial3D_stem")
+
+[node name="CapSpotA" type="CSGSphere3D" parent="CapMain"]
+transform = Transform3D(0.22, 0, 0, 0, 0.15, 0, 0, 0, 0.22, -0.53125, 0.2265625, 0.3046875)
+material = SubResource("StandardMaterial3D_spot")
+
+[node name="CapSpotB" type="CSGSphere3D" parent="CapMain"]
+transform = Transform3D(0.26, 0, 0, 0, 0.16, 0, 0, 0, 0.24, 0.0234375, 0.3359375, 0.4140625)
+material = SubResource("StandardMaterial3D_spot")
+
+[node name="CapSpotC" type="CSGSphere3D" parent="CapMain"]
+transform = Transform3D(0.18, 0, 0, 0, 0.14, 0, 0, 0, 0.18, 0.5, 0.1796875, 0.2890625)
+material = SubResource("StandardMaterial3D_spot")
+
+[node name="CapSpotD" type="CSGSphere3D" parent="CapMain"]
+transform = Transform3D(0.14, 0, 0, 0, 0.1, 0, 0, 0, 0.14, -0.109375, 0.16015625, 0.59375)
+material = SubResource("StandardMaterial3D_spot")
+
+[node name="LeftEye" type="CSGSphere3D" parent="Stem"]
+transform = Transform3D(0.16, 0, 0, 0, 0.15, 0, 0, 0, 0.12, -0.171875, 0.2890625, 0.3828125)
+material = SubResource("StandardMaterial3D_spot")
+
+[node name="RightEye" type="CSGSphere3D" parent="Stem"]
+transform = Transform3D(0.16, 0, 0, 0, 0.15, 0, 0, 0, 0.12, 0.171875, 0.2890625, 0.3828125)
+material = SubResource("StandardMaterial3D_spot")
+
+[node name="LeftPupil" type="CSGSphere3D" parent="Stem/LeftEye"]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.22, 0, -0.0078125, 0.3125)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="RightPupil" type="CSGSphere3D" parent="Stem/RightEye"]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.22, 0, -0.0078125, 0.3125)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="Mouth" type="CSGBox3D" parent="Stem"]
+transform = Transform3D(0.26, 0, 0, 0, 0.05, 0, 0, 0, 0.08, 0, 0.09765625, 0.359375)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="LeftArm" type="CSGCylinder3D" parent="Stem"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.44, -0.4921875, -0.01953125, 0.09375)
+material = SubResource("StandardMaterial3D_moss")
+
+[node name="RightArm" type="CSGCylinder3D" parent="Stem"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.44, 0.4921875, -0.01953125, 0.09375)
+material = SubResource("StandardMaterial3D_moss")
+
+[node name="LeftHand" type="CSGSphere3D" parent="Stem/LeftArm"]
+transform = Transform3D(0.12, 0, 0, 0, 0.1, 0, 0, 0, 0.12, 0, 0, 0.3359375)
+material = SubResource("StandardMaterial3D_moss")
+
+[node name="RightHand" type="CSGSphere3D" parent="Stem/RightArm"]
+transform = Transform3D(0.12, 0, 0, 0, 0.1, 0, 0, 0, 0.12, 0, 0, 0.3359375)
+material = SubResource("StandardMaterial3D_moss")
+
+[node name="LeftFoot" type="CSGSphere3D" parent="Stem"]
+transform = Transform3D(0.24, 0, 0, 0, 0.11, 0, 0, 0, 0.26, -0.2265625, -0.65234375, -0.015625)
+material = SubResource("StandardMaterial3D_moss")
+
+[node name="RightFoot" type="CSGSphere3D" parent="Stem"]
+transform = Transform3D(0.24, 0, 0, 0, 0.11, 0, 0, 0, 0.26, 0.2265625, -0.65234375, -0.015625)
+material = SubResource("StandardMaterial3D_moss")
+
+[node name="BackCap" type="CSGSphere3D" parent="Stem"]
+transform = Transform3D(0.52, 0, 0, 0, 0.3, 0, 0, 0, 0.42, 0, 0.1171875, -0.4296875)
+material = SubResource("StandardMaterial3D_cap")
+
+[node name="SporeA" type="CSGSphere3D" parent="CapMain"]
+transform = Transform3D(0.08, 0, 0, 0, 0.08, 0, 0, 0, 0.08, -0.671875, 0.5703125, 0.15625)
+material = SubResource("StandardMaterial3D_spot")
+
+[node name="SporeB" type="CSGSphere3D" parent="CapMain"]
+transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, -0.8359375, 0.796875, 0.28125)
+material = SubResource("StandardMaterial3D_spot")
+
+[node name="SporeC" type="CSGSphere3D" parent="CapMain"]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -0.9609375, 1.0, 0.3828125)
+material = SubResource("StandardMaterial3D_spot")

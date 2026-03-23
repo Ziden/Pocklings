@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatSack"]
+albedo_color = Color(0.78, 0.68, 0.48, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Crate_Mesh_1"]
+size = Vector3(0.46, 0.4, 0.46)
+
+[sub_resource type="BoxMesh" id="Crate2_Mesh_1"]
+size = Vector3(0.38, 0.36, 0.38)
+
+[sub_resource type="SphereMesh" id="Sack_Mesh_1"]
+
+[node name="TownInteriorFurnitureCrateBundle" type="Node3D"]
+
+[node name="Crate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.2, 0)
+mesh = SubResource("Crate_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Crate2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 0.2, 0.18, 0.04)
+mesh = SubResource("Crate2_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Sack" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 0.26, 0, 0, 0, 0.2, 0.18, 0.46, -0.08)
+mesh = SubResource("Sack_Mesh_1")
+material_override = SubResource("MatSack")

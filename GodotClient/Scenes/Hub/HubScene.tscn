@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://hub"]
+
+[ext_resource type="Script" uid="uid://bkcoh1l4wlouk" path="res://Scripts/Navigation/HubScene.cs" id="1"]
+[ext_resource type="Theme" uid="uid://pptheme" path="res://Assets/AppTheme.tres" id="2"]
+[ext_resource type="PackedScene" uid="uid://screenheader" path="res://Scenes/UI/ScreenHeader.tscn" id="3"]
+
+[node name="HubScene" type="Control" unique_id=1343129929]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=758395626]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Root" type="VBoxContainer" parent="SafeArea" unique_id=1629583793]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Header" parent="SafeArea/Root" unique_id=544422757 instance=ExtResource("3")]
+layout_mode = 2
+
+[node name="ContentScroll" type="ScrollContainer" parent="SafeArea/Root" unique_id=843469818]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ContentPadding" type="MarginContainer" parent="SafeArea/Root/ContentScroll" unique_id=661522794]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 6
+
+[node name="Tabs" type="TabContainer" parent="SafeArea/Root/ContentScroll/ContentPadding" unique_id=214312998]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Party" type="VBoxContainer" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs" unique_id=1074446658]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="PartyTitle" type="Label" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs/Party" unique_id=183989688]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Your Party"
+
+[node name="PartyGrid" type="GridContainer" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs/Party" unique_id=969541317]
+layout_mode = 2
+columns = 2
+
+[node name="EditTacticsButton" type="Button" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs/Party" unique_id=1835357679]
+layout_mode = 2
+disabled = true
+text = "Edit Tactics (coming soon)"
+
+[node name="ManageGridButton" type="Button" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs/Party" unique_id=895236951]
+layout_mode = 2
+text = "Manage Formation"
+
+[node name="Shop" type="VBoxContainer" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs" unique_id=1339067740]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="ShopTitle" type="Label" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs/Shop" unique_id=1108370161]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Shop"
+
+[node name="ShopItems" type="VBoxContainer" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs/Shop" unique_id=1820121523]
+layout_mode = 2
+
+[node name="HealPartyButton" type="Button" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs/Shop" unique_id=1314069693]
+layout_mode = 2
+text = "Heal Party (20g per member)"
+
+[node name="Recruitment" type="VBoxContainer" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs" unique_id=1423838767]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="RecruitTitle" type="Label" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs/Recruitment" unique_id=1629199516]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Recruitment"
+
+[node name="RecruitStatus" type="Label" parent="SafeArea/Root/ContentScroll/ContentPadding/Tabs/Recruitment" unique_id=568047758]
+layout_mode = 2
+text = "Clear Floor 3 to unlock recruitment."
+autowrap_mode = 3
+
+[node name="BottomBar" type="PanelContainer" parent="SafeArea/Root" unique_id=186915329]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
+[node name="BottomPadding" type="MarginContainer" parent="SafeArea/Root/BottomBar" unique_id=1505693520]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="BottomRow" type="HBoxContainer" parent="SafeArea/Root/BottomBar/BottomPadding" unique_id=1364955486]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="SafeArea/Root/BottomBar/BottomPadding/BottomRow" unique_id=749837108]
+layout_mode = 2
+size_flags_horizontal = 3
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BookButton" type="Button" parent="SafeArea/Root/BottomBar/BottomPadding/BottomRow" unique_id=2033889443]
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+text = "Book"
+
+[node name="CatalogButton" type="Button" parent="SafeArea/Root/BottomBar/BottomPadding/BottomRow"]
+custom_minimum_size = Vector2(136, 44)
+layout_mode = 2
+text = "Species Catalog"
+
+[node name="StartRunButton" type="Button" parent="SafeArea/Root/BottomBar/BottomPadding/BottomRow" unique_id=654196413]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+text = "Start Run"

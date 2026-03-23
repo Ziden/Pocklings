@@ -1,0 +1,55 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.54, 0.52, 0.48, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatWall"]
+albedo_color = Color(0.9, 0.84, 0.72, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.34, 0.22, 0.13, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatRoof"]
+albedo_color = Color(0.74, 0.34, 0.24, 1)
+roughness = 0.82
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(1.8, 0.24, 1.2)
+
+[sub_resource type="BoxMesh" id="Body_Mesh_1"]
+size = Vector3(1.56, 1.22, 0.98)
+
+[sub_resource type="BoxMesh" id="Roof_Mesh_1"]
+size = Vector3(1.8, 0.28, 1.2)
+
+[sub_resource type="BoxMesh" id="Door_Mesh_1"]
+size = Vector3(0.42, 0.78, 0.08)
+
+[sub_resource type="BoxMesh" id="Window_Mesh_1"]
+size = Vector3(0.28, 0.24, 0.08)
+
+[node name="TownBuildingHouseSmall" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, -0.06)
+mesh = SubResource("Body_Mesh_1")
+material_override = SubResource("MatWall")
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9397, 0.342, 0, -0.342, 0.9397, 0, 1.42, -0.06)
+mesh = SubResource("Roof_Mesh_1")
+material_override = SubResource("MatRoof")
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.44)
+mesh = SubResource("Door_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Window" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.92, 0.44)
+mesh = SubResource("Window_Mesh_1")
+material_override = SubResource("MatWood")

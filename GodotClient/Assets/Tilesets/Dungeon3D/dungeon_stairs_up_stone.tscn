@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Environment/VertexDungeonTile.cs" id="1"]
+
+[node name="DungeonStairsUpStone" type="MeshInstance3D"]
+script = ExtResource("1")
+Kind = 4
+BaseColor = Color(0.22, 0.21, 0.2, 1)
+TopColor = Color(0.34, 0.33, 0.31, 1)
+AccentColor = Color(0.5, 0.47, 0.43, 1)
+WaterColor = Color(0.13, 0.48, 0.62, 0.72)

@@ -1,0 +1,86 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.22, 0.2, 0.18, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.38, 0.34, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.54, 0.48, 0.42, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatRune"]
+albedo_color = Color(0.78, 0.64, 0.3, 1)
+emission_enabled = true
+emission = Color(0.26, 0.15, 0.05, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatFlame"]
+albedo_color = Color(0.98, 0.56, 0.2, 1)
+emission_enabled = true
+emission = Color(0.7, 0.24, 0.08, 1)
+
+[sub_resource type="CylinderMesh" id="RingOuter_Mesh_1"]
+height = 0.2
+radius = 1.38
+
+[sub_resource type="CylinderMesh" id="RingMid_Mesh_1"]
+height = 0.08
+radius = 1.16
+
+[sub_resource type="CylinderMesh" id="RingInner_Mesh_1"]
+height = 0.06
+radius = 0.9
+
+[sub_resource type="CylinderMesh" id="CenterPlate_Mesh_1"]
+height = 0.04
+radius = 0.56
+
+[sub_resource type="CylinderMesh" id="PillarL_Mesh_1"]
+height = 0.44
+radius = 0.11
+
+[sub_resource type="CylinderMesh" id="PillarR_Mesh_1"]
+height = 0.44
+radius = 0.11
+
+[sub_resource type="SphereMesh" id="FlameL_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="FlameR_Mesh_1"]
+
+[node name="RoomBossDais" type="Node3D"]
+
+[node name="RingOuter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("RingOuter_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="RingMid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("RingMid_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="RingInner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("RingInner_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="CenterPlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+mesh = SubResource("CenterPlate_Mesh_1")
+material_override = SubResource("MatRune")
+[node name="PillarL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 0.22, 0)
+mesh = SubResource("PillarL_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="PillarR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 0.22, 0)
+mesh = SubResource("PillarR_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="FlameL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.14, 0, 0, 0, 0.2, 0, 0, 0, 0.14, -1.02, 0.5, 0)
+mesh = SubResource("FlameL_Mesh_1")
+material_override = SubResource("MatFlame")
+[node name="FlameR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.14, 0, 0, 0, 0.2, 0, 0, 0, 0.14, 1.02, 0.5, 0)
+mesh = SubResource("FlameR_Mesh_1")
+material_override = SubResource("MatFlame")

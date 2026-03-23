@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://m4waterbeast"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.16862746, 0.60784316, 0.8862745, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_belly"]
+albedo_color = Color(0.6901961, 0.9254902, 0.98039216, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fin"]
+albedo_color = Color(0.050980393, 0.47058824, 0.7372549, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.03137255, 0.17254902, 0.29803923, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+albedo_color = Color(0.98039216, 0.98039216, 0.98039216, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bubble"]
+albedo_color = Color(0.78039217, 0.9607843, 1, 0.65)
+
+[node name="M4" type="Node3D"]
+
+[node name="Body" type="CSGSphere3D" parent="."]
+transform = Transform3D(1.15, 0, 0, 0, 0.76, 0, 0, 0, 1.06, 0, -1.1015625, -0.0390625)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Belly" type="CSGSphere3D" parent="Body"]
+transform = Transform3D(0.68, 0, 0, 0, 0.36, 0, 0, 0, 0.56, 0, -0.34375, 0.3046875)
+material = SubResource("StandardMaterial3D_belly")
+
+[node name="Head" type="CSGSphere3D" parent="."]
+transform = Transform3D(0.9, 0, 0, 0, 0.72, 0, 0, 0, 0.9, 0.015625, -0.640625, 0.453125)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="NeckBridge" type="CSGSphere3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 0.5, 0, 0, 0, 0.72, 0, -0.8984375, 0.234375)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Snout" type="CSGBox3D" parent="Head"]
+transform = Transform3D(0.52, 0, 0, 0, 0.2, 0, 0, 0, 0.34, 0, -0.109375, 0.59375)
+material = SubResource("StandardMaterial3D_belly")
+
+[node name="LeftEye" type="CSGSphere3D" parent="Head"]
+transform = Transform3D(0.2, 0, 0, 0, 0.18, 0, 0, 0, 0.14, -0.265625, 0.0859375, 0.5)
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="RightEye" type="CSGSphere3D" parent="Head"]
+transform = Transform3D(0.2, 0, 0, 0, 0.18, 0, 0, 0, 0.14, 0.265625, 0.0859375, 0.5)
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="LeftPupil" type="CSGSphere3D" parent="Head/LeftEye"]
+transform = Transform3D(0.42, 0, 0, 0, 0.42, 0, 0, 0, 0.24, 0, -0.01171875, 0.390625)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="RightPupil" type="CSGSphere3D" parent="Head/RightEye"]
+transform = Transform3D(0.42, 0, 0, 0, 0.42, 0, 0, 0, 0.24, 0, -0.01171875, 0.390625)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="DorsalFin" type="CSGCylinder3D" parent="Body"]
+transform = Transform3D(0.1, 0, 0, 0, 0.28, 0, 0, 0, 0.5, 0, 0.59765625, -0.0390625)
+material = SubResource("StandardMaterial3D_fin")
+
+[node name="LeftCheekFin" type="CSGBox3D" parent="Head"]
+transform = Transform3D(0.24, -0.16, 0, 0.16, 0.24, 0, 0, 0, 0.38, -0.5234375, -0.078125, 0.28125)
+material = SubResource("StandardMaterial3D_fin")
+
+[node name="RightCheekFin" type="CSGBox3D" parent="Head"]
+transform = Transform3D(0.24, 0.16, 0, -0.16, 0.24, 0, 0, 0, 0.38, 0.5234375, -0.078125, 0.28125)
+material = SubResource("StandardMaterial3D_fin")
+
+[node name="TailBase" type="CSGSphere3D" parent="Body"]
+transform = Transform3D(0.64, 0, 0, 0, 0.46, 0, 0, 0, 0.72, 0, -0.0390625, -0.7421875)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="TailMid" type="CSGSphere3D" parent="Body/TailBase"]
+transform = Transform3D(0.52, 0, 0, 0, 0.38, 0, 0, 0, 0.62, 0, 0.01171875, -0.7421875)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="TailFinTop" type="CSGBox3D" parent="Body/TailBase/TailMid"]
+transform = Transform3D(0.48, 0, 0, 0, 0.1, 0, 0, 0, 0.54, 0, 0.2734375, -0.375)
+material = SubResource("StandardMaterial3D_fin")
+
+[node name="TailFinBottom" type="CSGBox3D" parent="Body/TailBase/TailMid"]
+transform = Transform3D(0.42, 0, 0, 0, 0.08, 0, 0, 0, 0.52, 0, -0.26171875, -0.375)
+material = SubResource("StandardMaterial3D_fin")
+
+[node name="BubbleA" type="CSGSphere3D" parent="Head"]
+transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, 0.2890625, 0.53125, 0.15625)
+material = SubResource("StandardMaterial3D_bubble")
+
+[node name="BubbleB" type="CSGSphere3D" parent="Head"]
+transform = Transform3D(0.08, 0, 0, 0, 0.08, 0, 0, 0, 0.08, 0.453125, 0.7265625, 0.2734375)
+material = SubResource("StandardMaterial3D_bubble")

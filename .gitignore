@@ -1,0 +1,23 @@
+# Visual Studio / Rider
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.csproj.user
+*.sln.docstates
+*.rsuser
+
+# .NET build output
+bin/
+obj/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# OS cruft
+Thumbs.db
+Desktop.ini
+.DS_Store
+

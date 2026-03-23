@@ -1,0 +1,79 @@
+[gd_scene load_steps=13 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatSoil"]
+albedo_color = Color(0.2, 0.15, 0.1, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatRoot"]
+albedo_color = Color(0.34, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatMoss"]
+albedo_color = Color(0.22, 0.4, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.42, 0.36, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatCoreGlow"]
+albedo_color = Color(0.84, 0.98, 0.56, 1)
+emission_enabled = true
+emission = Color(0.28, 0.34, 0.14, 1)
+
+[sub_resource type="CylinderMesh" id="RootRing_Mesh_1"]
+height = 0.2
+radius = 1.34
+
+[sub_resource type="CylinderMesh" id="InnerSoil_Mesh_1"]
+height = 0.08
+radius = 1.04
+
+[sub_resource type="CylinderMesh" id="StoneCore_Mesh_1"]
+height = 0.08
+radius = 0.72
+
+[sub_resource type="CylinderMesh" id="MossCircle_Mesh_1"]
+height = 0.04
+radius = 0.58
+
+[sub_resource type="CylinderMesh" id="BranchPillarL_Mesh_1"]
+height = 0.68
+radius = 0.1
+
+[sub_resource type="CylinderMesh" id="BranchPillarR_Mesh_1"]
+height = 0.68
+radius = 0.1
+
+[sub_resource type="SphereMesh" id="CoreOrb_Mesh_1"]
+
+[node name="ForestRoomBossGroveDais" type="Node3D"]
+
+[node name="RootRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("RootRing_Mesh_1")
+material_override = SubResource("MatRoot")
+[node name="InnerSoil" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("InnerSoil_Mesh_1")
+material_override = SubResource("MatSoil")
+[node name="StoneCore" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("StoneCore_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="MossCircle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+mesh = SubResource("MossCircle_Mesh_1")
+material_override = SubResource("MatMoss")
+[node name="BranchPillarL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -0.98, 0.34, 0)
+mesh = SubResource("BranchPillarL_Mesh_1")
+material_override = SubResource("MatRoot")
+[node name="BranchPillarR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 0.98, 0.34, 0)
+mesh = SubResource("BranchPillarR_Mesh_1")
+material_override = SubResource("MatRoot")
+[node name="CoreOrb" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.18, 0, 0, 0, 0.22, 0, 0, 0, 0.18, 0, 0.48, 0)
+mesh = SubResource("CoreOrb_Mesh_1")
+material_override = SubResource("MatCoreGlow")

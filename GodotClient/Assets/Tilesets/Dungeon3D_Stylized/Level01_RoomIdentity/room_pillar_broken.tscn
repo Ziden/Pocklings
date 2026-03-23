@@ -1,0 +1,58 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.24, 0.22, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.4, 0.36, 0.32, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.56, 0.5, 0.44, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="BasePlate_Mesh_1"]
+size = Vector3(1.08, 0.12, 1.08)
+
+[sub_resource type="BoxMesh" id="LowerColumn_Mesh_1"]
+size = Vector3(0.44, 0.92, 0.44)
+
+[sub_resource type="BoxMesh" id="BreakTopA_Mesh_1"]
+size = Vector3(0.22, 0.2, 0.22)
+
+[sub_resource type="BoxMesh" id="BreakTopB_Mesh_1"]
+size = Vector3(0.16, 0.16, 0.18)
+
+[sub_resource type="BoxMesh" id="DebrisA_Mesh_1"]
+size = Vector3(0.22, 0.12, 0.16)
+
+[sub_resource type="BoxMesh" id="DebrisB_Mesh_1"]
+size = Vector3(0.18, 0.1, 0.14)
+
+[node name="RoomPillarBroken" type="Node3D"]
+
+[node name="BasePlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+mesh = SubResource("BasePlate_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="LowerColumn" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+mesh = SubResource("LowerColumn_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="BreakTopA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0.06, 0.95, -0.02)
+mesh = SubResource("BreakTopA_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="BreakTopB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, -0.12, 0.9, 0.08)
+mesh = SubResource("BreakTopB_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="DebrisA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, -0.24, 0.08, 0.2)
+mesh = SubResource("DebrisA_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="DebrisB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 0.2, 0.06, -0.18)
+mesh = SubResource("DebrisB_Mesh_1")
+material_override = SubResource("MatStoneDark")

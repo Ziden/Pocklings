@@ -1,0 +1,65 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatGrassBase"]
+albedo_color = Color(0.36, 0.72, 0.28, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatGrassBright"]
+albedo_color = Color(0.48, 0.82, 0.34, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatGrassShadow"]
+albedo_color = Color(0.28, 0.62, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatFlowerPink"]
+albedo_color = Color(0.96, 0.46, 0.72, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatFlowerYellow"]
+albedo_color = Color(0.98, 0.86, 0.34, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatMushroomStem"]
+albedo_color = Color(0.92, 0.88, 0.74, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatMushroomCap"]
+albedo_color = Color(0.92, 0.34, 0.28, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="PatchMeshA"]
+size = Vector3(0.82, 0.03, 0.66)
+
+[sub_resource type="BoxMesh" id="PatchMeshB"]
+size = Vector3(0.64, 0.03, 0.78)
+
+[sub_resource type="SphereMesh" id="Flower_Mesh_1"]
+
+[sub_resource type="CylinderMesh" id="MushroomStem_Mesh_1"]
+height = 0.1
+radius = 0.025
+
+[sub_resource type="SphereMesh" id="MushroomCap_Mesh_1"]
+
+[node name="ForestNavFloorLeafLitter" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("FloorMesh")
+material_override = SubResource("MatGrassBase")
+[node name="PatchBrightA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.015, 0.26)
+mesh = SubResource("PatchMeshA")
+material_override = SubResource("MatGrassBright")
+[node name="PatchShadow" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 0.46, 0.015, -0.24)
+mesh = SubResource("PatchMeshB")
+material_override = SubResource("MatGrassShadow")
+[node name="PatchBrightB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 0.16, 0.015, 0.54)
+mesh = SubResource("PatchMeshB")
+material_override = SubResource("MatGrassBright")

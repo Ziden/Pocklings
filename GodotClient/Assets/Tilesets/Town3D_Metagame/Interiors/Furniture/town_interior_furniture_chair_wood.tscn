@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWoodA"]
+albedo_color = Color(0.4, 0.26, 0.16, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatWoodB"]
+albedo_color = Color(0.3, 0.2, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Seat_Mesh_1"]
+size = Vector3(0.46, 0.08, 0.46)
+
+[sub_resource type="BoxMesh" id="Back_Mesh_1"]
+size = Vector3(0.46, 0.5, 0.08)
+
+[sub_resource type="BoxMesh" id="LegFL_Mesh_1"]
+size = Vector3(0.08, 0.28, 0.08)
+
+[sub_resource type="BoxMesh" id="LegFR_Mesh_1"]
+size = Vector3(0.08, 0.28, 0.08)
+
+[sub_resource type="BoxMesh" id="LegBL_Mesh_1"]
+size = Vector3(0.08, 0.28, 0.08)
+
+[sub_resource type="BoxMesh" id="LegBR_Mesh_1"]
+size = Vector3(0.08, 0.28, 0.08)
+
+[node name="TownInteriorFurnitureChairWood" type="Node3D"]
+
+[node name="Seat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("Seat_Mesh_1")
+material_override = SubResource("MatWoodA")
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -0.18)
+mesh = SubResource("Back_Mesh_1")
+material_override = SubResource("MatWoodA")
+[node name="LegFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.14, 0.16)
+mesh = SubResource("LegFL_Mesh_1")
+material_override = SubResource("MatWoodB")
+[node name="LegFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.14, 0.16)
+mesh = SubResource("LegFR_Mesh_1")
+material_override = SubResource("MatWoodB")
+[node name="LegBL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.14, -0.16)
+mesh = SubResource("LegBL_Mesh_1")
+material_override = SubResource("MatWoodB")
+[node name="LegBR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.14, -0.16)
+mesh = SubResource("LegBR_Mesh_1")
+material_override = SubResource("MatWoodB")

@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatRock"]
+albedo_color = Color(0.34, 0.32, 0.3, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="MatDust"]
+albedo_color = Color(0.46, 0.42, 0.38, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="ChunkA_Mesh_1"]
+size = Vector3(0.32, 0.18, 0.24)
+
+[sub_resource type="BoxMesh" id="ChunkB_Mesh_1"]
+size = Vector3(0.28, 0.16, 0.22)
+
+[sub_resource type="BoxMesh" id="ChunkC_Mesh_1"]
+size = Vector3(0.26, 0.14, 0.18)
+
+[sub_resource type="BoxMesh" id="DustPatch_Mesh_1"]
+size = Vector3(0.74, 0.02, 0.62)
+
+[node name="BreakableRubblePile" type="Node3D"]
+
+[node name="ChunkA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -0.16, 0.09, -0.1)
+mesh = SubResource("ChunkA_Mesh_1")
+material_override = SubResource("MatRock")
+[node name="ChunkB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 0.12, 0.08, 0.04)
+mesh = SubResource("ChunkB_Mesh_1")
+material_override = SubResource("MatRock")
+[node name="ChunkC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0.02, 0.07, -0.22)
+mesh = SubResource("ChunkC_Mesh_1")
+material_override = SubResource("MatRock")
+[node name="DustPatch" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("DustPatch_Mesh_1")
+material_override = SubResource("MatDust")

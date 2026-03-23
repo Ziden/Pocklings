@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://mossviper"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.1764706, 0.58431375, 0.22745098, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_belly"]
+albedo_color = Color(0.9098039, 0.8352941, 0.65882355, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+vertex_color_is_srgb = true
+albedo_color = Color(0.08627451, 0.18039216, 0.08235294, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+albedo_color = Color(0.96862745, 0.96862745, 0.9372549, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tongue"]
+albedo_color = Color(0.9098039, 0.23529412, 0.2509804, 1)
+
+[node name="M2" type="Node3D"]
+
+[node name="Head" type="CSGSphere3D" parent="."]
+transform = Transform3D(1.02, 0, 0, 0, 0.72, 0, 0, 0, 1.28, 0.78125, -0.7421875, 0.34375)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="UpperJaw" type="CSGBox3D" parent="Head"]
+transform = Transform3D(0.68, 0, 0, 0, 0.2, 0, 0, 0, 0.5, 0.015625, -0.03125, 0.8984375)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="LowerJaw" type="CSGBox3D" parent="Head"]
+transform = Transform3D(0.62, 0, 0, 0, 0.16, 0, 0, 0, 0.46, 0.01953125, -0.25390625, 0.890625)
+material = SubResource("StandardMaterial3D_belly")
+
+[node name="LeftFang" type="CSGBox3D" parent="Head/LowerJaw"]
+transform = Transform3D(0.05, 0, 0, 0, 0.2, 0, 0, 0, 0.06, -0.203125, -0.27734375, 0.28125)
+size = Vector3(1, 1, 1)
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="RightFang" type="CSGBox3D" parent="Head/LowerJaw"]
+transform = Transform3D(0.05, 0, 0, 0, 0.2, 0, 0, 0, 0.06, 0.203125, -0.27734375, 0.28125)
+size = Vector3(1, 1, 1)
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="LeftEye" type="CSGSphere3D" parent="Head"]
+transform = Transform3D(0.22, 0, 0, 0, 0.2, 0, 0, 0, 0.16, -0.3125, 0.16015625, 0.6328125)
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="LeftPupil" type="CSGSphere3D" parent="Head/LeftEye"]
+transform = Transform3D(0.42, 0, 0, 0, 0.46, 0, 0, 0, 0.26, 0, -0.015625, 0.4609375)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="RightEye" type="CSGSphere3D" parent="Head"]
+transform = Transform3D(0.22, 0, 0, 0, 0.2, 0, 0, 0, 0.16, 0.3203125, 0.16015625, 0.6328125)
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="RightPupil" type="CSGSphere3D" parent="Head/RightEye"]
+transform = Transform3D(0.42, 0, 0, 0, 0.46, 0, 0, 0, 0.26, 0, -0.015625, 0.4609375)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="Tongue" type="CSGBox3D" parent="Head"]
+transform = Transform3D(0.09, 0, 0, 0, 0.03, 0, 0, 0, 0.42, 0, -0.29296875, 1.3398438)
+material = SubResource("StandardMaterial3D_tongue")
+
+[node name="TongueForkLeft" type="CSGBox3D" parent="Head/Tongue"]
+transform = Transform3D(0.55, -0.24, 0, 0.24, 0.55, 0, 0, 0, 0.3, -0.2578125, 0.03125, 0.3046875)
+material = SubResource("StandardMaterial3D_tongue")
+
+[node name="TongueForkRight" type="CSGBox3D" parent="Head/Tongue"]
+transform = Transform3D(0.55, 0.24, 0, -0.24, 0.55, 0, 0, 0, 0.3, 0.2578125, 0.03125, 0.3046875)
+material = SubResource("StandardMaterial3D_tongue")
+
+[node name="NeckBridge" type="CSGSphere3D" parent="."]
+transform = Transform3D(0.88, 0, 0, 0, 0.52, 0, 0, 0, 0.92, 0.4921875, -1.0039062, 0.1796875)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Segment1" type="CSGSphere3D" parent="."]
+transform = Transform3D(1.05, 0, 0, 0, 0.62, 0, 0, 0, 1.02, 0.4609375, -1.171875, 0.0234375)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Segment2" type="CSGSphere3D" parent="."]
+transform = Transform3D(1.14, 0, 0, 0, 0.62, 0, 0, 0, 1.06, -0.3515625, -1.4882812, -0.1875)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Segment3" type="CSGSphere3D" parent="."]
+transform = Transform3D(1.03, 0, 0, 0, 0.62, 0, 0, 0, 1, -0.9765625, -1.2265625, -0.421875)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Segment4" type="CSGSphere3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.58, 0, 0, 0, 0.95, -0.7109375, -0.73046875, -0.6640625)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Segment5" type="CSGSphere3D" parent="."]
+transform = Transform3D(0.86, 0, 0, 0, 0.5, 0, 0, 0, 0.8, -0.0625, -0.9609375, -0.921875)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Segment6" type="CSGSphere3D" parent="."]
+transform = Transform3D(0.68, 0, 0, 0, 0.42, 0, 0, 0, 0.64, 0.4609375, -1.2226562, -1.0546875)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="TailTip" type="CSGSphere3D" parent="."]
+transform = Transform3D(0.28, 0, 0, 0, 0.22, 0, 0, 0, 0.26, 0.8671875, -1.4140625, -1.1875)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="Belly1" type="CSGSphere3D" parent="Segment1"]
+transform = Transform3D(0.66, 0, 0, 0, 0.3, 0, 0, 0, 0.58, 0, -0.40234375, 0.1015625)
+material = SubResource("StandardMaterial3D_belly")
+
+[node name="Belly2" type="CSGSphere3D" parent="Segment2"]
+transform = Transform3D(0.66, 0, 0, 0, 0.3, 0, 0, 0, 0.58, 0, -0.40234375, 0.1015625)
+material = SubResource("StandardMaterial3D_belly")
+
+[node name="Belly3" type="CSGSphere3D" parent="Segment3"]
+transform = Transform3D(0.66, 0, 0, 0, 0.3, 0, 0, 0, 0.58, 0, -0.40234375, 0.1015625)
+material = SubResource("StandardMaterial3D_belly")
+
+[node name="Belly4" type="CSGSphere3D" parent="Segment4"]
+transform = Transform3D(0.66, 0, 0, 0, 0.3, 0, 0, 0, 0.58, 0, -0.40234375, 0.1015625)
+material = SubResource("StandardMaterial3D_belly")
+
+[node name="Stripe1" type="CSGBox3D" parent="Segment2"]
+transform = Transform3D(0.95, 0, 0, 0, 0.18, 0, 0, 0, 0.12, 0, 0.2265625, -0.12109375)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="Stripe2" type="CSGBox3D" parent="Segment3"]
+transform = Transform3D(0.86, 0, 0, 0, 0.16, 0, 0, 0, 0.11, 0, 0.2109375, -0.109375)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="Stripe3" type="CSGBox3D" parent="Segment4"]
+transform = Transform3D(0.8, 0, 0, 0, 0.14, 0, 0, 0, 0.1, 0, 0.18359375, -0.09375)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="Stripe4" type="CSGBox3D" parent="Segment5"]
+transform = Transform3D(0.64, 0, 0, 0, 0.12, 0, 0, 0, 0.09, 0, 0.15625, -0.078125)
+material = SubResource("StandardMaterial3D_dark")

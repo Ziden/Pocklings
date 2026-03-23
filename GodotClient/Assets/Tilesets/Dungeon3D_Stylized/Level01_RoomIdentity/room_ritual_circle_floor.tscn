@@ -1,0 +1,75 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.2, 0.18, 0.16, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.36, 0.32, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatArcaneGlow"]
+albedo_color = Color(0.48, 0.42, 0.94, 1)
+emission_enabled = true
+emission = Color(0.16, 0.12, 0.38, 1)
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="InnerPlate_Mesh_1"]
+size = Vector3(1.76, 0.04, 1.76)
+
+[sub_resource type="CylinderMesh" id="OuterRing_Mesh_1"]
+height = 0.02
+radius = 0.7
+
+[sub_resource type="CylinderMesh" id="InnerRing_Mesh_1"]
+height = 0.014
+radius = 0.38
+
+[sub_resource type="BoxMesh" id="RuneN_Mesh_1"]
+size = Vector3(0.12, 0.012, 0.12)
+
+[sub_resource type="BoxMesh" id="RuneS_Mesh_1"]
+size = Vector3(0.12, 0.012, 0.12)
+
+[sub_resource type="BoxMesh" id="RuneE_Mesh_1"]
+size = Vector3(0.12, 0.012, 0.12)
+
+[sub_resource type="BoxMesh" id="RuneW_Mesh_1"]
+size = Vector3(0.12, 0.012, 0.12)
+
+[node name="RoomRitualCircleFloor" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="InnerPlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("InnerPlate_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="OuterRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("OuterRing_Mesh_1")
+material_override = SubResource("MatArcaneGlow")
+[node name="InnerRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.052, 0)
+mesh = SubResource("InnerRing_Mesh_1")
+material_override = SubResource("MatArcaneGlow")
+[node name="RuneN" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0.52)
+mesh = SubResource("RuneN_Mesh_1")
+material_override = SubResource("MatArcaneGlow")
+[node name="RuneS" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, -0.52)
+mesh = SubResource("RuneS_Mesh_1")
+material_override = SubResource("MatArcaneGlow")
+[node name="RuneE" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.055, 0)
+mesh = SubResource("RuneE_Mesh_1")
+material_override = SubResource("MatArcaneGlow")
+[node name="RuneW" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.055, 0)
+mesh = SubResource("RuneW_Mesh_1")
+material_override = SubResource("MatArcaneGlow")

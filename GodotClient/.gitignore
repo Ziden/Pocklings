@@ -1,0 +1,6 @@
+# Godot editor caches and local build data
+.godot/
+.mono/
+export/
+exports/
+

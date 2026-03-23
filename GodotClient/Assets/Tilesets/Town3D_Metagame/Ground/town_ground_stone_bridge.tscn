@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.3, 0.3, 0.34, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.5, 0.5, 0.56, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatTrim"]
+albedo_color = Color(0.64, 0.62, 0.56, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Deck_Mesh_1"]
+size = Vector3(2.2, 0.08, 1.1)
+
+[sub_resource type="BoxMesh" id="ArchSupportL_Mesh_1"]
+size = Vector3(0.34, 0.2, 0.42)
+
+[sub_resource type="BoxMesh" id="ArchSupportR_Mesh_1"]
+size = Vector3(0.34, 0.2, 0.42)
+
+[sub_resource type="BoxMesh" id="RailL_Mesh_1"]
+size = Vector3(0.14, 0.24, 1.18)
+
+[sub_resource type="BoxMesh" id="RailR_Mesh_1"]
+size = Vector3(0.14, 0.24, 1.18)
+
+[node name="TownGroundStoneBridge" type="Node3D"]
+
+[node name="Deck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("Deck_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="ArchSupportL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -0.66, -0.12, 0)
+mesh = SubResource("ArchSupportL_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="ArchSupportR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 0.66, -0.12, 0)
+mesh = SubResource("ArchSupportR_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="RailL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.04, 0.14, 0)
+mesh = SubResource("RailL_Mesh_1")
+material_override = SubResource("MatTrim")
+[node name="RailR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.04, 0.14, 0)
+mesh = SubResource("RailR_Mesh_1")
+material_override = SubResource("MatTrim")

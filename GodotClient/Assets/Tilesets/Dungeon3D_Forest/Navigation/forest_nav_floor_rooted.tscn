@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bnmnu0tyakjim"]
+
+[sub_resource type="StandardMaterial3D" id="MatGrassBase"]
+albedo_color = Color(0.34, 0.7, 0.27, 1)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="StandardMaterial3D" id="MatGrassBright"]
+albedo_color = Color(0.46, 0.8, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="PatchMesh"]
+size = Vector3(0.78, 0.03, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="MatGrassShadow"]
+albedo_color = Color(0.24, 0.56, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatRoot"]
+albedo_color = Color(0.44, 0.3, 0.18, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="RootLong_Mesh_1"]
+size = Vector3(1.46, 0.06, 0.12)
+
+[sub_resource type="BoxMesh" id="RootShort_Mesh_1"]
+size = Vector3(0.94, 0.06, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="MatFlowerBlue"]
+albedo_color = Color(0.46, 0.68, 0.98, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="Flower_Mesh_1"]
+
+[sub_resource type="StandardMaterial3D" id="MatMushroomStem"]
+albedo_color = Color(0.92, 0.88, 0.74, 1)
+roughness = 0.88
+
+[sub_resource type="CylinderMesh" id="MushroomStem_Mesh_1"]
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="MatMushroomCap"]
+albedo_color = Color(0.9, 0.34, 0.3, 1)
+roughness = 0.84
+
+[sub_resource type="SphereMesh" id="MushroomCap_Mesh_1"]
+
+[node name="ForestNavFloorRooted" type="Node3D" unique_id=1002229456]
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=1900412866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+material_override = SubResource("MatGrassBase")
+mesh = SubResource("FloorMesh")
+
+[node name="PatchBright" type="MeshInstance3D" parent="." unique_id=2120190895]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, -0.52, 0.015, 0.26)
+material_override = SubResource("MatGrassBright")
+mesh = SubResource("PatchMesh")
+
+[node name="PatchShadow" type="MeshInstance3D" parent="." unique_id=1270468785]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0.44, 0.015, -0.34)
+material_override = SubResource("MatGrassShadow")
+mesh = SubResource("PatchMesh")
+
+[node name="RootLongA" type="MeshInstance3D" parent="." unique_id=1709734128]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0.08, 0.03, -0.06)
+material_override = SubResource("MatRoot")
+mesh = SubResource("RootLong_Mesh_1")
+
+[node name="RootLongB" type="MeshInstance3D" parent="." unique_id=1248511016]
+transform = Transform3D(0.8192, 0, -0.5736, 0, 1, 0, 0.5736, 0, 0.8192, -0.12, 0.03, 0.28)
+material_override = SubResource("MatRoot")
+mesh = SubResource("RootLong_Mesh_1")
+
+[node name="RootShortA" type="MeshInstance3D" parent="." unique_id=1262042094]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 0.54, 0.03, 0.18)
+material_override = SubResource("MatRoot")
+mesh = SubResource("RootShort_Mesh_1")
+
+[node name="FlowerA" type="MeshInstance3D" parent="." unique_id=1740907023]
+transform = Transform3D(0.065, 0, 0, 0, 0.05, 0, 0, 0, 0.065, -0.72, 0.05, -0.24)
+material_override = SubResource("MatFlowerBlue")
+mesh = SubResource("Flower_Mesh_1")
+
+[node name="MushroomStemA" type="MeshInstance3D" parent="." unique_id=338354737]
+transform = Transform3D(0.14823139, 0, 0, 0, 1, 0, 0, 0, 0.1542818, 0.74, 0.05, 0.36)
+material_override = SubResource("MatMushroomStem")
+mesh = SubResource("MushroomStem_Mesh_1")
+
+[node name="MushroomCapA" type="MeshInstance3D" parent="." unique_id=747021196]
+transform = Transform3D(0.09, 0, 0, 0, 0.055, 0, 0, 0, 0.09, 0.74, 0.12, 0.36)
+material_override = SubResource("MatMushroomCap")
+mesh = SubResource("MushroomCap_Mesh_1")

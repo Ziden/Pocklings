@@ -1,0 +1,77 @@
+[gd_scene load_steps=13 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.2, 0.18, 0.16, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.36, 0.32, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.52, 0.46, 0.4, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatGold"]
+albedo_color = Color(0.9, 0.72, 0.3, 1)
+metallic = 0.84
+roughness = 0.22
+
+[sub_resource type="BoxMesh" id="BackWall_Mesh_1"]
+size = Vector3(1.8, 1.64, 0.2)
+
+[sub_resource type="BoxMesh" id="SideL_Mesh_1"]
+size = Vector3(0.22, 1.64, 0.84)
+
+[sub_resource type="BoxMesh" id="SideR_Mesh_1"]
+size = Vector3(0.22, 1.64, 0.84)
+
+[sub_resource type="BoxMesh" id="Top_Mesh_1"]
+size = Vector3(1.9, 0.16, 0.88)
+
+[sub_resource type="BoxMesh" id="Pedestal_Mesh_1"]
+size = Vector3(0.7, 0.44, 0.52)
+
+[sub_resource type="BoxMesh" id="GoldBarA_Mesh_1"]
+size = Vector3(0.24, 0.08, 0.12)
+
+[sub_resource type="BoxMesh" id="GoldBarB_Mesh_1"]
+size = Vector3(0.2, 0.08, 0.12)
+
+[sub_resource type="BoxMesh" id="GoldBarC_Mesh_1"]
+size = Vector3(0.2, 0.08, 0.12)
+
+[node name="RoomTreasureNiche" type="Node3D"]
+
+[node name="BackWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, -0.52)
+mesh = SubResource("BackWall_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="SideL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.82, -0.12)
+mesh = SubResource("SideL_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="SideR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.82, -0.12)
+mesh = SubResource("SideR_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, -0.12)
+mesh = SubResource("Top_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, -0.1)
+mesh = SubResource("Pedestal_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="GoldBarA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -0.12, 0.48, -0.1)
+mesh = SubResource("GoldBarA_Mesh_1")
+material_override = SubResource("MatGold")
+[node name="GoldBarB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 0.08, 0.5, -0.04)
+mesh = SubResource("GoldBarB_Mesh_1")
+material_override = SubResource("MatGold")
+[node name="GoldBarC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 0.02, 0.56, -0.16)
+mesh = SubResource("GoldBarC_Mesh_1")
+material_override = SubResource("MatGold")

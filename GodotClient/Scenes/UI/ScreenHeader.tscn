@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://screenheader"]
+
+[ext_resource type="Script" path="res://Scripts/UI/ScreenHeader.cs" id="1"]
+[ext_resource type="Theme" path="res://Assets/AppTheme.tres" id="2"]
+
+[node name="ScreenHeader" type="PanelContainer"]
+theme = ExtResource("2")
+layout_mode = 1
+anchors_preset = -1
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 52)
+script = ExtResource("1")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="MarginContainer/HBox"]
+name = "BackButton"
+text = "< Back"
+visible = false
+custom_minimum_size = Vector2(70, 0)
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/HBox"]
+name = "TitleLabel"
+size_flags_horizontal = 3
+text = "Screen"
+theme_override_font_sizes/font_size = 18
+
+[node name="RightSlot" type="HBoxContainer" parent="MarginContainer/HBox"]
+name = "RightSlot"
+alignment = 2
+size_flags_horizontal = 0

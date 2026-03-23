@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.56, 0.54, 0.5, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatSoil"]
+albedo_color = Color(0.24, 0.18, 0.12, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatFlower"]
+albedo_color = Color(0.92, 0.42, 0.32, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Planter_Mesh_1"]
+size = Vector3(0.92, 0.32, 0.42)
+
+[sub_resource type="BoxMesh" id="Soil_Mesh_1"]
+size = Vector3(0.8, 0.08, 0.3)
+
+[sub_resource type="SphereMesh" id="FlowerA_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="FlowerB_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="FlowerC_Mesh_1"]
+
+[node name="TownPropFlowerPlanter" type="Node3D"]
+
+[node name="Planter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+mesh = SubResource("Planter_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="Soil" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+mesh = SubResource("Soil_Mesh_1")
+material_override = SubResource("MatSoil")
+[node name="FlowerA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -0.22, 0.36, 0.06)
+mesh = SubResource("FlowerA_Mesh_1")
+material_override = SubResource("MatFlower")
+[node name="FlowerB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.02, 0.38, -0.04)
+mesh = SubResource("FlowerB_Mesh_1")
+material_override = SubResource("MatFlower")
+[node name="FlowerC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.24, 0.36, 0.04)
+mesh = SubResource("FlowerC_Mesh_1")
+material_override = SubResource("MatFlower")

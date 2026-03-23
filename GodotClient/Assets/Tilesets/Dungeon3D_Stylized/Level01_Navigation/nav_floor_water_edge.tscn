@@ -1,0 +1,69 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.206, 0.186, 0.168, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.332, 0.302, 0.276, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.488, 0.444, 0.398, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatWater"]
+albedo_color = Color(0.11, 0.4, 0.55, 0.76)
+transparency = 1
+roughness = 0.08
+emission_enabled = true
+emission = Color(0.06, 0.2, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatFoam"]
+albedo_color = Color(0.68, 0.9, 0.94, 0.72)
+transparency = 1
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="DryPlate_Mesh_1"]
+size = Vector3(1.16, 0.04, 1.78)
+
+[sub_resource type="BoxMesh" id="CanalStone_Mesh_1"]
+size = Vector3(0.68, 0.12, 1.72)
+
+[sub_resource type="BoxMesh" id="WaterStrip_Mesh_1"]
+size = Vector3(0.56, 0.03, 1.56)
+
+[sub_resource type="BoxMesh" id="Foam1_Mesh_1"]
+size = Vector3(0.08, 0.008, 0.2)
+
+[sub_resource type="BoxMesh" id="Foam2_Mesh_1"]
+size = Vector3(0.08, 0.008, 0.16)
+
+[node name="NavFloorWaterEdge" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="DryPlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.02, 0)
+mesh = SubResource("DryPlate_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="CanalStone" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, -0.02, 0)
+mesh = SubResource("CanalStone_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="WaterStrip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 0.03, 0)
+mesh = SubResource("WaterStrip_Mesh_1")
+material_override = SubResource("MatWater")
+[node name="Foam1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.035, 0.42)
+mesh = SubResource("Foam1_Mesh_1")
+material_override = SubResource("MatFoam")
+[node name="Foam2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.035, -0.34)
+mesh = SubResource("Foam2_Mesh_1")
+material_override = SubResource("MatFoam")

@@ -1,0 +1,124 @@
+[gd_scene load_steps=20 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.206, 0.186, 0.168, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.332, 0.302, 0.276, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.476, 0.43, 0.39, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="MatMetal"]
+albedo_color = Color(0.352, 0.308, 0.252, 1)
+metallic = 0.3
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="MatEmber"]
+albedo_color = Color(0.96, 0.56, 0.24, 1)
+emission_enabled = true
+emission = Color(0.62, 0.26, 0.08, 1)
+
+[sub_resource type="BoxMesh" id="WallCore_Mesh_1"]
+size = Vector3(2, 1.16, 0.56)
+
+[sub_resource type="BoxMesh" id="TopCornice_Mesh_1"]
+size = Vector3(2, 0.18, 0.72)
+
+[sub_resource type="BoxMesh" id="BottomPlinth_Mesh_1"]
+size = Vector3(2, 0.24, 0.72)
+
+[sub_resource type="BoxMesh" id="LeftButtress_Mesh_1"]
+size = Vector3(0.28, 0.96, 0.7)
+
+[sub_resource type="BoxMesh" id="RightButtress_Mesh_1"]
+size = Vector3(0.28, 0.96, 0.7)
+
+[sub_resource type="BoxMesh" id="CenterRecess_Mesh_1"]
+size = Vector3(0.88, 0.7, 0.08)
+
+[sub_resource type="BoxMesh" id="TrimBandA_Mesh_1"]
+size = Vector3(0.92, 0.08, 0.1)
+
+[sub_resource type="BoxMesh" id="TrimBandB_Mesh_1"]
+size = Vector3(0.92, 0.08, 0.1)
+
+[sub_resource type="CylinderMesh" id="TorchLeftMount_Mesh_1"]
+height = 0.12
+radius = 0.08
+
+[sub_resource type="CylinderMesh" id="TorchRightMount_Mesh_1"]
+height = 0.12
+radius = 0.08
+
+[sub_resource type="SphereMesh" id="TorchLeftFlame_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="TorchRightFlame_Mesh_1"]
+
+[sub_resource type="BoxMesh" id="LooseStoneA_Mesh_1"]
+size = Vector3(0.16, 0.06, 0.1)
+
+[sub_resource type="BoxMesh" id="LooseStoneB_Mesh_1"]
+size = Vector3(0.18, 0.05, 0.1)
+
+[node name="TileWallFortified" type="Node3D"]
+
+[node name="WallCore" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+mesh = SubResource("WallCore_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="TopCornice" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
+mesh = SubResource("TopCornice_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="BottomPlinth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BottomPlinth_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="LeftButtress" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.72, 0.1)
+mesh = SubResource("LeftButtress_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="RightButtress" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.72, 0.1)
+mesh = SubResource("RightButtress_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="CenterRecess" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0.24)
+mesh = SubResource("CenterRecess_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="TrimBandA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.26)
+mesh = SubResource("TrimBandA_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="TrimBandB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0.26)
+mesh = SubResource("TrimBandB_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="TorchLeftMount" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0.86, 0.36)
+mesh = SubResource("TorchLeftMount_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="TorchRightMount" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.86, 0.36)
+mesh = SubResource("TorchRightMount_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="TorchLeftFlame" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.12, 0, 0, 0, 0.2, 0, 0, 0, 0.12, -0.44, 0.96, 0.39)
+mesh = SubResource("TorchLeftFlame_Mesh_1")
+material_override = SubResource("MatEmber")
+[node name="TorchRightFlame" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.12, 0, 0, 0, 0.2, 0, 0, 0, 0.12, 0.44, 0.96, 0.39)
+mesh = SubResource("TorchRightFlame_Mesh_1")
+material_override = SubResource("MatEmber")
+[node name="LooseStoneA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.32, 0.27)
+mesh = SubResource("LooseStoneA_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="LooseStoneB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.56, 0.27)
+mesh = SubResource("LooseStoneB_Mesh_1")
+material_override = SubResource("MatStoneLight")

@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatLeafDark"]
+albedo_color = Color(0.16, 0.38, 0.15, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatLeafLight"]
+albedo_color = Color(0.24, 0.5, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatTwig"]
+albedo_color = Color(0.34, 0.24, 0.14, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="BushCore_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="BushLobeA_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="BushLobeB_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="BushLobeC_Mesh_1"]
+
+[sub_resource type="CylinderMesh" id="Twig_Mesh_1"]
+height = 0.34
+radius = 0.03
+
+[node name="ForestBreakableShrub" type="Node3D"]
+
+[node name="BushCore" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.34, 0, 0, 0, 0.28, 0, 0, 0, 0.34, 0, 0.26, 0)
+mesh = SubResource("BushCore_Mesh_1")
+material_override = SubResource("MatLeafDark")
+[node name="BushLobeA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 0.18, 0, 0, 0, 0.2, -0.22, 0.28, 0.06)
+mesh = SubResource("BushLobeA_Mesh_1")
+material_override = SubResource("MatLeafLight")
+[node name="BushLobeB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 0.18, 0, 0, 0, 0.2, 0.24, 0.25, -0.02)
+mesh = SubResource("BushLobeB_Mesh_1")
+material_override = SubResource("MatLeafLight")
+[node name="BushLobeC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.18, 0, 0, 0, 0.16, 0, 0, 0, 0.18, 0.04, 0.34, 0.22)
+mesh = SubResource("BushLobeC_Mesh_1")
+material_override = SubResource("MatLeafLight")
+[node name="Twig" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -0.08, 0.1, -0.12)
+mesh = SubResource("Twig_Mesh_1")
+material_override = SubResource("MatTwig")
+[node name="BushLobeD" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.16, 0, 0, 0, 0.14, 0, 0, 0, 0.16, -0.02, 0.3, -0.24)
+mesh = SubResource("BushLobeA_Mesh_1")
+material_override = SubResource("MatLeafLight")
+[node name="BushLobeE" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.14, 0, 0, 0, 0.12, 0, 0, 0, 0.14, 0.2, 0.2, 0.22)
+mesh = SubResource("BushLobeB_Mesh_1")
+material_override = SubResource("MatLeafDark")
+[node name="TwigBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 0.1, 0.08, 0.08)
+mesh = SubResource("Twig_Mesh_1")
+material_override = SubResource("MatTwig")

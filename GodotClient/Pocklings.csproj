@@ -1,0 +1,25 @@
+<Project Sdk="Godot.NET.Sdk/4.6.1">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>Pocklings.GodotClient</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Required by the gdUnit4 addon C# bridge -->
+    <DefineConstants>$(DefineConstants);GDUNIT4NET_API_V5</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.0"/>
+     <PackageReference Include="gdUnit4.api" Version="5.1.0-rc1"/>
+     <PackageReference Include="gdUnit4.test.adapter" Version="3.0.0"/>
+     <PackageReference Include="gdUnit4.analyzers" Version="1.0.0"/>
+     <!-- Keep explicit package reference for Godot runtime assembly copying. -->
+     <PackageReference Include="Stateless" Version="5.20.1"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\Pocklings.ClientSdk\Pocklings.ClientSdk.csproj" />
+    <ProjectReference Include="..\src\Pocklings.GameLogic\Pocklings.GameLogic.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.206, 0.186, 0.168, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.332, 0.302, 0.276, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.488, 0.444, 0.398, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="WallX_Mesh_1"]
+size = Vector3(1.24, 1.16, 0.56)
+
+[sub_resource type="BoxMesh" id="WallZ_Mesh_1"]
+size = Vector3(0.56, 1.16, 1.24)
+
+[sub_resource type="BoxMesh" id="BaseX_Mesh_1"]
+size = Vector3(1.24, 0.24, 0.72)
+
+[sub_resource type="BoxMesh" id="BaseZ_Mesh_1"]
+size = Vector3(0.72, 0.24, 1.24)
+
+[sub_resource type="BoxMesh" id="TopX_Mesh_1"]
+size = Vector3(1.24, 0.18, 0.72)
+
+[sub_resource type="BoxMesh" id="TopZ_Mesh_1"]
+size = Vector3(0.72, 0.18, 1.24)
+
+[sub_resource type="BoxMesh" id="Pillar_Mesh_1"]
+size = Vector3(0.28, 1.0, 0.28)
+
+[node name="NavWallInnerCorner" type="Node3D"]
+
+[node name="WallX" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.58, 0)
+mesh = SubResource("WallX_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="WallZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -0.38)
+mesh = SubResource("WallZ_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="BaseX" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.12, 0)
+mesh = SubResource("BaseX_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="BaseZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -0.38)
+mesh = SubResource("BaseZ_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="TopX" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 1.24, 0)
+mesh = SubResource("TopX_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="TopZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, -0.38)
+mesh = SubResource("TopZ_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Pillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.74, -0.38)
+mesh = SubResource("Pillar_Mesh_1")
+material_override = SubResource("MatStoneDark")

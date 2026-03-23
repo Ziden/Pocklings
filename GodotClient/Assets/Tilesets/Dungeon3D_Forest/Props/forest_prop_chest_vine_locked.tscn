@@ -1,0 +1,73 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatMetal"]
+albedo_color = Color(0.54, 0.5, 0.38, 1)
+metallic = 0.45
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="MatVine"]
+albedo_color = Color(0.22, 0.38, 0.16, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="MatBudGlow"]
+albedo_color = Color(0.62, 0.94, 0.4, 1)
+emission_enabled = true
+emission = Color(0.22, 0.36, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="Body_Mesh_1"]
+size = Vector3(1.0, 0.48, 0.68)
+
+[sub_resource type="BoxMesh" id="Lid_Mesh_1"]
+size = Vector3(1.0, 0.2, 0.72)
+
+[sub_resource type="BoxMesh" id="Band_Mesh_1"]
+size = Vector3(1.02, 0.44, 0.06)
+
+[sub_resource type="CylinderMesh" id="VineWrap_Mesh_1"]
+height = 1.06
+radius = 0.04
+
+[sub_resource type="SphereMesh" id="VineBud_Mesh_1"]
+
+[node name="ForestPropChestVineLocked" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+mesh = SubResource("Body_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Lid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -0.02)
+mesh = SubResource("Lid_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Band" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0.36)
+mesh = SubResource("Band_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="VineWrap" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 0, 0.44, 0.28)
+mesh = SubResource("VineWrap_Mesh_1")
+material_override = SubResource("MatVine")
+[node name="VineBud" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, 0.14, 0.58, 0.33)
+mesh = SubResource("VineBud_Mesh_1")
+material_override = SubResource("MatBudGlow")
+[node name="VineStrandL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.766, 0.6428, 0, -0.6428, 0.766, 0, 0, 0, 1, -0.28, 0.44, 0.22)
+mesh = SubResource("VineWrap_Mesh_1")
+material_override = SubResource("MatVine")
+[node name="VineStrandR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.766, -0.6428, 0, 0.6428, 0.766, 0, 0, 0, 1, 0.3, 0.42, 0.2)
+mesh = SubResource("VineWrap_Mesh_1")
+material_override = SubResource("MatVine")
+[node name="BudL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -0.18, 0.52, 0.34)
+mesh = SubResource("VineBud_Mesh_1")
+material_override = SubResource("MatBudGlow")
+[node name="BudR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.045, 0, 0, 0, 0.045, 0, 0, 0, 0.045, 0.24, 0.5, 0.3)
+mesh = SubResource("VineBud_Mesh_1")
+material_override = SubResource("MatBudGlow")

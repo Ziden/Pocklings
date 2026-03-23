@@ -1,0 +1,104 @@
+[gd_scene load_steps=15 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatPlate"]
+albedo_color = Color(0.32, 0.3, 0.28, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatMetal"]
+albedo_color = Color(0.56, 0.56, 0.54, 1)
+metallic = 0.72
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="MatWarning"]
+albedo_color = Color(0.88, 0.24, 0.14, 1)
+emission_enabled = true
+emission = Color(0.28, 0.06, 0.04, 1)
+
+[sub_resource type="BoxMesh" id="BasePlate_Mesh_1"]
+size = Vector3(1.2, 0.04, 1.2)
+
+[sub_resource type="CylinderMesh" id="Spike1_Mesh_1"]
+height = 0.3
+radius = 0.06
+
+[sub_resource type="CylinderMesh" id="Spike2_Mesh_1"]
+height = 0.34
+radius = 0.06
+
+[sub_resource type="CylinderMesh" id="Spike3_Mesh_1"]
+height = 0.3
+radius = 0.06
+
+[sub_resource type="CylinderMesh" id="Spike4_Mesh_1"]
+height = 0.34
+radius = 0.06
+
+[sub_resource type="CylinderMesh" id="Spike5_Mesh_1"]
+height = 0.38
+radius = 0.06
+
+[sub_resource type="CylinderMesh" id="Spike6_Mesh_1"]
+height = 0.34
+radius = 0.06
+
+[sub_resource type="CylinderMesh" id="Spike7_Mesh_1"]
+height = 0.3
+radius = 0.06
+
+[sub_resource type="CylinderMesh" id="Spike8_Mesh_1"]
+height = 0.34
+radius = 0.06
+
+[sub_resource type="CylinderMesh" id="Spike9_Mesh_1"]
+height = 0.3
+radius = 0.06
+
+[sub_resource type="BoxMesh" id="WarnStripe_Mesh_1"]
+size = Vector3(1.1, 0.01, 0.06)
+
+[node name="PropTrapSpikePlate" type="Node3D"]
+
+[node name="BasePlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BasePlate_Mesh_1")
+material_override = SubResource("MatPlate")
+[node name="Spike1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.18, -0.32)
+mesh = SubResource("Spike1_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Spike2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.34)
+mesh = SubResource("Spike2_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Spike3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.18, -0.32)
+mesh = SubResource("Spike3_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Spike4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.2, 0)
+mesh = SubResource("Spike4_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Spike5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+mesh = SubResource("Spike5_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Spike6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.2, 0)
+mesh = SubResource("Spike6_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Spike7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.18, 0.32)
+mesh = SubResource("Spike7_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Spike8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.34)
+mesh = SubResource("Spike8_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Spike9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.18, 0.32)
+mesh = SubResource("Spike9_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="WarnStripe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.52)
+mesh = SubResource("WarnStripe_Mesh_1")
+material_override = SubResource("MatWarning")

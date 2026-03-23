@@ -1,0 +1,58 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatWoodDark"]
+albedo_color = Color(0.24, 0.16, 0.1, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="MatPaper"]
+albedo_color = Color(0.92, 0.88, 0.72, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="PostL_Mesh_1"]
+size = Vector3(0.12, 1.32, 0.12)
+
+[sub_resource type="BoxMesh" id="PostR_Mesh_1"]
+size = Vector3(0.12, 1.32, 0.12)
+
+[sub_resource type="BoxMesh" id="Board_Mesh_1"]
+size = Vector3(1.08, 0.74, 0.08)
+
+[sub_resource type="BoxMesh" id="NoteA_Mesh_1"]
+size = Vector3(0.26, 0.2, 0.02)
+
+[sub_resource type="BoxMesh" id="NoteB_Mesh_1"]
+size = Vector3(0.22, 0.18, 0.02)
+
+[sub_resource type="BoxMesh" id="Roof_Mesh_1"]
+size = Vector3(1.22, 0.12, 0.34)
+
+[node name="TownLandmarkNoticeBoard" type="Node3D"]
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0.66, 0)
+mesh = SubResource("PostL_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.66, 0)
+mesh = SubResource("PostR_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0.08)
+mesh = SubResource("Board_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="NoteA" type="MeshInstance3D" parent="Board"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -0.22, 0.14, 0.05)
+mesh = SubResource("NoteA_Mesh_1")
+material_override = SubResource("MatPaper")
+[node name="NoteB" type="MeshInstance3D" parent="Board"]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 0.2, -0.08, 0.05)
+mesh = SubResource("NoteB_Mesh_1")
+material_override = SubResource("MatPaper")
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9659, 0.2588, 0, -0.2588, 0.9659, 0, 1.54, 0.04)
+mesh = SubResource("Roof_Mesh_1")
+material_override = SubResource("MatWood")

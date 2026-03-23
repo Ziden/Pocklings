@@ -1,0 +1,86 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.206, 0.186, 0.168, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.332, 0.302, 0.276, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.488, 0.444, 0.398, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatMetal"]
+albedo_color = Color(0.36, 0.32, 0.26, 1)
+metallic = 0.25
+roughness = 0.52
+
+[sub_resource type="BoxMesh" id="Core_Mesh_1"]
+size = Vector3(2, 1.16, 0.56)
+
+[sub_resource type="BoxMesh" id="BasePlinth_Mesh_1"]
+size = Vector3(2, 0.24, 0.72)
+
+[sub_resource type="BoxMesh" id="TopCornice_Mesh_1"]
+size = Vector3(2, 0.18, 0.72)
+
+[sub_resource type="BoxMesh" id="ButtressL_Mesh_1"]
+size = Vector3(0.26, 0.96, 0.7)
+
+[sub_resource type="BoxMesh" id="ButtressR_Mesh_1"]
+size = Vector3(0.26, 0.96, 0.7)
+
+[sub_resource type="BoxMesh" id="BandLow_Mesh_1"]
+size = Vector3(0.9, 0.08, 0.1)
+
+[sub_resource type="BoxMesh" id="BandHigh_Mesh_1"]
+size = Vector3(0.9, 0.08, 0.1)
+
+[sub_resource type="CylinderMesh" id="BracketL_Mesh_1"]
+height = 0.1
+radius = 0.07
+
+[sub_resource type="CylinderMesh" id="BracketR_Mesh_1"]
+height = 0.1
+radius = 0.07
+
+[node name="NavWallStraight" type="Node3D"]
+
+[node name="Core" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+mesh = SubResource("Core_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="BasePlinth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("BasePlinth_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="TopCornice" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
+mesh = SubResource("TopCornice_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="ButtressL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.72, 0.1)
+mesh = SubResource("ButtressL_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="ButtressR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.72, 0.1)
+mesh = SubResource("ButtressR_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="BandLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.25)
+mesh = SubResource("BandLow_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="BandHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0.25)
+mesh = SubResource("BandHigh_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="BracketL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0.8, 0.36)
+mesh = SubResource("BracketL_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="BracketR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.8, 0.36)
+mesh = SubResource("BracketR_Mesh_1")
+material_override = SubResource("MatMetal")

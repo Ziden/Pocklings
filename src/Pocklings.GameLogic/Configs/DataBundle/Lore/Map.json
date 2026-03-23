@@ -1,0 +1,322 @@
+{
+  "strata_maps": [
+    {
+      "strata": 1,
+      "name": "Rootgate Vestibule",
+      "theme": "Ancient entry halls reclaimed by time",
+      "visual_look": [
+        "Large stone corridors",
+        "Moss creeping along walls",
+        "Broken statues and watchposts",
+        "Thick tree roots breaking through ceilings"
+      ],
+      "atmosphere": [
+        "Calm but slightly eerie",
+        "Echoes of footsteps travel far"
+      ],
+      "navigation_style": [
+        "Simple layouts",
+        "Many straight corridors",
+        "Training-sized rooms"
+      ],
+      "landmarks": [
+        "Ruined watchposts",
+        "Guardian wall reliefs",
+        "Old stone archways"
+      ],
+      "hazards": [
+        "Weak floors",
+        "Falling stone debris"
+      ],
+      "player_feeling": "This is the gateway to something much bigger."
+    },
+    {
+      "strata": 2,
+      "name": "Whisper Moss Warrens",
+      "theme": "Living forest tunnels underground",
+      "visual_look": [
+        "Dense moss carpets",
+        "Glowing spores drifting in the air",
+        "Vines forming natural tunnels",
+        "Giant root systems crossing corridors"
+      ],
+      "atmosphere": [
+        "Quiet and humid",
+        "Soft green lighting",
+        "Subtle rustling sounds"
+      ],
+      "navigation_style": [
+        "Maze-like paths",
+        "Hidden passages through roots",
+        "Looping corridors"
+      ],
+      "landmarks": [
+        "Fairy rings",
+        "Glade altars",
+        "Thorn shrines"
+      ],
+      "hazards": [
+        "Vine traps",
+        "Spore clouds",
+        "Hidden sinkholes"
+      ],
+      "player_feeling": "The dungeon feels alive here."
+    },
+    {
+      "strata": 3,
+      "name": "Flooded Reliquary",
+      "theme": "Ancient temple drowned by water",
+      "visual_look": [
+        "Partially submerged halls",
+        "Mist rising from deep pools",
+        "Broken statues underwater",
+        "Stone bridges crossing flooded chambers"
+      ],
+      "atmosphere": [
+        "Heavy humidity",
+        "Echoing dripping water",
+        "Pale blue mist"
+      ],
+      "navigation_style": [
+        "Mixed water and land rooms",
+        "Narrow bridges",
+        "Flooded tunnels"
+      ],
+      "landmarks": [
+        "Tide gates",
+        "Pond sanctums",
+        "Pressure chambers"
+      ],
+      "hazards": [
+        "Rising water",
+        "Slippery stone",
+        "Underwater pits"
+      ],
+      "player_feeling": "Something sacred once stood here."
+    },
+    {
+      "strata": 4,
+      "name": "Cinder Kiln Pass",
+      "theme": "Furnace tunnels and ancient industry",
+      "visual_look": [
+        "Glowing magma channels",
+        "Iron furnace pipes",
+        "Ember pylons lighting corridors",
+        "Blackened stone walls"
+      ],
+      "atmosphere": [
+        "Hot air currents",
+        "Sparks drifting in darkness",
+        "Distant rumbling furnaces"
+      ],
+      "navigation_style": [
+        "Linear corridors",
+        "Heat vents connecting rooms",
+        "Vertical furnace shafts"
+      ],
+      "landmarks": [
+        "Ember pylons",
+        "Forge chambers",
+        "Slag pits"
+      ],
+      "hazards": [
+        "Lava flows",
+        "Heat waves",
+        "Ash clouds"
+      ],
+      "player_feeling": "This place was built to burn."
+    },
+    {
+      "strata": 5,
+      "name": "Crystal Choir",
+      "theme": "Living crystal caverns",
+      "visual_look": [
+        "Enormous crystal pillars",
+        "Glowing geodes",
+        "Reflective shard fields",
+        "Rainbow light reflections"
+      ],
+      "atmosphere": [
+        "Faint humming vibrations",
+        "Sparkling reflections",
+        "Soft crystalline chimes"
+      ],
+      "navigation_style": [
+        "Open caverns",
+        "Crystal maze formations",
+        "Reflective corridors"
+      ],
+      "landmarks": [
+        "Shard pillars",
+        "Resonance halls",
+        "Crystal bridges"
+      ],
+      "hazards": [
+        "Shard storms",
+        "Collapsing crystal clusters",
+        "Sound-triggered reactions"
+      ],
+      "player_feeling": "The dungeon itself is singing."
+    },
+    {
+      "strata": 6,
+      "name": "Storm Belfry",
+      "theme": "Lightning towers and wind bridges",
+      "visual_look": [
+        "Suspended stone bridges",
+        "Massive tower spires",
+        "Lightning striking conductor rods",
+        "Clouds drifting through open halls"
+      ],
+      "atmosphere": [
+        "Constant wind",
+        "Thunder echoes",
+        "Flashes of lightning"
+      ],
+      "navigation_style": [
+        "Vertical map layout",
+        "Narrow bridge crossings",
+        "Tower interiors"
+      ],
+      "landmarks": [
+        "Lightning relays",
+        "Wind organs",
+        "Storm towers"
+      ],
+      "hazards": [
+        "Lightning strikes",
+        "Falling bridges",
+        "Wind gust pushes"
+      ],
+      "player_feeling": "One wrong step and the storm takes you."
+    },
+    {
+      "strata": 7,
+      "name": "Hoarfang Galleries",
+      "theme": "Frozen mirror labyrinth",
+      "visual_look": [
+        "Thick ice sheets covering walls",
+        "Frozen waterfalls",
+        "Mirrored ice corridors",
+        "Frost crystals hanging like chandeliers"
+      ],
+      "atmosphere": [
+        "Silent cold",
+        "Breath freezing in air",
+        "Dim white-blue light"
+      ],
+      "navigation_style": [
+        "Mirrored paths",
+        "Slippery floors",
+        "Twisting ice tunnels"
+      ],
+      "landmarks": [
+        "Frozen vaults",
+        "Frost sigils",
+        "Ice pillars"
+      ],
+      "hazards": [
+        "White silence fog",
+        "Ice collapses",
+        "Freezing wind currents"
+      ],
+      "player_feeling": "The cold swallows sound."
+    },
+    {
+      "strata": 8,
+      "name": "Ashen Gateworks",
+      "theme": "Fortress of sealed engines",
+      "visual_look": [
+        "Massive iron gates",
+        "Broken war machines",
+        "Black ash drifting in air",
+        "Colossal sealed doors"
+      ],
+      "atmosphere": [
+        "Dark red lighting",
+        "Heavy mechanical echoes",
+        "Ancient metal grinding"
+      ],
+      "navigation_style": [
+        "Fortress chambers",
+        "Gate corridors",
+        "Large defensive halls"
+      ],
+      "landmarks": [
+        "Spiral seals",
+        "Forge gates",
+        "War relic foundries"
+      ],
+      "hazards": [
+        "Ashstorms",
+        "Collapsing machinery",
+        "Sealed traps"
+      ],
+      "player_feeling": "Something dangerous is locked below."
+    },
+    {
+      "strata": 9,
+      "name": "Null Scriptorium",
+      "theme": "Library where reality fails",
+      "visual_look": [
+        "Black ink flowing across floors",
+        "Floating fragments of architecture",
+        "Broken bookshelves suspended in air",
+        "Warped geometry"
+      ],
+      "atmosphere": [
+        "Distorted sound",
+        "Flickering light",
+        "Disorienting space"
+      ],
+      "navigation_style": [
+        "Shifting rooms",
+        "Impossible angles",
+        "Looping corridors"
+      ],
+      "landmarks": [
+        "Memory halls",
+        "Rift ink pools",
+        "Map archives"
+      ],
+      "hazards": [
+        "Null bleed",
+        "Memory loss",
+        "Spatial distortions"
+      ],
+      "player_feeling": "The dungeon forgets itself here."
+    },
+    {
+      "strata": 10,
+      "name": "The Unfinished Core",
+      "theme": "Convergence of all elements",
+      "visual_look": [
+        "Fragmented environments",
+        "Lava next to ice",
+        "Crystal formations beside root forests",
+        "Broken ancient structures"
+      ],
+      "atmosphere": [
+        "Unstable energy",
+        "Deep rumbling pulses",
+        "Shifting gravity"
+      ],
+      "navigation_style": [
+        "Unstable terrain",
+        "Collapsing rooms",
+        "Mixed environmental hazards"
+      ],
+      "landmarks": [
+        "Spiral heart chamber",
+        "Ancient control structures",
+        "Elemental convergence zones"
+      ],
+      "hazards": [
+        "Energy surges",
+        "Environmental chaos",
+        "Structural collapse"
+      ],
+      "player_feeling": "This is the heart of the Spiral."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.23, 0.13, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatWoodDark"]
+albedo_color = Color(0.24, 0.15, 0.08, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatNail"]
+albedo_color = Color(0.52, 0.5, 0.46, 1)
+metallic = 0.45
+roughness = 0.44
+
+[sub_resource type="BoxMesh" id="Body_Mesh_1"]
+size = Vector3(0.62, 0.6, 0.62)
+
+[sub_resource type="BoxMesh" id="BraceA_Mesh_1"]
+size = Vector3(0.62, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="BraceB_Mesh_1"]
+size = Vector3(0.62, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="Crack_Mesh_1"]
+size = Vector3(0.08, 0.18, 0.02)
+
+[sub_resource type="SphereMesh" id="Nail_Mesh_1"]
+
+[node name="BreakableCrateWood" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("Body_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="BraceA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, 0, 0.3, 0.31)
+mesh = SubResource("BraceA_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="BraceB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9063, 0, -0.4226, 0, 1, 0, 0.4226, 0, 0.9063, 0, 0.3, 0.31)
+mesh = SubResource("BraceB_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="Crack" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 0.06, 0.42, 0.31)
+mesh = SubResource("Crack_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="Nail" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, -0.22, 0.46, 0.33)
+mesh = SubResource("Nail_Mesh_1")
+material_override = SubResource("MatNail")

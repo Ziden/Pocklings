@@ -1,0 +1,70 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_floor_stone.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_wall_stone.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_corner_wall_stone.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_pillar_ruins.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_stairs_up_stone.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_stairs_down_stone.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_water_pool.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_lava_pool.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_floor_moss.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_wall_moss.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_corner_wall_moss.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D/dungeon_pillar_crystal.tscn" id="12"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+background_color = Color(0.045, 0.05, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.56, 0.62, 0.72, 1)
+ambient_light_energy = 1.1
+
+[node name="DungeonTilesetShowcase" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9396926, -0.11697778, 0.3213938, 0, 0.9396926, 0.34202015, -0.34202015, -0.3213938, 0.8830222, 0, 4.8, 14.5)
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.73135364, -0.36212972, 0.57714516, 0, 0.84659714, 0.53223795, -0.6819984, -0.38943028, 0.61822134, 0, 7, 0)
+light_energy = 2.2
+shadow_enabled = true
+
+[node name="StoneFloor" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -3)
+
+[node name="StoneWall" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3)
+
+[node name="StoneCorner" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+
+[node name="RuinsPillar" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -3)
+
+[node name="StairsUp" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="StairsDown" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="WaterPool" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="LavaPool" parent="." instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="MossFloor" parent="." instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 3)
+
+[node name="MossWall" parent="." instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 3)
+
+[node name="MossCorner" parent="." instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 3)
+
+[node name="CrystalPillar" parent="." instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 3)

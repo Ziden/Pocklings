@@ -1,0 +1,66 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.38, 0.34, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatMoss"]
+albedo_color = Color(0.2, 0.42, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.34, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatSpiritGlow"]
+albedo_color = Color(0.48, 0.94, 0.74, 1)
+emission_enabled = true
+emission = Color(0.14, 0.34, 0.24, 1)
+
+[sub_resource type="CylinderMesh" id="BaseRing_Mesh_1"]
+height = 0.16
+radius = 1.1
+
+[sub_resource type="CylinderMesh" id="MossTop_Mesh_1"]
+height = 0.06
+radius = 0.98
+
+[sub_resource type="BoxMesh" id="AltarBlock_Mesh_1"]
+size = Vector3(0.72, 0.44, 0.52)
+
+[sub_resource type="CylinderMesh" id="RootPillarL_Mesh_1"]
+height = 0.8
+radius = 0.11
+
+[sub_resource type="CylinderMesh" id="RootPillarR_Mesh_1"]
+height = 0.8
+radius = 0.11
+
+[sub_resource type="SphereMesh" id="SpiritOrb_Mesh_1"]
+
+[node name="ForestRoomGladeAltar" type="Node3D"]
+
+[node name="BaseRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+mesh = SubResource("BaseRing_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="MossTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("MossTop_Mesh_1")
+material_override = SubResource("MatMoss")
+[node name="AltarBlock" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+mesh = SubResource("AltarBlock_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="RootPillarL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, -0.64, 0.46, -0.1)
+mesh = SubResource("RootPillarL_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="RootPillarR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9063, 0, -0.4226, 0, 1, 0, 0.4226, 0, 0.9063, 0.64, 0.46, -0.1)
+mesh = SubResource("RootPillarR_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="SpiritOrb" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.16, 0, 0, 0, 0.2, 0, 0, 0, 0.16, 0, 0.72, 0)
+mesh = SubResource("SpiritOrb_Mesh_1")
+material_override = SubResource("MatSpiritGlow")

@@ -1,0 +1,118 @@
+[gd_scene load_steps=19 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.206, 0.186, 0.168, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.322, 0.294, 0.266, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.468, 0.426, 0.38, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="MatRune"]
+albedo_color = Color(0.66, 0.57, 0.41, 1)
+emission_enabled = true
+emission = Color(0.34, 0.23, 0.08, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="MatMoss"]
+albedo_color = Color(0.254, 0.332, 0.198, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="TopPlate_Mesh_1"]
+size = Vector3(1.76, 0.04, 1.76)
+
+[sub_resource type="BoxMesh" id="BorderNorth_Mesh_1"]
+size = Vector3(1.82, 0.08, 0.12)
+
+[sub_resource type="BoxMesh" id="BorderSouth_Mesh_1"]
+size = Vector3(1.82, 0.08, 0.12)
+
+[sub_resource type="BoxMesh" id="BorderEast_Mesh_1"]
+size = Vector3(0.12, 0.08, 1.82)
+
+[sub_resource type="BoxMesh" id="BorderWest_Mesh_1"]
+size = Vector3(0.12, 0.08, 1.82)
+
+[sub_resource type="CylinderMesh" id="Medallion_Mesh_1"]
+height = 0.06
+radius = 0.3
+
+[sub_resource type="BoxMesh" id="RuneNorth_Mesh_1"]
+size = Vector3(0.16, 0.04, 0.16)
+
+[sub_resource type="BoxMesh" id="RuneSouth_Mesh_1"]
+size = Vector3(0.16, 0.04, 0.16)
+
+[sub_resource type="BoxMesh" id="RuneEast_Mesh_1"]
+size = Vector3(0.16, 0.04, 0.16)
+
+[sub_resource type="BoxMesh" id="RuneWest_Mesh_1"]
+size = Vector3(0.16, 0.04, 0.16)
+
+[sub_resource type="BoxMesh" id="MossPatchA_Mesh_1"]
+size = Vector3(0.22, 0.02, 0.18)
+
+[sub_resource type="BoxMesh" id="MossPatchB_Mesh_1"]
+size = Vector3(0.24, 0.02, 0.14)
+
+[node name="TileFloorOrnate" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="TopPlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("TopPlate_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="BorderNorth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.83)
+mesh = SubResource("BorderNorth_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="BorderSouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.83)
+mesh = SubResource("BorderSouth_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="BorderEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.83, 0.05, 0)
+mesh = SubResource("BorderEast_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="BorderWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83, 0.05, 0)
+mesh = SubResource("BorderWest_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Medallion" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0)
+mesh = SubResource("Medallion_Mesh_1")
+material_override = SubResource("MatRune")
+[node name="RuneNorth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072, 0.48)
+mesh = SubResource("RuneNorth_Mesh_1")
+material_override = SubResource("MatRune")
+[node name="RuneSouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072, -0.48)
+mesh = SubResource("RuneSouth_Mesh_1")
+material_override = SubResource("MatRune")
+[node name="RuneEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.072, 0)
+mesh = SubResource("RuneEast_Mesh_1")
+material_override = SubResource("MatRune")
+[node name="RuneWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.072, 0)
+mesh = SubResource("RuneWest_Mesh_1")
+material_override = SubResource("MatRune")
+[node name="MossPatchA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 0.055, 0.58)
+mesh = SubResource("MossPatchA_Mesh_1")
+material_override = SubResource("MatMoss")
+[node name="MossPatchB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.055, -0.5)
+mesh = SubResource("MossPatchB_Mesh_1")
+material_override = SubResource("MatMoss")

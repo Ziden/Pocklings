@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Environment/VertexDungeonTile.cs" id="1"]
+
+[node name="DungeonPillarCrystal" type="MeshInstance3D"]
+script = ExtResource("1")
+Kind = 3
+BaseColor = Color(0.2, 0.21, 0.24, 1)
+TopColor = Color(0.35, 0.4, 0.47, 1)
+AccentColor = Color(0.56, 0.78, 0.87, 1)
+WaterColor = Color(0.18, 0.56, 0.72, 0.74)

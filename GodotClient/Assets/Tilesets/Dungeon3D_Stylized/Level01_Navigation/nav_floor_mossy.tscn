@@ -1,0 +1,62 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.2, 0.188, 0.164, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.31, 0.298, 0.262, 1)
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.44, 0.41, 0.36, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="MatMoss"]
+albedo_color = Color(0.25, 0.34, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="TopPlate_Mesh_1"]
+size = Vector3(1.78, 0.04, 1.78)
+
+[sub_resource type="BoxMesh" id="RaisedPatchA_Mesh_1"]
+size = Vector3(0.48, 0.03, 0.34)
+
+[sub_resource type="BoxMesh" id="RaisedPatchB_Mesh_1"]
+size = Vector3(0.42, 0.03, 0.32)
+
+[sub_resource type="BoxMesh" id="RaisedPatchC_Mesh_1"]
+size = Vector3(0.32, 0.03, 0.24)
+
+[sub_resource type="BoxMesh" id="ChipStone_Mesh_1"]
+size = Vector3(0.14, 0.03, 0.12)
+
+[node name="NavFloorMossy" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="TopPlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("TopPlate_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="RaisedPatchA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.05, 0.5)
+mesh = SubResource("RaisedPatchA_Mesh_1")
+material_override = SubResource("MatMoss")
+[node name="RaisedPatchB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.05, -0.42)
+mesh = SubResource("RaisedPatchB_Mesh_1")
+material_override = SubResource("MatMoss")
+[node name="RaisedPatchC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 0.06, 0.05, 0.05)
+mesh = SubResource("RaisedPatchC_Mesh_1")
+material_override = SubResource("MatMoss")
+[node name="ChipStone" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9976, 0, -0.0698, 0, 1, 0, 0.0698, 0, 0.9976, -0.62, 0.045, -0.58)
+mesh = SubResource("ChipStone_Mesh_1")
+material_override = SubResource("MatStoneLight")

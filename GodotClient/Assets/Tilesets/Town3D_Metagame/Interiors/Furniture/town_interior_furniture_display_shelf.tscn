@@ -1,0 +1,62 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.34, 0.22, 0.13, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatJarA"]
+albedo_color = Color(0.76, 0.62, 0.4, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatJarB"]
+albedo_color = Color(0.36, 0.66, 0.88, 1)
+roughness = 0.78
+
+[sub_resource type="BoxMesh" id="Frame_Mesh_1"]
+size = Vector3(1.24, 1.68, 0.36)
+
+[sub_resource type="BoxMesh" id="Shelf1_Mesh_1"]
+size = Vector3(1.1, 0.06, 0.22)
+
+[sub_resource type="BoxMesh" id="Shelf2_Mesh_1"]
+size = Vector3(1.1, 0.06, 0.22)
+
+[sub_resource type="BoxMesh" id="Shelf3_Mesh_1"]
+size = Vector3(1.1, 0.06, 0.22)
+
+[sub_resource type="SphereMesh" id="JarA_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="JarB_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="JarC_Mesh_1"]
+
+[node name="TownInteriorFurnitureDisplayShelf" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+mesh = SubResource("Frame_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Shelf1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.1)
+mesh = SubResource("Shelf1_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Shelf2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.1)
+mesh = SubResource("Shelf2_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Shelf3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0.1)
+mesh = SubResource("Shelf3_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="JarA" type="MeshInstance3D" parent="Shelf1"]
+transform = Transform3D(0.08, 0, 0, 0, 0.1, 0, 0, 0, 0.08, -0.28, 0.12, 0.03)
+mesh = SubResource("JarA_Mesh_1")
+material_override = SubResource("MatJarA")
+[node name="JarB" type="MeshInstance3D" parent="Shelf2"]
+transform = Transform3D(0.08, 0, 0, 0, 0.1, 0, 0, 0, 0.08, 0.18, 0.12, 0.03)
+mesh = SubResource("JarB_Mesh_1")
+material_override = SubResource("MatJarB")
+[node name="JarC" type="MeshInstance3D" parent="Shelf3"]
+transform = Transform3D(0.08, 0, 0, 0, 0.1, 0, 0, 0, 0.08, -0.06, 0.12, 0.03)
+mesh = SubResource("JarC_Mesh_1")
+material_override = SubResource("MatJarA")

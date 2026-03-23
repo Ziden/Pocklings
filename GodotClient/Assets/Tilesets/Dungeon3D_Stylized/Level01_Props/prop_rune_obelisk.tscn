@@ -1,0 +1,59 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.22, 0.2, 0.19, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.42, 0.39, 0.35, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatRuneGlow"]
+albedo_color = Color(0.36, 0.78, 0.94, 1)
+emission_enabled = true
+emission = Color(0.12, 0.34, 0.44, 1)
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(0.9, 0.12, 0.9)
+
+[sub_resource type="BoxMesh" id="Pylon_Mesh_1"]
+size = Vector3(0.34, 1.36, 0.34)
+
+[sub_resource type="BoxMesh" id="Cap_Mesh_1"]
+size = Vector3(0.46, 0.12, 0.46)
+
+[sub_resource type="BoxMesh" id="RuneBandA_Mesh_1"]
+size = Vector3(0.18, 0.08, 0.03)
+
+[sub_resource type="BoxMesh" id="RuneBandB_Mesh_1"]
+size = Vector3(0.03, 0.08, 0.18)
+
+[sub_resource type="BoxMesh" id="RuneBandC_Mesh_1"]
+size = Vector3(0.03, 0.08, 0.18)
+
+[node name="PropRuneObelisk" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="Pylon" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("Pylon_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, 0)
+mesh = SubResource("Cap_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="RuneBandA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.18)
+mesh = SubResource("RuneBandA_Mesh_1")
+material_override = SubResource("MatRuneGlow")
+[node name="RuneBandB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.92, 0)
+mesh = SubResource("RuneBandB_Mesh_1")
+material_override = SubResource("MatRuneGlow")
+[node name="RuneBandC" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 1.18, 0)
+mesh = SubResource("RuneBandC_Mesh_1")
+material_override = SubResource("MatRuneGlow")

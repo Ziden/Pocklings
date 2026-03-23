@@ -1,0 +1,71 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatBark"]
+albedo_color = Color(0.34, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatVine"]
+albedo_color = Color(0.24, 0.38, 0.16, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatLeaf"]
+albedo_color = Color(0.22, 0.5, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatRuneGlow"]
+albedo_color = Color(0.7, 0.96, 0.54, 1)
+emission_enabled = true
+emission = Color(0.22, 0.36, 0.14, 1)
+
+[sub_resource type="CylinderMesh" id="TrunkL_Mesh_1"]
+height = 1.76
+radius = 0.22
+
+[sub_resource type="CylinderMesh" id="TrunkR_Mesh_1"]
+height = 1.76
+radius = 0.22
+
+[sub_resource type="CylinderMesh" id="BranchArch_Mesh_1"]
+height = 1.92
+radius = 0.14
+
+[sub_resource type="BoxMesh" id="VineCurtain_Mesh_1"]
+size = Vector3(1.2, 1.22, 0.08)
+
+[sub_resource type="BoxMesh" id="LeafCanopy_Mesh_1"]
+size = Vector3(2.18, 0.5, 0.84)
+
+[sub_resource type="SphereMesh" id="RuneNodeL_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="RuneNodeR_Mesh_1"]
+
+[node name="ForestRoomAncientTreeGate" type="Node3D"]
+
+[node name="TrunkL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9962, 0.0872, 0, -0.0872, 0.9962, 0, 0, 0, 1, -0.92, 0.88, 0)
+mesh = SubResource("TrunkL_Mesh_1")
+material_override = SubResource("MatBark")
+[node name="TrunkR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9962, -0.0872, 0, 0.0872, 0.9962, 0, 0, 0, 1, 0.92, 0.88, 0)
+mesh = SubResource("TrunkR_Mesh_1")
+material_override = SubResource("MatBark")
+[node name="BranchArch" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4226, -0.9063, 0, 0.9063, 0.4226, 0, 0, 0, 1, 0, 1.82, 0)
+mesh = SubResource("BranchArch_Mesh_1")
+material_override = SubResource("MatBark")
+[node name="VineCurtain" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 0, 1.0, 0.26)
+mesh = SubResource("VineCurtain_Mesh_1")
+material_override = SubResource("MatVine")
+[node name="LeafCanopy" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 0, 2.16, 0)
+mesh = SubResource("LeafCanopy_Mesh_1")
+material_override = SubResource("MatLeaf")
+[node name="RuneNodeL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, -0.62, 1.58, 0.28)
+mesh = SubResource("RuneNodeL_Mesh_1")
+material_override = SubResource("MatRuneGlow")
+[node name="RuneNodeR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, 0.62, 1.58, 0.28)
+mesh = SubResource("RuneNodeR_Mesh_1")
+material_override = SubResource("MatRuneGlow")

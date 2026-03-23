@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.37, 0.24, 0.14, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="MatMetal"]
+albedo_color = Color(0.44, 0.4, 0.36, 1)
+metallic = 0.4
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="MatCrack"]
+albedo_color = Color(0.12, 0.08, 0.05, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="Body_Mesh_1"]
+height = 0.68
+radius = 0.24
+
+[sub_resource type="CylinderMesh" id="BandTop_Mesh_1"]
+height = 0.08
+radius = 0.26
+
+[sub_resource type="CylinderMesh" id="BandMid_Mesh_1"]
+height = 0.08
+radius = 0.26
+
+[sub_resource type="CylinderMesh" id="BandBottom_Mesh_1"]
+height = 0.08
+radius = 0.26
+
+[sub_resource type="BoxMesh" id="Crack_Mesh_1"]
+size = Vector3(0.08, 0.3, 0.02)
+
+[node name="BreakableBarrelWood" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("Body_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="BandTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+mesh = SubResource("BandTop_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="BandMid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("BandMid_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="BandBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BandBottom_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="Crack" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0.06, 0.38, 0.2)
+mesh = SubResource("Crack_Mesh_1")
+material_override = SubResource("MatCrack")

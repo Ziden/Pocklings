@@ -1,0 +1,61 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.24, 0.22, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.48, 0.44, 0.4, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatWater"]
+albedo_color = Color(0.18, 0.68, 0.84, 0.76)
+transparency = 1
+emission_enabled = true
+emission = Color(0.08, 0.26, 0.32, 1)
+roughness = 0.12
+
+[sub_resource type="StandardMaterial3D" id="MatHealGlow"]
+albedo_color = Color(0.44, 0.96, 0.78, 1)
+emission_enabled = true
+emission = Color(0.16, 0.44, 0.32, 1)
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(1.4, 0.2, 1.4)
+
+[sub_resource type="CylinderMesh" id="Basin_Mesh_1"]
+height = 0.28
+radius = 0.58
+
+[sub_resource type="CylinderMesh" id="Water_Mesh_1"]
+height = 0.08
+radius = 0.48
+
+[sub_resource type="CylinderMesh" id="CenterPillar_Mesh_1"]
+height = 0.44
+radius = 0.12
+
+[sub_resource type="SphereMesh" id="HealOrb_Mesh_1"]
+
+[node name="PropHealingFountain" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="Basin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+mesh = SubResource("Basin_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("Water_Mesh_1")
+material_override = SubResource("MatWater")
+[node name="CenterPillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("CenterPillar_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="HealOrb" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.14, 0, 0, 0, 0.16, 0, 0, 0, 0.14, 0, 0.78, 0)
+mesh = SubResource("HealOrb_Mesh_1")
+material_override = SubResource("MatHealGlow")

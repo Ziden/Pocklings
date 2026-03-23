@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bf2nbsqop3qkj"]
+
+[ext_resource type="Shader" uid="uid://bask6pto3x7fr" path="res://Assets/outline.gdshader" id="1_l8i75"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_l8i75")
+shader_parameter/outline_width = 0.03
+shader_parameter/outline_color = Color(0, 0, 0, 1)

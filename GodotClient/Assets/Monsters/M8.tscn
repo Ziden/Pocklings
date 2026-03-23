@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://br3kbnev2ed1r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.5176471, 0.72156864, 0.9098039, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloud"]
+albedo_color = Color(0.93333334, 0.9647059, 0.99607843, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_beak"]
+albedo_color = Color(0.98039216, 0.7647059, 0.3372549, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.18431373, 0.23137255, 0.30980393, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gust"]
+albedo_color = Color(0.3882353, 0.8862745, 0.99607843, 1)
+
+[node name="M8" type="Node2D" unique_id=147922248]
+
+[node name="Body" type="CSGSphere3D" parent="." unique_id=287780355]
+transform = Transform3D(1.02, 0, 0, 0, 0.78, 0, 0, 0, 1.12, 0, -1.0390625, -0.078125)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="BellyCloud" type="CSGSphere3D" parent="Body" unique_id=1494566489]
+transform = Transform3D(0.72, 0, 0, 0, 0.46, 0, 0, 0, 0.62, 0, -0.328125, 0.2890625)
+material = SubResource("StandardMaterial3D_cloud")
+
+[node name="LeftWingRoot" type="CSGSphere3D" parent="Body" unique_id=1185339647]
+transform = Transform3D(0.4, 0, 0, 0, 0.32, 0, 0, 0, 0.42, -0.7890625, 0.0859375, 0.0625)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="LeftWingMid" type="CSGBox3D" parent="Body/LeftWingRoot" unique_id=1123653608]
+transform = Transform3D(0.86, -0.12, 0, 0.12, 0.2, 0, 0, 0, 0.46, -0.4609375, 0.06640625, -0.1015625)
+material = SubResource("StandardMaterial3D_cloud")
+
+[node name="LeftWingTip" type="CSGBox3D" parent="Body/LeftWingRoot/LeftWingMid" unique_id=1033552570]
+transform = Transform3D(0.62, -0.14, 0, 0.14, 0.16, 0, 0, 0, 0.28, -0.5625, -0.00390625, -0.0546875)
+material = SubResource("StandardMaterial3D_cloud")
+
+[node name="RightWingRoot" type="CSGSphere3D" parent="Body" unique_id=1029706790]
+transform = Transform3D(0.4, 0, 0, 0, 0.32, 0, 0, 0, 0.42, 0.7890625, 0.0859375, 0.0625)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="RightWingMid" type="CSGBox3D" parent="Body/RightWingRoot" unique_id=955448733]
+transform = Transform3D(0.86, 0.12, 0, -0.12, 0.2, 0, 0, 0, 0.46, 0.4609375, 0.06640625, -0.1015625)
+material = SubResource("StandardMaterial3D_cloud")
+
+[node name="RightWingTip" type="CSGBox3D" parent="Body/RightWingRoot/RightWingMid" unique_id=791214674]
+transform = Transform3D(0.62, 0.14, 0, -0.14, 0.16, 0, 0, 0, 0.28, 0.5625, -0.00390625, -0.0546875)
+material = SubResource("StandardMaterial3D_cloud")
+
+[node name="TailFeatherA" type="CSGBox3D" parent="Body" unique_id=469751482]
+transform = Transform3D(0.18, 0, 0, 0, 0.1, 0, 0, 0, 0.5, -0.15625, -0.05078125, -0.8125)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="TailFeatherB" type="CSGBox3D" parent="Body" unique_id=49198486]
+transform = Transform3D(0.18, 0, 0, 0, 0.1, 0, 0, 0, 0.56, 0, 0.01953125, -0.8515625)
+material = SubResource("StandardMaterial3D_cloud")
+
+[node name="TailFeatherC" type="CSGBox3D" parent="Body" unique_id=284524658]
+transform = Transform3D(0.18, 0, 0, 0, 0.1, 0, 0, 0, 0.5, 0.15625, -0.05078125, -0.8125)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="LeftLeg" type="CSGCylinder3D" parent="Body" unique_id=1184766110]
+transform = Transform3D(0.14, 0, 0, 0, 0.12, 0, 0, 0, 0.42, -0.2109375, -0.73046875, -0.0859375)
+material = SubResource("StandardMaterial3D_beak")
+
+[node name="LeftClaw" type="CSGBox3D" parent="Body/LeftLeg" unique_id=2059256985]
+transform = Transform3D(0.18, 0, 0, 0, 0.04, 0, 0, 0, 0.14, 0, -0.03125, 0.3125)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="RightLeg" type="CSGCylinder3D" parent="Body" unique_id=1485970003]
+transform = Transform3D(0.14, 0, 0, 0, 0.12, 0, 0, 0, 0.42, 0.21875, -0.73046875, -0.0859375)
+material = SubResource("StandardMaterial3D_beak")
+
+[node name="RightClaw" type="CSGBox3D" parent="Body/RightLeg" unique_id=128930976]
+transform = Transform3D(0.18, 0, 0, 0, 0.04, 0, 0, 0, 0.14, 0, -0.03125, 0.3125)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="Head" type="CSGSphere3D" parent="." unique_id=564740753]
+transform = Transform3D(0.8, 0, 0, 0, 0.64, 0, 0, 0, 0.82, 0, -0.640625, 0.4296875)
+material = SubResource("StandardMaterial3D_cloud")
+
+[node name="BeakUpper" type="CSGBox3D" parent="Head" unique_id=72298775]
+transform = Transform3D(0.38, 0, 0, 0, 0.12, 0, 0, 0, 0.3, 0, -0.0703125, 0.5625)
+material = SubResource("StandardMaterial3D_beak")
+
+[node name="BeakLower" type="CSGBox3D" parent="Head" unique_id=344204378]
+transform = Transform3D(0.34, 0, 0, 0, 0.08, 0, 0, 0, 0.24, 0, -0.18359375, 0.53125)
+material = SubResource("StandardMaterial3D_beak")
+
+[node name="LeftEye" type="CSGSphere3D" parent="Head" unique_id=1518916292]
+transform = Transform3D(0.15, 0, 0, 0, 0.14, 0, 0, 0, 0.11, -0.203125, 0.07421875, 0.4453125)
+material = SubResource("StandardMaterial3D_cloud")
+
+[node name="LeftPupil" type="CSGSphere3D" parent="Head/LeftEye" unique_id=285149322]
+transform = Transform3D(0.46, 0, 0, 0, 0.46, 0, 0, 0, 0.22, 0, 0, 0.28125)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="RightEye" type="CSGSphere3D" parent="Head" unique_id=68848063]
+transform = Transform3D(0.15, 0, 0, 0, 0.14, 0, 0, 0, 0.11, 0.2109375, 0.07421875, 0.4453125)
+material = SubResource("StandardMaterial3D_cloud")
+
+[node name="RightPupil" type="CSGSphere3D" parent="Head/RightEye" unique_id=585018507]
+transform = Transform3D(0.46, 0, 0, 0, 0.46, 0, 0, 0, 0.22, 0, 0, 0.28125)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="CrestCloudA" type="CSGSphere3D" parent="Head" unique_id=1546658753]
+transform = Transform3D(0.24, 0, 0, 0, 0.2, 0, 0, 0, 0.22, -0.2265625, 0.41015625, 0.1953125)
+material = SubResource("StandardMaterial3D_cloud")
+
+[node name="CrestCloudB" type="CSGSphere3D" parent="Head" unique_id=447105755]
+transform = Transform3D(0.24, 0, 0, 0, 0.2, 0, 0, 0, 0.22, 0.234375, 0.41015625, 0.1953125)
+material = SubResource("StandardMaterial3D_cloud")
+
+[node name="GustOrbA" type="CSGSphere3D" parent="Head" unique_id=83578763]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.390625, 0.515625, 0.21875)
+material = SubResource("StandardMaterial3D_gust")
+
+[node name="GustOrbB" type="CSGSphere3D" parent="Head" unique_id=1774190759]
+transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, 0.5546875, 0.7265625, 0.328125)
+material = SubResource("StandardMaterial3D_gust")
+
+[node name="Neck" type="CSGSphere3D" parent="." unique_id=1463528772]
+transform = Transform3D(0.56, 0, 0, 0, 0.42, 0, 0, 0, 0.56, 0, -0.875, 0.2109375)
+material = SubResource("StandardMaterial3D_cloud")

@@ -1,0 +1,86 @@
+[gd_scene load_steps=15 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatSoilDark"]
+albedo_color = Color(0.22, 0.16, 0.12, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.34, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatPlant"]
+albedo_color = Color(0.24, 0.58, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatBloom"]
+albedo_color = Color(0.92, 0.42, 0.32, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="Bed_Mesh_1"]
+size = Vector3(1.46, 0.08, 1.18)
+
+[sub_resource type="BoxMesh" id="FrameN_Mesh_1"]
+size = Vector3(1.52, 0.12, 0.1)
+
+[sub_resource type="BoxMesh" id="FrameS_Mesh_1"]
+size = Vector3(1.52, 0.12, 0.1)
+
+[sub_resource type="BoxMesh" id="FrameE_Mesh_1"]
+size = Vector3(0.1, 0.12, 1.14)
+
+[sub_resource type="BoxMesh" id="FrameW_Mesh_1"]
+size = Vector3(0.1, 0.12, 1.14)
+
+[sub_resource type="SphereMesh" id="PlantA_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="PlantB_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="PlantC_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="Bloom_Mesh_1"]
+
+[node name="TownGroundGardenPlot" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatSoilDark")
+[node name="Bed" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("Bed_Mesh_1")
+material_override = SubResource("MatSoilDark")
+[node name="FrameN" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.62)
+mesh = SubResource("FrameN_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="FrameS" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.62)
+mesh = SubResource("FrameS_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="FrameE" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 0.05, 0)
+mesh = SubResource("FrameE_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="FrameW" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.05, 0)
+mesh = SubResource("FrameW_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="PlantA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.08, 0, 0, 0, 0.1, 0, 0, 0, 0.08, -0.4, 0.12, 0.2)
+mesh = SubResource("PlantA_Mesh_1")
+material_override = SubResource("MatPlant")
+[node name="PlantB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.08, 0, 0, 0, 0.1, 0, 0, 0, 0.08, -0.1, 0.12, -0.16)
+mesh = SubResource("PlantB_Mesh_1")
+material_override = SubResource("MatPlant")
+[node name="PlantC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.08, 0, 0, 0, 0.1, 0, 0, 0, 0.08, 0.24, 0.12, 0.06)
+mesh = SubResource("PlantC_Mesh_1")
+material_override = SubResource("MatPlant")
+[node name="Bloom" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0.26, 0.2, 0.06)
+mesh = SubResource("Bloom_Mesh_1")
+material_override = SubResource("MatBloom")

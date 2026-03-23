@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.34, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatWoodDark"]
+albedo_color = Color(0.24, 0.16, 0.1, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="MatLeaf"]
+albedo_color = Color(0.2, 0.44, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatLanternGlow"]
+albedo_color = Color(0.94, 0.78, 0.36, 1)
+emission_enabled = true
+emission = Color(0.32, 0.2, 0.08, 1)
+
+[sub_resource type="BoxMesh" id="Platform_Mesh_1"]
+size = Vector3(1.24, 0.12, 0.84)
+
+[sub_resource type="CylinderMesh" id="LegL_Mesh_1"]
+height = 0.28
+radius = 0.07
+
+[sub_resource type="CylinderMesh" id="LegR_Mesh_1"]
+height = 0.28
+radius = 0.07
+
+[sub_resource type="CylinderMesh" id="PostBroken_Mesh_1"]
+height = 0.92
+radius = 0.08
+
+[sub_resource type="BoxMesh" id="CanopyRemnant_Mesh_1"]
+size = Vector3(0.84, 0.08, 0.42)
+
+[sub_resource type="SphereMesh" id="LanternGlow_Mesh_1"]
+
+[node name="ForestRoomRuinedWatchpost" type="Node3D"]
+
+[node name="Platform" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("Platform_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="LegL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9962, 0.0872, 0, -0.0872, 0.9962, 0, 0, 0, 1, -0.52, 0.14, -0.24)
+mesh = SubResource("LegL_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="LegR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9962, -0.0872, 0, 0.0872, 0.9962, 0, 0, 0, 1, 0.52, 0.14, -0.24)
+mesh = SubResource("LegR_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="PostBroken" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, -0.42, 0.84, 0.18)
+mesh = SubResource("PostBroken_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="CanopyRemnant" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 0.18, 1.04, 0.04)
+mesh = SubResource("CanopyRemnant_Mesh_1")
+material_override = SubResource("MatLeaf")
+[node name="LanternGlow" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.12, 0, 0, 0, 0.1, -0.18, 0.82, 0.22)
+mesh = SubResource("LanternGlow_Mesh_1")
+material_override = SubResource("MatLanternGlow")

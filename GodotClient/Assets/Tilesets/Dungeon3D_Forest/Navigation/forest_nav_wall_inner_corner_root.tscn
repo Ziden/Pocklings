@@ -1,0 +1,102 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatGrassBase"]
+albedo_color = Color(0.34, 0.7, 0.27, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatTrunk"]
+albedo_color = Color(0.4, 0.27, 0.15, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatCanopyLight"]
+albedo_color = Color(0.42, 0.82, 0.33, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatCanopyDark"]
+albedo_color = Color(0.28, 0.64, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatFlowerPink"]
+albedo_color = Color(0.96, 0.48, 0.72, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatMushroomStem"]
+albedo_color = Color(0.92, 0.87, 0.72, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatMushroomCap"]
+albedo_color = Color(0.92, 0.36, 0.28, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="BaseX_Mesh_1"]
+size = Vector3(1.24, 0.32, 0.84)
+
+[sub_resource type="BoxMesh" id="BaseZ_Mesh_1"]
+size = Vector3(0.84, 0.32, 1.24)
+
+[sub_resource type="CylinderMesh" id="Trunk_Mesh_1"]
+height = 1.16
+radius = 0.1
+
+[sub_resource type="SphereMesh" id="Canopy_Mesh_1"]
+
+[sub_resource type="CylinderMesh" id="MushroomStem_Mesh_1"]
+height = 0.1
+radius = 0.025
+
+[sub_resource type="SphereMesh" id="MushroomCap_Mesh_1"]
+
+[node name="ForestNavWallInnerCornerRoot" type="Node3D"]
+
+[node name="BaseX" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.16, 0)
+mesh = SubResource("BaseX_Mesh_1")
+material_override = SubResource("MatGrassBase")
+[node name="BaseZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -0.38)
+mesh = SubResource("BaseZ_Mesh_1")
+material_override = SubResource("MatGrassBase")
+[node name="TrunkX" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.58, 0)
+mesh = SubResource("Trunk_Mesh_1")
+material_override = SubResource("MatTrunk")
+[node name="TrunkCorner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.58, -0.24)
+mesh = SubResource("Trunk_Mesh_1")
+material_override = SubResource("MatTrunk")
+[node name="TrunkZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -0.78)
+mesh = SubResource("Trunk_Mesh_1")
+material_override = SubResource("MatTrunk")
+[node name="CanopyX" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.62, 0, 0, 0, 0.44, 0, 0, 0, 0.62, -0.78, 1.26, 0)
+mesh = SubResource("Canopy_Mesh_1")
+material_override = SubResource("MatCanopyLight")
+[node name="CanopyCorner" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.66, 0, 0, 0, 0.48, 0, 0, 0, 0.66, -0.24, 1.32, -0.24)
+mesh = SubResource("Canopy_Mesh_1")
+material_override = SubResource("MatCanopyLight")
+[node name="CanopyZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.62, 0, 0, 0, 0.44, 0, 0, 0, 0.62, 0, 1.26, -0.78)
+mesh = SubResource("Canopy_Mesh_1")
+material_override = SubResource("MatCanopyLight")
+[node name="CanopyBridge" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6, 0, 0, 0, 0.34, 0, 0, 0, 0.6, -0.38, 1.2, -0.38)
+mesh = SubResource("Canopy_Mesh_1")
+material_override = SubResource("MatCanopyDark")
+[node name="CanopyFill" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.42, 0, 0, 0, 0.28, 0, 0, 0, 0.42, -0.1, 1.12, -0.1)
+mesh = SubResource("Canopy_Mesh_1")
+material_override = SubResource("MatCanopyDark")
+[node name="Flower" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.07, 0, 0, 0, 0.05, 0, 0, 0, 0.07, -0.72, 0.05, 0.26)
+mesh = SubResource("Canopy_Mesh_1")
+material_override = SubResource("MatFlowerPink")
+[node name="MushroomStem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.05, -0.54)
+mesh = SubResource("MushroomStem_Mesh_1")
+material_override = SubResource("MatMushroomStem")
+[node name="MushroomCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.11, 0, 0, 0, 0.07, 0, 0, 0, 0.11, 0.18, 0.13, -0.54)
+mesh = SubResource("MushroomCap_Mesh_1")
+material_override = SubResource("MatMushroomCap")

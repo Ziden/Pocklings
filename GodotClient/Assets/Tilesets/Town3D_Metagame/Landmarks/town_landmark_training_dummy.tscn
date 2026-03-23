@@ -1,0 +1,60 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStraw"]
+albedo_color = Color(0.84, 0.7, 0.36, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatBand"]
+albedo_color = Color(0.66, 0.24, 0.18, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(0.82, 0.12, 0.82)
+
+[sub_resource type="CylinderMesh" id="Pole_Mesh_1"]
+height = 1.44
+radius = 0.08
+
+[sub_resource type="CylinderMesh" id="Body_Mesh_1"]
+height = 0.82
+radius = 0.22
+
+[sub_resource type="BoxMesh" id="BandTop_Mesh_1"]
+size = Vector3(0.44, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="BandMid_Mesh_1"]
+size = Vector3(0.44, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="BandBottom_Mesh_1"]
+size = Vector3(0.44, 0.08, 0.08)
+
+[node name="TownLandmarkTrainingDummy" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+mesh = SubResource("Pole_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+mesh = SubResource("Body_Mesh_1")
+material_override = SubResource("MatStraw")
+[node name="BandTop" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+mesh = SubResource("BandTop_Mesh_1")
+material_override = SubResource("MatBand")
+[node name="BandMid" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BandMid_Mesh_1")
+material_override = SubResource("MatBand")
+[node name="BandBottom" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+mesh = SubResource("BandBottom_Mesh_1")
+material_override = SubResource("MatBand")

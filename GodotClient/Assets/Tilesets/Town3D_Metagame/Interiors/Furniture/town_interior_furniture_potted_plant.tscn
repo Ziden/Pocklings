@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatPot"]
+albedo_color = Color(0.64, 0.38, 0.24, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="MatLeafDark"]
+albedo_color = Color(0.2, 0.5, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatLeafLight"]
+albedo_color = Color(0.32, 0.66, 0.26, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="Pot_Mesh_1"]
+height = 0.28
+radius = 0.18
+
+[sub_resource type="BoxMesh" id="LeafA_Mesh_1"]
+size = Vector3(0.08, 0.32, 0.02)
+
+[sub_resource type="BoxMesh" id="LeafB_Mesh_1"]
+size = Vector3(0.08, 0.3, 0.02)
+
+[sub_resource type="BoxMesh" id="LeafC_Mesh_1"]
+size = Vector3(0.07, 0.26, 0.02)
+
+[node name="TownInteriorFurniturePottedPlant" type="Node3D"]
+
+[node name="Pot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+mesh = SubResource("Pot_Mesh_1")
+material_override = SubResource("MatPot")
+[node name="LeafA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -0.04, 0.34, 0.1)
+mesh = SubResource("LeafA_Mesh_1")
+material_override = SubResource("MatLeafDark")
+[node name="LeafB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 0.08, 0.32, -0.06)
+mesh = SubResource("LeafB_Mesh_1")
+material_override = SubResource("MatLeafLight")
+[node name="LeafC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -0.1, 0.3, -0.04)
+mesh = SubResource("LeafC_Mesh_1")
+material_override = SubResource("MatLeafLight")

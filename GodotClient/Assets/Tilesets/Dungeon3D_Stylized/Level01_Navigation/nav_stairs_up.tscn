@@ -1,0 +1,72 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.206, 0.186, 0.168, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.332, 0.302, 0.276, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.488, 0.444, 0.398, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(2, 0.16, 2)
+
+[sub_resource type="BoxMesh" id="Step1_Mesh_1"]
+size = Vector3(1.8, 0.12, 0.58)
+
+[sub_resource type="BoxMesh" id="Step2_Mesh_1"]
+size = Vector3(1.62, 0.12, 0.62)
+
+[sub_resource type="BoxMesh" id="Step3_Mesh_1"]
+size = Vector3(1.44, 0.12, 0.66)
+
+[sub_resource type="BoxMesh" id="Step4_Mesh_1"]
+size = Vector3(1.28, 0.12, 0.7)
+
+[sub_resource type="BoxMesh" id="TopLanding_Mesh_1"]
+size = Vector3(1.12, 0.08, 0.46)
+
+[sub_resource type="BoxMesh" id="RailL_Mesh_1"]
+size = Vector3(0.14, 0.46, 1.42)
+
+[sub_resource type="BoxMesh" id="RailR_Mesh_1"]
+size = Vector3(0.14, 0.46, 1.42)
+
+[node name="NavStairsUp" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="Step1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 0.72)
+mesh = SubResource("Step1_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Step2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0.42)
+mesh = SubResource("Step2_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Step3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.1)
+mesh = SubResource("Step3_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Step4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, -0.24)
+mesh = SubResource("Step4_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="TopLanding" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, -0.64)
+mesh = SubResource("TopLanding_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="RailL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.04, 0.22)
+mesh = SubResource("RailL_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="RailR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.04, 0.22)
+mesh = SubResource("RailR_Mesh_1")
+material_override = SubResource("MatStoneLight")

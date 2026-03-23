@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatBark"]
+albedo_color = Color(0.34, 0.24, 0.14, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatRing"]
+albedo_color = Color(0.56, 0.42, 0.26, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatMoss"]
+albedo_color = Color(0.2, 0.42, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="Stump_Mesh_1"]
+height = 0.52
+radius = 0.28
+
+[sub_resource type="CylinderMesh" id="CutTop_Mesh_1"]
+height = 0.04
+radius = 0.25
+
+[sub_resource type="BoxMesh" id="MossPatch_Mesh_1"]
+size = Vector3(0.16, 0.02, 0.1)
+
+[node name="ForestPropTreeStump" type="Node3D"]
+
+[node name="Stump" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+mesh = SubResource("Stump_Mesh_1")
+material_override = SubResource("MatBark")
+[node name="CutTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("CutTop_Mesh_1")
+material_override = SubResource("MatRing")
+[node name="MossPatch" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -0.12, 0.55, 0.04)
+mesh = SubResource("MossPatch_Mesh_1")
+material_override = SubResource("MatMoss")
+[node name="MossPatchB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9063, 0, -0.4226, 0, 1, 0, 0.4226, 0, 0.9063, 0.14, 0.54, -0.08)
+mesh = SubResource("MossPatch_Mesh_1")
+material_override = SubResource("MatMoss")
+[node name="SideKnot" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 0.2, 0.28, 0.1)
+mesh = SubResource("CutTop_Mesh_1")
+material_override = SubResource("MatBark")
+[node name="CutScar" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2588, 0, -0.9659, 0, 1, 0, 0.9659, 0, 0.2588, -0.08, 0.56, 0.14)
+mesh = SubResource("MossPatch_Mesh_1")
+material_override = SubResource("MatRing")

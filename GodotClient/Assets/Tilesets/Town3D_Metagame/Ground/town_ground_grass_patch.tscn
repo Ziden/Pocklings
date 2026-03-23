@@ -1,0 +1,60 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatSoil"]
+albedo_color = Color(0.24, 0.18, 0.13, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatGrassA"]
+albedo_color = Color(0.2, 0.48, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatGrassB"]
+albedo_color = Color(0.3, 0.58, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatFlower"]
+albedo_color = Color(0.9, 0.72, 0.32, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="BaseSoil_Mesh_1"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="GrassMain_Mesh_1"]
+size = Vector3(1.86, 0.04, 1.86)
+
+[sub_resource type="BoxMesh" id="TuftA_Mesh_1"]
+size = Vector3(0.34, 0.03, 0.22)
+
+[sub_resource type="BoxMesh" id="TuftB_Mesh_1"]
+size = Vector3(0.28, 0.03, 0.18)
+
+[sub_resource type="SphereMesh" id="FlowerA_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="FlowerB_Mesh_1"]
+
+[node name="TownGroundGrassPatch" type="Node3D"]
+
+[node name="BaseSoil" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("BaseSoil_Mesh_1")
+material_override = SubResource("MatSoil")
+[node name="GrassMain" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("GrassMain_Mesh_1")
+material_override = SubResource("MatGrassA")
+[node name="TuftA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -0.4, 0.04, 0.28)
+mesh = SubResource("TuftA_Mesh_1")
+material_override = SubResource("MatGrassB")
+[node name="TuftB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 0.36, 0.04, -0.22)
+mesh = SubResource("TuftB_Mesh_1")
+material_override = SubResource("MatGrassB")
+[node name="FlowerA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.08, 0.08, 0.4)
+mesh = SubResource("FlowerA_Mesh_1")
+material_override = SubResource("MatFlower")
+[node name="FlowerB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0.2, 0.08, -0.34)
+mesh = SubResource("FlowerB_Mesh_1")
+material_override = SubResource("MatFlower")

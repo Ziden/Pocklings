@@ -1,0 +1,116 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Tiles/town_interior_tile_floor_wood_planks.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Tiles/town_interior_tile_floor_stone.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Tiles/town_interior_tile_wall_plaster_beam.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Tiles/town_interior_tile_wall_stone_shelf.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Tiles/town_interior_tile_stair_wood.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Tiles/town_interior_tile_rug_rect.tscn" id="6"]
+
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_bed_single.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_bed_double.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_table_round.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_chair_wood.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_bookshelf_tall.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_shop_counter.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_display_shelf.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_fireplace.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_clinic_bed.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_chandelier.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_crate_bundle.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Furniture/town_interior_furniture_potted_plant.tscn" id="18"]
+
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Setpieces/town_interior_setpiece_inn_lobby.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Setpieces/town_interior_setpiece_shop_counter_room.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Setpieces/town_interior_setpiece_guild_strategy_room.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Setpieces/town_interior_setpiece_clinic_treatment_corner.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Town3D_Metagame/Interiors/Setpieces/town_interior_setpiece_cozy_home_room.tscn" id="23"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+background_color = Color(0.62, 0.72, 0.8, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.9, 0.88, 0.84, 1)
+ambient_light_energy = 1.08
+
+[node name="TownInteriorTilesetShowcase" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9659258, -0.10938165, 0.23456974, 0, 0.9063078, 0.42261827, -0.258819, -0.4082179, 0.8754261, 0, 13.2, 32.8)
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.76604444, -0.32139382, 0.5566704, 0, 0.8660254, 0.5, -0.64278764, -0.38302222, 0.66341394, 0, 11.6, 0)
+light_energy = 2.0
+shadow_enabled = true
+
+[node name="T1_WoodFloor" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -8)
+
+[node name="T2_StoneFloor" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -8)
+
+[node name="T3_WallPlaster" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+
+[node name="T4_WallStoneShelf" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -8)
+
+[node name="T5_StairWood" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -8)
+
+[node name="T6_RugRect" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -8)
+
+[node name="F7_BedSingle" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -4)
+
+[node name="F8_BedDouble" parent="." instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -4)
+
+[node name="F9_TableRound" parent="." instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="F10_Chair" parent="." instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
+
+[node name="F11_Bookshelf" parent="." instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+
+[node name="F12_ShopCounter" parent="." instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -4)
+
+[node name="F13_DisplayShelf" parent="." instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="F14_Fireplace" parent="." instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 0)
+
+[node name="F15_ClinicBed" parent="." instance=ExtResource("15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="F16_Chandelier" parent="." instance=ExtResource("16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="F17_CrateBundle" parent="." instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="F18_PottedPlant" parent="." instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="S19_InnLobby" parent="." instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 7)
+
+[node name="S20_ShopRoom" parent="." instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 7)
+
+[node name="S21_GuildRoom" parent="." instance=ExtResource("21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 7)
+
+[node name="S22_ClinicCorner" parent="." instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 7)
+
+[node name="S23_CozyHome" parent="." instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 7)

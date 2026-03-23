@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.4, 0.36, 0.32, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatMoss"]
+albedo_color = Color(0.22, 0.42, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatWater"]
+albedo_color = Color(0.12, 0.44, 0.34, 0.76)
+transparency = 1
+roughness = 0.08
+emission_enabled = true
+emission = Color(0.06, 0.18, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatLilyGlow"]
+albedo_color = Color(0.78, 0.96, 0.62, 1)
+emission_enabled = true
+emission = Color(0.22, 0.32, 0.14, 1)
+
+[sub_resource type="CylinderMesh" id="StoneBasin_Mesh_1"]
+height = 0.16
+radius = 1.18
+
+[sub_resource type="CylinderMesh" id="MossRim_Mesh_1"]
+height = 0.06
+radius = 1.0
+
+[sub_resource type="CylinderMesh" id="Water_Mesh_1"]
+height = 0.05
+radius = 0.82
+
+[sub_resource type="BoxMesh" id="LilyA_Mesh_1"]
+size = Vector3(0.16, 0.01, 0.12)
+
+[sub_resource type="BoxMesh" id="LilyB_Mesh_1"]
+size = Vector3(0.14, 0.01, 0.1)
+
+[sub_resource type="BoxMesh" id="LilyC_Mesh_1"]
+size = Vector3(0.12, 0.01, 0.1)
+
+[node name="ForestRoomPondSanctum" type="Node3D"]
+
+[node name="StoneBasin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+mesh = SubResource("StoneBasin_Mesh_1")
+material_override = SubResource("MatStone")
+[node name="MossRim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("MossRim_Mesh_1")
+material_override = SubResource("MatMoss")
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("Water_Mesh_1")
+material_override = SubResource("MatWater")
+[node name="LilyA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -0.2, 0.06, 0.18)
+mesh = SubResource("LilyA_Mesh_1")
+material_override = SubResource("MatLilyGlow")
+[node name="LilyB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9063, 0, -0.4226, 0, 1, 0, 0.4226, 0, 0.9063, 0.28, 0.06, -0.22)
+mesh = SubResource("LilyB_Mesh_1")
+material_override = SubResource("MatLilyGlow")
+[node name="LilyC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 0.02, 0.06, 0.36)
+mesh = SubResource("LilyC_Mesh_1")
+material_override = SubResource("MatLilyGlow")

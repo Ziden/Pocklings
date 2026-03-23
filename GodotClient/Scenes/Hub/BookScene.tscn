@@ -1,0 +1,255 @@
+[gd_scene format=3 uid="uid://bookscene"]
+
+[ext_resource type="Script" uid="uid://dkq1hdq2kg1ma" path="res://Scripts/Navigation/BookScene.cs" id="1"]
+[ext_resource type="Theme" uid="uid://pptheme" path="res://Assets/AppTheme.tres" id="2"]
+[ext_resource type="PackedScene" uid="uid://screenheader" path="res://Scenes/UI/ScreenHeader.tscn" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_we35e"]
+albedo_color = Color(0.17, 0.11, 0.08, 1)
+metallic = 0.03
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_xqtkw"]
+size = Vector3(8.6, 0.22, 6.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5uli4"]
+albedo_color = Color(0.39, 0.15, 0.09, 1)
+metallic = 0.08
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_nuh8y"]
+size = Vector3(6.7, 0.2, 4.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pxaat"]
+albedo_color = Color(0.57, 0.4, 0.19, 1)
+metallic = 0.18
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="BoxMesh_jecxa"]
+size = Vector3(0.26, 0.12, 4.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lk43y"]
+albedo_color = Color(0.96, 0.92, 0.84, 1)
+metallic = 0.02
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_xjfom"]
+size = Vector3(3.12, 0.04, 3.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b8vta"]
+albedo_color = Color(0.96, 0.92, 0.84, 1)
+metallic = 0.02
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_h38nd"]
+size = Vector3(3.12, 0.04, 3.9)
+
+[node name="BookScene" type="Control" unique_id=1536418820]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1154844586]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.117647, 0.0823529, 0.054902, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=2029780289]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="Root" type="VBoxContainer" parent="SafeArea" unique_id=1524138671]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Header" parent="SafeArea/Root" unique_id=386989919 instance=ExtResource("3")]
+layout_mode = 2
+
+[node name="SpreadInfo" type="Label" parent="SafeArea/Root" unique_id=1255501638]
+modulate = Color(0.94902, 0.898039, 0.776471, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Spread 1/1"
+horizontal_alignment = 1
+
+[node name="WorldViewport" type="SubViewportContainer" parent="SafeArea/Root" unique_id=1262521632]
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SafeArea/Root/WorldViewport" unique_id=246913164]
+handle_input_locally = false
+msaa_3d = 1
+use_debanding = true
+size = Vector2i(1124, 488)
+render_target_update_mode = 4
+
+[node name="BookWorld" type="Node3D" parent="SafeArea/Root/WorldViewport/SubViewport" unique_id=1701460119]
+
+[node name="Camera3D" type="Camera3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld" unique_id=893911729]
+transform = Transform3D(1, 0, 0, 0, 0.97322106, 0.22987123, 0, -0.22987123, 0.97322106, 0, 1.72, 6.52)
+current = true
+fov = 30.0
+
+[node name="SunLight" type="DirectionalLight3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld" unique_id=627054602]
+transform = Transform3D(0.8290376, -0.47422248, 0.29632708, 0, 0.52991927, 0.8480481, -0.5591929, -0.7030638, 0.439323, 0, 0, 0)
+light_color = Color(1, 0.94902, 0.85098, 1)
+light_energy = 2.1
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld" unique_id=1278674245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.8, 1.9)
+light_color = Color(0.960784, 0.886275, 0.784314, 1)
+light_energy = 1.25
+omni_range = 12.0
+
+[node name="RimLight" type="DirectionalLight3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld" unique_id=1235033395]
+transform = Transform3D(-0.8290375, 0.14472981, -0.54013896, 0, 0.9659258, 0.25881904, 0.559193, 0.21457069, -0.8007887, 0, 0, 0)
+light_color = Color(0.807843, 0.721569, 0.658824, 1)
+light_energy = 0.5
+
+[node name="BookRoot" type="Node3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld" unique_id=1092641723]
+transform = Transform3D(0.99984765, -0.0012174184, -0.01740989, -0.015672341, 0.37628233, -0.9263726, 0.0076788166, 0.926504, 0.37620586, 0, 0, -0.31422603)
+
+[node name="Table" type="MeshInstance3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld/BookRoot" unique_id=1894743164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+material_override = SubResource("StandardMaterial3D_we35e")
+mesh = SubResource("BoxMesh_xqtkw")
+
+[node name="Cover" type="MeshInstance3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld/BookRoot" unique_id=1594932197]
+material_override = SubResource("StandardMaterial3D_5uli4")
+mesh = SubResource("BoxMesh_nuh8y")
+
+[node name="Spine" type="MeshInstance3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld/BookRoot" unique_id=246190088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+material_override = SubResource("StandardMaterial3D_pxaat")
+mesh = SubResource("BoxMesh_jecxa")
+
+[node name="LeftPage" type="MeshInstance3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld/BookRoot" unique_id=519253653]
+transform = Transform3D(0.99999994, 0, 1.8626451e-09, 0, 1, 0, -1.8626451e-09, 0, 0.99999994, -1.56, 0.14, 0)
+material_override = SubResource("StandardMaterial3D_lk43y")
+mesh = SubResource("BoxMesh_xjfom")
+
+[node name="RightPage" type="MeshInstance3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld/BookRoot" unique_id=1456016844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.56, 0.14, 0)
+material_override = SubResource("StandardMaterial3D_b8vta")
+mesh = SubResource("BoxMesh_h38nd")
+
+[node name="LeftTitle3D" type="Label3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld/BookRoot" unique_id=675217129]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.92, 0.165, -1.72)
+pixel_size = 0.0036
+modulate = Color(0.12, 0.08, 0.05, 1)
+outline_modulate = Color(0.02, 0.02, 0.02, 0.75)
+text = "Lore Index Preview"
+font_size = 54
+outline_size = 6
+horizontal_alignment = 0
+line_spacing = 2.0
+autowrap_mode = 3
+width = 660.0
+
+[node name="LeftBody3D" type="Label3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld/BookRoot" unique_id=1620271603]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.92, 0.165, -1.3)
+pixel_size = 0.00325
+modulate = Color(0.12, 0.08, 0.05, 1)
+outline_modulate = Color(0.02, 0.02, 0.02, 0.75)
+text = "1. The Shopkeeper's Tale
+2. The Lost Explorer
+3. The Elemental Pact
+4. The Healing Fountain
+5. The Ancient Map
+6. Lantern Rest's Light
+1. The Shopkeeper's Tale
+2. The Lost Explorer
+3. The Elemental Pact
+4. The Healing Fountain
+5. The Ancient Map
+6. Lantern Rest's Light
+1. The Shopkeeper's Tale"
+font_size = 34
+outline_size = 4
+horizontal_alignment = 0
+vertical_alignment = 0
+line_spacing = 6.0
+autowrap_mode = 3
+width = 700.0
+
+[node name="RightTitle3D" type="Label3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld/BookRoot" unique_id=1008544481]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.18, 0.165, -1.72)
+pixel_size = 0.0036
+modulate = Color(0.12, 0.08, 0.05, 1)
+outline_modulate = Color(0.02, 0.02, 0.02, 0.75)
+text = "The Shopkeeper's Tale"
+font_size = 54
+outline_size = 6
+horizontal_alignment = 0
+line_spacing = 2.0
+autowrap_mode = 3
+width = 660.0
+
+[node name="RightBody3D" type="Label3D" parent="SafeArea/Root/WorldViewport/SubViewport/BookWorld/BookRoot" unique_id=30008004]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.18, 0.165, -1.3)
+pixel_size = 0.00325
+modulate = Color(0.12, 0.08, 0.05, 1)
+outline_modulate = Color(0.02, 0.02, 0.02, 0.75)
+text = "The Shopkeeper was once an explorer who mastered the dungeon's magic. Now, they help others by offering rare items and advice.The Shopkeeper was once an explorer who mastered the dungeon's magic. Now, they help others by offering rare items and advice."
+font_size = 34
+outline_size = 4
+horizontal_alignment = 0
+vertical_alignment = 0
+line_spacing = 6.0
+autowrap_mode = 3
+width = 700.0
+
+[node name="Footer" type="VBoxContainer" parent="SafeArea/Root" unique_id=474181167]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="SwipeHint" type="Label" parent="SafeArea/Root/Footer" unique_id=621622975]
+visible = false
+modulate = Color(0.862745, 0.796078, 0.686275, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Swipe left or right to turn pages"
+horizontal_alignment = 1
+
+[node name="NavButtons" type="HBoxContainer" parent="SafeArea/Root/Footer" unique_id=2076890798]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PrevButton" type="Button" parent="SafeArea/Root/Footer/NavButtons" unique_id=1712184964]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+disabled = true
+text = "< Previous"
+
+[node name="NextButton" type="Button" parent="SafeArea/Root/Footer/NavButtons" unique_id=1204461327]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+disabled = true
+text = "Next >"

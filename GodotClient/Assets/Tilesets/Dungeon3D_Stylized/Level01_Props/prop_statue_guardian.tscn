@@ -1,0 +1,64 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.26, 0.24, 0.22, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.4, 0.37, 0.34, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.56, 0.52, 0.46, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Pedestal_Mesh_1"]
+size = Vector3(0.9, 0.24, 0.9)
+
+[sub_resource type="BoxMesh" id="LegBlock_Mesh_1"]
+size = Vector3(0.42, 0.48, 0.32)
+
+[sub_resource type="BoxMesh" id="Torso_Mesh_1"]
+size = Vector3(0.46, 0.44, 0.3)
+
+[sub_resource type="SphereMesh" id="Head_Mesh_1"]
+
+[sub_resource type="BoxMesh" id="ShoulderL_Mesh_1"]
+size = Vector3(0.16, 0.16, 0.24)
+
+[sub_resource type="BoxMesh" id="ShoulderR_Mesh_1"]
+size = Vector3(0.16, 0.16, 0.24)
+
+[sub_resource type="BoxMesh" id="Sword_Mesh_1"]
+size = Vector3(0.08, 0.86, 0.08)
+
+[node name="PropStatueGuardian" type="Node3D"]
+
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("Pedestal_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="LegBlock" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("LegBlock_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Torso" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
+mesh = SubResource("Torso_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 0.24, 0, 0, 0, 0.2, 0, 1.24, 0)
+mesh = SubResource("Head_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="ShoulderL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.94, 0)
+mesh = SubResource("ShoulderL_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="ShoulderR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.94, 0)
+mesh = SubResource("ShoulderR_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Sword" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, 0.18, 0.72, 0.14)
+mesh = SubResource("Sword_Mesh_1")
+material_override = SubResource("MatStoneLight")

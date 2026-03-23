@@ -1,0 +1,57 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatWoodDark"]
+albedo_color = Color(0.24, 0.16, 0.1, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="MatMetal"]
+albedo_color = Color(0.58, 0.56, 0.5, 1)
+metallic = 0.35
+roughness = 0.48
+
+[sub_resource type="BoxMesh" id="PostL_Mesh_1"]
+size = Vector3(0.1, 0.52, 0.1)
+
+[sub_resource type="BoxMesh" id="PostR_Mesh_1"]
+size = Vector3(0.1, 0.52, 0.1)
+
+[sub_resource type="BoxMesh" id="RailTop_Mesh_1"]
+size = Vector3(1.76, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="RailMid_Mesh_1"]
+size = Vector3(1.76, 0.08, 0.08)
+
+[sub_resource type="SphereMesh" id="BoltL_Mesh_1"]
+
+[sub_resource type="SphereMesh" id="BoltR_Mesh_1"]
+
+[node name="TownGroundLowFence" type="Node3D"]
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.26, 0)
+mesh = SubResource("PostL_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.26, 0)
+mesh = SubResource("PostR_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="RailTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("RailTop_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="RailMid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+mesh = SubResource("RailMid_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="BoltL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, -0.64, 0.24, 0.06)
+mesh = SubResource("BoltL_Mesh_1")
+material_override = SubResource("MatMetal")
+[node name="BoltR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0.64, 0.24, 0.06)
+mesh = SubResource("BoltR_Mesh_1")
+material_override = SubResource("MatMetal")

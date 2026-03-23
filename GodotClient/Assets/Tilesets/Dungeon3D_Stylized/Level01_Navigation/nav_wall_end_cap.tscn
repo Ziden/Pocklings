@@ -1,0 +1,58 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.206, 0.186, 0.168, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.332, 0.302, 0.276, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.488, 0.444, 0.398, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Core_Mesh_1"]
+size = Vector3(1.1, 1.16, 0.56)
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(1.1, 0.24, 0.72)
+
+[sub_resource type="BoxMesh" id="Top_Mesh_1"]
+size = Vector3(1.1, 0.18, 0.72)
+
+[sub_resource type="BoxMesh" id="PillarL_Mesh_1"]
+size = Vector3(0.2, 0.92, 0.66)
+
+[sub_resource type="BoxMesh" id="PillarR_Mesh_1"]
+size = Vector3(0.2, 0.92, 0.66)
+
+[sub_resource type="BoxMesh" id="Keystone_Mesh_1"]
+size = Vector3(0.3, 0.26, 0.08)
+
+[node name="NavWallEndCap" type="Node3D"]
+
+[node name="Core" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+mesh = SubResource("Core_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
+mesh = SubResource("Top_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="PillarL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.7, 0.12)
+mesh = SubResource("PillarL_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="PillarR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.7, 0.12)
+mesh = SubResource("PillarR_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="Keystone" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.26)
+mesh = SubResource("Keystone_Mesh_1")
+material_override = SubResource("MatStoneLight")

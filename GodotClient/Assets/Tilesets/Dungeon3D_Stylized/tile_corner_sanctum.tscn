@@ -1,0 +1,84 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.206, 0.186, 0.168, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.332, 0.302, 0.276, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.476, 0.43, 0.39, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="MatRune"]
+albedo_color = Color(0.72, 0.62, 0.45, 1)
+emission_enabled = true
+emission = Color(0.3, 0.18, 0.06, 1)
+
+[sub_resource type="BoxMesh" id="WallX_Mesh_1"]
+size = Vector3(1.24, 1.16, 0.56)
+
+[sub_resource type="BoxMesh" id="WallZ_Mesh_1"]
+size = Vector3(0.56, 1.16, 1.24)
+
+[sub_resource type="BoxMesh" id="TopX_Mesh_1"]
+size = Vector3(1.24, 0.18, 0.72)
+
+[sub_resource type="BoxMesh" id="TopZ_Mesh_1"]
+size = Vector3(0.72, 0.18, 1.24)
+
+[sub_resource type="BoxMesh" id="CornerPillarBase_Mesh_1"]
+size = Vector3(0.42, 0.24, 0.42)
+
+[sub_resource type="BoxMesh" id="CornerPillarShaft_Mesh_1"]
+size = Vector3(0.26, 1.0, 0.26)
+
+[sub_resource type="BoxMesh" id="CornerPillarCap_Mesh_1"]
+size = Vector3(0.38, 0.16, 0.38)
+
+[sub_resource type="BoxMesh" id="RuneA_Mesh_1"]
+size = Vector3(0.12, 0.06, 0.08)
+
+[sub_resource type="BoxMesh" id="RuneB_Mesh_1"]
+size = Vector3(0.08, 0.06, 0.12)
+
+[node name="TileCornerSanctum" type="Node3D"]
+
+[node name="WallX" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.58, 0)
+mesh = SubResource("WallX_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="WallZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -0.38)
+mesh = SubResource("WallZ_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="TopX" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 1.24, 0)
+mesh = SubResource("TopX_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="TopZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, -0.38)
+mesh = SubResource("TopZ_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="CornerPillarBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.12, -0.38)
+mesh = SubResource("CornerPillarBase_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="CornerPillarShaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.74, -0.38)
+mesh = SubResource("CornerPillarShaft_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="CornerPillarCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 1.28, -0.38)
+mesh = SubResource("CornerPillarCap_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="RuneA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.48, 0.25)
+mesh = SubResource("RuneA_Mesh_1")
+material_override = SubResource("MatRune")
+[node name="RuneB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.48, -0.72)
+mesh = SubResource("RuneB_Mesh_1")
+material_override = SubResource("MatRune")

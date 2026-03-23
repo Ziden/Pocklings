@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://88itnfhciswk"]
+
+[ext_resource type="Script" path="res://Scripts/Navigation/SpeciesCatalogScene.cs" id="1"]
+[ext_resource type="Theme" path="res://Assets/AppTheme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/ScreenHeader.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/CreatureCard.tscn" id="4"]
+
+[node name="SpeciesCatalogScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0705882, 0.0941176, 0.121569, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="Root" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Header" parent="SafeArea/Root" instance=ExtResource("3")]
+layout_mode = 2
+
+[node name="SelectorPanel" type="PanelContainer" parent="SafeArea/Root"]
+layout_mode = 2
+
+[node name="SelectorPadding" type="MarginContainer" parent="SafeArea/Root/SelectorPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="SelectorRow" type="HBoxContainer" parent="SafeArea/Root/SelectorPanel/SelectorPadding"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PrevButton" type="Button" parent="SafeArea/Root/SelectorPanel/SelectorPadding/SelectorRow"]
+custom_minimum_size = Vector2(72, 52)
+layout_mode = 2
+text = "<"
+
+[node name="SpeciesPicker" type="OptionButton" parent="SafeArea/Root/SelectorPanel/SelectorPadding/SelectorRow"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NextButton" type="Button" parent="SafeArea/Root/SelectorPanel/SelectorPadding/SelectorRow"]
+custom_minimum_size = Vector2(72, 52)
+layout_mode = 2
+text = ">"
+
+[node name="ContentScroll" type="ScrollContainer" parent="SafeArea/Root"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ContentVBox" type="VBoxContainer" parent="SafeArea/Root/ContentScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="CardPanel" type="PanelContainer" parent="SafeArea/Root/ContentScroll/ContentVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CardPadding" type="MarginContainer" parent="SafeArea/Root/ContentScroll/ContentVBox/CardPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="CreatureCard" parent="SafeArea/Root/ContentScroll/ContentVBox/CardPanel/CardPadding" instance=ExtResource("4")]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 250)
+
+[node name="StatsPanel" type="PanelContainer" parent="SafeArea/Root/ContentScroll/ContentVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatsVBox" type="VBoxContainer" parent="SafeArea/Root/ContentScroll/ContentVBox/StatsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RoleLabel" type="Label" parent="SafeArea/Root/ContentScroll/ContentVBox/StatsPanel/StatsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Type: -    Role: -"
+autowrap_mode = 3
+
+[node name="StatsLabel" type="Label" parent="SafeArea/Root/ContentScroll/ContentVBox/StatsPanel/StatsVBox"]
+layout_mode = 2
+text = "Base HP: -    Base Energy: -"
+autowrap_mode = 3
+
+[node name="GambitsPanel" type="PanelContainer" parent="SafeArea/Root/ContentScroll/ContentVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GambitsVBox" type="VBoxContainer" parent="SafeArea/Root/ContentScroll/ContentVBox/GambitsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GambitsHeader" type="Label" parent="SafeArea/Root/ContentScroll/ContentVBox/GambitsPanel/GambitsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Default Gambits"
+
+[node name="GambitsList" type="VBoxContainer" parent="SafeArea/Root/ContentScroll/ContentVBox/GambitsPanel/GambitsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LorePanel" type="PanelContainer" parent="SafeArea/Root/ContentScroll/ContentVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LoreVBox" type="VBoxContainer" parent="SafeArea/Root/ContentScroll/ContentVBox/LorePanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LoreHeader" type="Label" parent="SafeArea/Root/ContentScroll/ContentVBox/LorePanel/LoreVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Lore"
+
+[node name="LoreBody" type="Label" parent="SafeArea/Root/ContentScroll/ContentVBox/LorePanel/LoreVBox"]
+layout_mode = 2
+text = "Loading lore..."
+autowrap_mode = 3

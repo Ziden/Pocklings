@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.22, 0.2, 0.18, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.5, 0.46, 0.4, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatArcane"]
+albedo_color = Color(0.34, 0.58, 0.96, 1)
+emission_enabled = true
+emission = Color(0.1, 0.18, 0.36, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatCrystal"]
+albedo_color = Color(0.62, 0.42, 0.94, 1)
+emission_enabled = true
+emission = Color(0.22, 0.1, 0.36, 1)
+
+[sub_resource type="BoxMesh" id="Base_Mesh_1"]
+size = Vector3(1.26, 0.24, 0.96)
+
+[sub_resource type="BoxMesh" id="Table_Mesh_1"]
+size = Vector3(1.12, 0.16, 0.78)
+
+[sub_resource type="BoxMesh" id="RunePlate_Mesh_1"]
+size = Vector3(0.86, 0.04, 0.48)
+
+[sub_resource type="CylinderMesh" id="CrystalL_Mesh_1"]
+height = 0.3
+radius = 0.08
+
+[sub_resource type="CylinderMesh" id="CrystalR_Mesh_1"]
+height = 0.3
+radius = 0.08
+
+[sub_resource type="SphereMesh" id="ArcaneOrb_Mesh_1"]
+
+[node name="RoomAltarArcane" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("Base_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="Table" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("Table_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="RunePlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("RunePlate_Mesh_1")
+material_override = SubResource("MatArcane")
+[node name="CrystalL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -0.42, 0.66, 0)
+mesh = SubResource("CrystalL_Mesh_1")
+material_override = SubResource("MatCrystal")
+[node name="CrystalR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 0.42, 0.66, 0)
+mesh = SubResource("CrystalR_Mesh_1")
+material_override = SubResource("MatCrystal")
+[node name="ArcaneOrb" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.14, 0, 0, 0, 0.18, 0, 0, 0, 0.14, 0, 0.76, 0)
+mesh = SubResource("ArcaneOrb_Mesh_1")
+material_override = SubResource("MatArcane")

@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.206, 0.186, 0.168, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.332, 0.302, 0.276, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.488, 0.444, 0.398, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="OuterPillarBase_Mesh_1"]
+size = Vector3(0.76, 0.28, 0.76)
+
+[sub_resource type="BoxMesh" id="OuterPillarShaft_Mesh_1"]
+size = Vector3(0.5, 0.88, 0.5)
+
+[sub_resource type="BoxMesh" id="OuterPillarCap_Mesh_1"]
+size = Vector3(0.64, 0.16, 0.64)
+
+[sub_resource type="BoxMesh" id="WingX_Mesh_1"]
+size = Vector3(1.2, 1.0, 0.42)
+
+[sub_resource type="BoxMesh" id="WingZ_Mesh_1"]
+size = Vector3(0.42, 1.0, 1.2)
+
+[sub_resource type="BoxMesh" id="WingXTop_Mesh_1"]
+size = Vector3(1.22, 0.14, 0.54)
+
+[sub_resource type="BoxMesh" id="WingZTop_Mesh_1"]
+size = Vector3(0.54, 0.14, 1.22)
+
+[node name="NavWallOuterCorner" type="Node3D"]
+
+[node name="OuterPillarBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.14, 0.62)
+mesh = SubResource("OuterPillarBase_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="OuterPillarShaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.72, 0.62)
+mesh = SubResource("OuterPillarShaft_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="OuterPillarCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.22, 0.62)
+mesh = SubResource("OuterPillarCap_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="WingX" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.58, 0.62)
+mesh = SubResource("WingX_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="WingZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.58, -0.2)
+mesh = SubResource("WingZ_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="WingXTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.15, 0.62)
+mesh = SubResource("WingXTop_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="WingZTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.15, -0.2)
+mesh = SubResource("WingZTop_Mesh_1")
+material_override = SubResource("MatStoneLight")

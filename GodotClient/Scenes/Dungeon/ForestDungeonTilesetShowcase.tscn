@@ -1,0 +1,122 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Navigation/forest_nav_floor_leaf_litter.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Navigation/forest_nav_floor_rooted.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Navigation/forest_nav_floor_pond_edge.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Navigation/forest_nav_wall_hedge_stone.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Navigation/forest_nav_wall_inner_corner_root.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Navigation/forest_nav_wall_outer_corner_root.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Navigation/forest_nav_gate_vines_open.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Navigation/forest_nav_gate_vines_closed.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Navigation/forest_nav_stairs_root_up.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Navigation/forest_nav_stairs_root_down.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Props/forest_prop_tree_stump.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Props/forest_prop_fallen_log.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Props/forest_prop_glow_mushroom_cluster.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Props/forest_prop_ancient_totem.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Props/forest_prop_chest_vine_locked.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Props/forest_breakable_shrub.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Props/forest_prop_trap_thorn_patch.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Props/forest_prop_vine_relic.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/Props/forest_prop_fern_cluster.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/RoomIdentity/forest_room_glade_altar.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/RoomIdentity/forest_room_ancient_tree_gate.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/RoomIdentity/forest_room_fairy_ring.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/RoomIdentity/forest_room_boss_grove_dais.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/RoomIdentity/forest_room_ruined_watchpost.tscn" id="24"]
+[ext_resource type="PackedScene" path="res://Assets/Tilesets/Dungeon3D_Forest/RoomIdentity/forest_room_pond_sanctum.tscn" id="25"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+background_color = Color(0.12, 0.18, 0.14, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.64, 0.72, 0.62, 1)
+ambient_light_energy = 1.2
+
+[node name="ForestDungeonTilesetShowcase" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9396926, -0.11697778, 0.3213938, 0, 0.9396926, 0.34202015, -0.34202015, -0.3213938, 0.8830222, 0, 8.2, 25.4)
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.73135364, -0.36212972, 0.57714516, 0, 0.84659714, 0.53223795, -0.6819984, -0.38943028, 0.61822134, 0, 10, 0)
+light_energy = 2.2
+shadow_enabled = true
+
+[node name="N1_FloorLeaf" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -6)
+
+[node name="N2_FloorRooted" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
+
+[node name="N3_FloorPond" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -6)
+
+[node name="N4_WallHedge" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="N5_WallInner" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -6)
+
+[node name="N6_WallOuter" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -6)
+
+[node name="N7_GateOpen" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -6)
+
+[node name="N8_GateClosed" parent="." instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -2)
+
+[node name="N9_StairsUp" parent="." instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+
+[node name="N10_StairsDown" parent="." instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2)
+
+[node name="P11_Stump" parent="." instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="P12_Log" parent="." instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2)
+
+[node name="P13_Mushroom" parent="." instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+
+[node name="P14_Totem" parent="." instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -2)
+
+[node name="P15_ChestVine" parent="." instance=ExtResource("15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 2)
+
+[node name="P16_ShrubBreak" parent="." instance=ExtResource("16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2)
+
+[node name="P17_ThornTrap" parent="." instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 2)
+
+[node name="P18_VineRelic" parent="." instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="P19_Fern" parent="." instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 2)
+
+[node name="R20_GladeAltar" parent="." instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
+
+[node name="R21_TreeGate" parent="." instance=ExtResource("21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 2)
+
+[node name="R22_FairyRing" parent="." instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 6)
+
+[node name="R23_BossGrove" parent="." instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 6)
+
+[node name="R24_Watchpost" parent="." instance=ExtResource("24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 6)
+
+[node name="R25_PondSanctum" parent="." instance=ExtResource("25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)

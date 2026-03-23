@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.38, 0.26, 0.16, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatRugBase"]
+albedo_color = Color(0.82, 0.3, 0.24, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="MatRugPattern"]
+albedo_color = Color(0.98, 0.84, 0.46, 1)
+roughness = 0.76
+
+[sub_resource type="BoxMesh" id="Floor_Mesh_1"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="Rug_Mesh_1"]
+size = Vector3(1.44, 0.02, 1.02)
+
+[sub_resource type="BoxMesh" id="PatternCenter_Mesh_1"]
+size = Vector3(0.66, 0.01, 0.46)
+
+[sub_resource type="BoxMesh" id="PatternNorth_Mesh_1"]
+size = Vector3(0.96, 0.01, 0.08)
+
+[sub_resource type="BoxMesh" id="PatternSouth_Mesh_1"]
+size = Vector3(0.96, 0.01, 0.08)
+
+[node name="TownInteriorTileRugRect" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("Floor_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="Rug" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("Rug_Mesh_1")
+material_override = SubResource("MatRugBase")
+[node name="PatternCenter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, 0)
+mesh = SubResource("PatternCenter_Mesh_1")
+material_override = SubResource("MatRugPattern")
+[node name="PatternNorth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, 0.46)
+mesh = SubResource("PatternNorth_Mesh_1")
+material_override = SubResource("MatRugPattern")
+[node name="PatternSouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, -0.46)
+mesh = SubResource("PatternSouth_Mesh_1")
+material_override = SubResource("MatRugPattern")

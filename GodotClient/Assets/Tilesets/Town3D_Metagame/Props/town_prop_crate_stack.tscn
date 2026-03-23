@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.36, 0.24, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatWoodDark"]
+albedo_color = Color(0.24, 0.16, 0.1, 1)
+roughness = 0.94
+
+[sub_resource type="BoxMesh" id="CrateA_Mesh_1"]
+size = Vector3(0.44, 0.44, 0.44)
+
+[sub_resource type="BoxMesh" id="CrateB_Mesh_1"]
+size = Vector3(0.38, 0.4, 0.38)
+
+[sub_resource type="BoxMesh" id="StrapA_Mesh_1"]
+size = Vector3(0.44, 0.06, 0.04)
+
+[sub_resource type="BoxMesh" id="StrapB_Mesh_1"]
+size = Vector3(0.38, 0.06, 0.04)
+
+[node name="TownPropCrateStack" type="Node3D"]
+
+[node name="CrateA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.22, 0)
+mesh = SubResource("CrateA_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="CrateB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 0.22, 0.2, 0.08)
+mesh = SubResource("CrateB_Mesh_1")
+material_override = SubResource("MatWood")
+[node name="StrapA" type="MeshInstance3D" parent="CrateA"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 0, 0, 0.24)
+mesh = SubResource("StrapA_Mesh_1")
+material_override = SubResource("MatWoodDark")
+[node name="StrapB" type="MeshInstance3D" parent="CrateB"]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 0, 0, 0.2)
+mesh = SubResource("StrapB_Mesh_1")
+material_override = SubResource("MatWoodDark")

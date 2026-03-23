@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatSoil"]
+albedo_color = Color(0.24, 0.19, 0.14, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatStoneA"]
+albedo_color = Color(0.48, 0.48, 0.5, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="MatStoneB"]
+albedo_color = Color(0.4, 0.41, 0.44, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BaseSoil_Mesh_1"]
+size = Vector3(2, 0.24, 2)
+
+[sub_resource type="BoxMesh" id="PathStrip_Mesh_1"]
+size = Vector3(1.1, 0.04, 1.88)
+
+[sub_resource type="BoxMesh" id="PathEdgeL_Mesh_1"]
+size = Vector3(0.08, 0.03, 1.84)
+
+[sub_resource type="BoxMesh" id="PathEdgeR_Mesh_1"]
+size = Vector3(0.08, 0.03, 1.84)
+
+[node name="TownGroundCobblePath" type="Node3D"]
+
+[node name="BaseSoil" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("BaseSoil_Mesh_1")
+material_override = SubResource("MatSoil")
+[node name="PathStrip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("PathStrip_Mesh_1")
+material_override = SubResource("MatStoneA")
+[node name="PathEdgeL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.02, 0)
+mesh = SubResource("PathEdgeL_Mesh_1")
+material_override = SubResource("MatStoneB")
+[node name="PathEdgeR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.02, 0)
+mesh = SubResource("PathEdgeR_Mesh_1")
+material_override = SubResource("MatStoneB")

@@ -1,0 +1,76 @@
+[gd_scene load_steps=13 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStoneDark"]
+albedo_color = Color(0.24, 0.22, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="MatStoneMid"]
+albedo_color = Color(0.4, 0.36, 0.32, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatStoneLight"]
+albedo_color = Color(0.56, 0.5, 0.44, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="MatCrystal"]
+albedo_color = Color(0.48, 0.86, 0.96, 1)
+emission_enabled = true
+emission = Color(0.16, 0.42, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="BasePlate_Mesh_1"]
+size = Vector3(1.14, 0.12, 1.14)
+
+[sub_resource type="BoxMesh" id="LowerStep_Mesh_1"]
+size = Vector3(0.92, 0.08, 0.92)
+
+[sub_resource type="BoxMesh" id="Shaft_Mesh_1"]
+size = Vector3(0.42, 1.64, 0.42)
+
+[sub_resource type="BoxMesh" id="BandLow_Mesh_1"]
+size = Vector3(0.56, 0.08, 0.56)
+
+[sub_resource type="BoxMesh" id="BandMid_Mesh_1"]
+size = Vector3(0.56, 0.08, 0.56)
+
+[sub_resource type="BoxMesh" id="BandTop_Mesh_1"]
+size = Vector3(0.56, 0.08, 0.56)
+
+[sub_resource type="BoxMesh" id="Capital_Mesh_1"]
+size = Vector3(0.74, 0.18, 0.74)
+
+[sub_resource type="SphereMesh" id="CrystalTop_Mesh_1"]
+
+[node name="RoomPillarOrnateFull" type="Node3D"]
+
+[node name="BasePlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+mesh = SubResource("BasePlate_Mesh_1")
+material_override = SubResource("MatStoneDark")
+[node name="LowerStep" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("LowerStep_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="Shaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+mesh = SubResource("Shaft_Mesh_1")
+material_override = SubResource("MatStoneMid")
+[node name="BandLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+mesh = SubResource("BandLow_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="BandMid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("BandMid_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="BandTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54, 0)
+mesh = SubResource("BandTop_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="Capital" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0)
+mesh = SubResource("Capital_Mesh_1")
+material_override = SubResource("MatStoneLight")
+[node name="CrystalTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.18, 0, 0, 0, 0.22, 0, 0, 0, 0.18, 0, 1.92, 0)
+mesh = SubResource("CrystalTop_Mesh_1")
+material_override = SubResource("MatCrystal")
